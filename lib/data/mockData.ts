@@ -84,6 +84,22 @@ export const allOrgAudits: Audit[] = [
   { id:'A023', no:'AUD-202512-1098', facility:'Phoenix Marketcity Bengaluru',    org:'Phoenix Group',          facilityId:'F001', type:'Fire Safety Audit',       status:'APPROVED',    date:'10 Dec 2025', total:148, done:148, score:77.2, auditor:'Priya Nair',    priority:'HIGH'   },
   { id:'A024', no:'AUD-202509-1076', facility:'Phoenix Marketcity Bengaluru',    org:'Phoenix Group',          facilityId:'F001', type:'Quarterly Inspection',    status:'APPROVED',    date:'22 Sep 2025', total:148, done:148, score:75.8, auditor:'Mohammed Irfan',priority:'NORMAL' },
   { id:'A025', no:'AUD-202506-1054', facility:'Phoenix Marketcity Bengaluru',    org:'Phoenix Group',          facilityId:'F001', type:'Fire Safety Audit',       status:'APPROVED',    date:'18 Jun 2025', total:148, done:148, score:72.1, auditor:'Priya Nair',    priority:'HIGH'   },
+  // More cross-org audits
+  { id:'A026', no:'AUD-202606-2019', facility:'Apollo Hospital Hyderabad',       org:'Apollo Hospitals Group', facilityId:'F016', type:'Annual Fire Audit',       status:'IN_PROGRESS', date:'16 Jun 2026', total:175, done:88,  score:82.4, auditor:'Pradeep Nair',  priority:'HIGH'   },
+  { id:'A027', no:'AUD-202606-3025', facility:'Infosys Campus Pune',             org:'Infosys Limited',        facilityId:'F017', type:'Quarterly Inspection',    status:'APPROVED',    date:'10 Jun 2026', total:130, done:130, score:90.1, auditor:'Meena Rao',     priority:'NORMAL' },
+  { id:'A028', no:'AUD-202605-4016', facility:'DLF Cyber Park Noida',            org:'DLF Limited',            facilityId:'F018', type:'Fire Safety Audit',       status:'OVERDUE',     date:'12 Jun 2026', total:128, done:55,  score:65.8, auditor:'Nikhil Bose',   priority:'HIGH'   },
+  { id:'A029', no:'AUD-202606-5015', facility:'L&T Powai Complex Mumbai',        org:'L&T EPC',                facilityId:'F019', type:'Annual Fire Audit',       status:'SUBMITTED',   date:'10 Jun 2026', total:158, done:158, score:76.3, auditor:'Ganesh Iyer',   priority:'NORMAL' },
+  { id:'A030', no:'AUD-202606-8007', facility:'Prestige Shantiniketan',           org:'Prestige Group',         facilityId:'F020', type:'NOC Renewal Audit',       status:'APPROVED',    date:'05 Jun 2026', total:142, done:142, score:87.4, auditor:'Shilpa Nair',   priority:'HIGH'   },
+  { id:'A031', no:'AUD-202606-4019', facility:'TCS Manyata Campus Bengaluru',    org:'TCS Limited',            facilityId:'F021', type:'Annual Fire Audit',       status:'APPROVED',    date:'08 Jun 2026', total:145, done:145, score:89.5, auditor:'Kavitha Pillai',priority:'NORMAL' },
+  { id:'A032', no:'AUD-202606-10008',facility:'BEL Electronics Complex',         org:'BEL',                    facilityId:'F009', type:'Monthly Fire Drill',      status:'APPROVED',    date:'01 Jun 2026', total:45,  done:45,  score:82.0, auditor:'Ramesh Gupta',  priority:'NORMAL' },
+  { id:'A033', no:'AUD-202606-9005', facility:'Brigade Metropolis Bengaluru',    org:'Brigade Group',          facilityId:'F022', type:'Fire Safety Audit',       status:'IN_PROGRESS', date:'18 Jun 2026', total:148, done:72,  score:79.2, auditor:'Savitha Reddy', priority:'NORMAL' },
+  { id:'A034', no:'AUD-202605-7005', facility:'Adani Hazira Port',               org:'Adani Ports & SEZ',      facilityId:'F023', type:'Annual Fire Audit',       status:'APPROVED',    date:'20 May 2026', total:140, done:140, score:70.1, auditor:'Geeta Singh',   priority:'HIGH'   },
+  { id:'A035', no:'AUD-202604-1065', facility:'Phoenix Citadel Indore',          org:'Phoenix Group',          facilityId:'F013', type:'Quarterly Inspection',    status:'APPROVED',    date:'15 Apr 2026', total:118, done:118, score:85.2, auditor:'Neha Joshi',    priority:'NORMAL' },
+  { id:'A036', no:'AUD-202603-3014', facility:'Infosys Campus Bengaluru',        org:'Infosys Limited',        facilityId:'F024', type:'Annual Fire Audit',       status:'APPROVED',    date:'20 Mar 2026', total:138, done:138, score:92.8, auditor:'Rahul Sharma',  priority:'NORMAL' },
+  { id:'A037', no:'AUD-202603-2005', facility:'Apollo Hospital Hyderabad',       org:'Apollo Hospitals Group', facilityId:'F016', type:'NABH Compliance Audit',   status:'APPROVED',    date:'05 Mar 2026', total:170, done:170, score:85.6, auditor:'Pradeep Nair',  priority:'HIGH'   },
+  { id:'A038', no:'AUD-202602-5003', facility:'L&T Manufacturing Chennai',       org:'L&T EPC',                facilityId:'F005', type:'Annual Fire Audit',       status:'APPROVED',    date:'10 Feb 2026', total:162, done:162, score:71.8, auditor:'Lalitha Krishnan',priority:'HIGH' },
+  { id:'A039', no:'AUD-202601-9001', facility:'Brigade Gateway Bengaluru',       org:'Brigade Group',          facilityId:'F010', type:'Quarterly Inspection',    status:'APPROVED',    date:'08 Jan 2026', total:155, done:155, score:80.4, auditor:'Arun Pillai',   priority:'NORMAL' },
+  { id:'A040', no:'AUD-202601-7001', facility:'Adani Mundra Port Terminal',      org:'Adani Ports & SEZ',      facilityId:'F006', type:'Annual Fire Audit',       status:'APPROVED',    date:'12 Jan 2026', total:140, done:140, score:68.9, auditor:'Geeta Singh',   priority:'HIGH'   },
 ]
 
 export const mockAudits = allOrgAudits.filter(a => a.org === 'Phoenix Group')
@@ -149,9 +165,9 @@ export const notifications = [
 
 // ─── Platform Stats ──────────────────────────────────────────────────────────
 export const adminStats = {
-  totalOrgs:10, totalFacilities:25, totalBuildings:86, totalUsers:148,
+  totalOrgs:10, totalFacilities:34, totalBuildings:118, totalUsers:58,
   complianceScore:84, riskScore:62, readinessScore:71,
-  pendingAudits:15, upcomingAudits:8, openFindings:40, closedFindings:120, totalAudits:842,
+  pendingAudits:18, upcomingAudits:10, openFindings:47, closedFindings:168, totalAudits:1024,
   auditsByMonth:[
     { month:'Jan',count:58 },{ month:'Feb',count:72 },{ month:'Mar',count:91 },
     { month:'Apr',count:84 },{ month:'May',count:103},{ month:'Jun',count:76 },
@@ -216,6 +232,43 @@ export const allUsers = [
   // Adani
   { id:'U31', name:'Arjun Patel',       role:'manager',  email:'a.patel@adaniports.com',          org:'Adani Ports',      facility:'Adani Mundra Port',           status:'INACTIVE', dept:'Safety',                 phone:'+91 98201 00101', joined:'01 Apr 2024' },
   { id:'U32', name:'Geeta Singh',       role:'auditor',  email:'g.singh@adaniports.com',          org:'Adani Ports',      facility:'Adani Mundra Port',           status:'ACTIVE',   dept:'Audit',                  phone:'+91 98201 00102', joined:'15 Apr 2024' },
+  // Phoenix — extended team
+  { id:'U33', name:'Neha Joshi',        role:'auditor',  email:'n.joshi@phoenix.com',             org:'Phoenix Group',    facility:'Phoenix Citadel Indore',      status:'ACTIVE',   dept:'Audit Division',          phone:'+91 98201 10011', joined:'01 Aug 2024' },
+  { id:'U34', name:'Suresh Iyer',       role:'manager',  email:'s.iyer@phoenix.com',              org:'Phoenix Group',    facility:'Phoenix Mall of Asia Bengaluru',status:'ACTIVE', dept:'HSE Department',         phone:'+91 98201 10012', joined:'15 Aug 2024' },
+  { id:'U35', name:'Amol Patil',        role:'auditor',  email:'a.patil@phoenix.com',             org:'Phoenix Group',    facility:'Phoenix Palladium Mumbai',    status:'ACTIVE',   dept:'Audit Division',          phone:'+91 98201 10013', joined:'01 Sep 2024' },
+  { id:'U36', name:'Divya Krishnan',    role:'manager',  email:'d.krishnan@phoenix.com',          org:'Phoenix Group',    facility:'Phoenix Marketcity Bengaluru',status:'ON_LEAVE', dept:'HSE Department',         phone:'+91 98201 10014', joined:'15 Sep 2024' },
+  // Apollo — extended
+  { id:'U37', name:'Sunita Verma',      role:'manager',  email:'s.verma@apollohospitals.com',     org:'Apollo Hospitals', facility:'Apollo Hospital Chennai',     status:'ACTIVE',   dept:'Safety',                 phone:'+91 98201 20004', joined:'01 May 2024' },
+  { id:'U38', name:'Pradeep Nair',      role:'auditor',  email:'p.nair@apollohospitals.com',      org:'Apollo Hospitals', facility:'Apollo Hospital Chennai',     status:'ACTIVE',   dept:'Audit',                  phone:'+91 98201 20005', joined:'15 May 2024' },
+  { id:'U39', name:'Aisha Patel',       role:'manager',  email:'a.patel@apollohospitals.com',     org:'Apollo Hospitals', facility:'Apollo Hospital Hyderabad',   status:'ACTIVE',   dept:'Safety',                 phone:'+91 98201 20006', joined:'01 Jun 2024' },
+  // Infosys — extended
+  { id:'U40', name:'Vikram Shankar',    role:'manager',  email:'v.shankar@infosys.com',           org:'Infosys Limited',  facility:'Infosys Campus Pune',         status:'ACTIVE',   dept:'Safety',                 phone:'+91 98201 30003', joined:'01 May 2024' },
+  { id:'U41', name:'Meena Rao',         role:'auditor',  email:'m.rao@infosys.com',               org:'Infosys Limited',  facility:'Infosys Campus Pune',         status:'ACTIVE',   dept:'Audit',                  phone:'+91 98201 30004', joined:'15 May 2024' },
+  { id:'U42', name:'Rahul Sharma',      role:'manager',  email:'r.sharma@infosys.com',            org:'Infosys Limited',  facility:'Infosys Campus Bengaluru',    status:'ON_LEAVE', dept:'Safety',                 phone:'+91 98201 30005', joined:'01 Jun 2024' },
+  // DLF — extended
+  { id:'U43', name:'Anjali Kapoor',     role:'manager',  email:'a.kapoor@dlf.in',                 org:'DLF Limited',      facility:'DLF Cyber Park Noida',        status:'ACTIVE',   dept:'Safety',                 phone:'+91 98201 40003', joined:'01 May 2024' },
+  { id:'U44', name:'Nikhil Bose',       role:'auditor',  email:'n.bose@dlf.in',                   org:'DLF Limited',      facility:'DLF Cyber Park Noida',        status:'ACTIVE',   dept:'Audit',                  phone:'+91 98201 40004', joined:'15 May 2024' },
+  // L&T — extended
+  { id:'U45', name:'Ganesh Iyer',       role:'auditor',  email:'g.iyer@larsentoubro.com',         org:'L&T EPC',          facility:'L&T Powai Complex Mumbai',    status:'ACTIVE',   dept:'Audit',                  phone:'+91 98201 50003', joined:'01 May 2024' },
+  { id:'U46', name:'Priya Krishnamurti',role:'manager',  email:'p.krishnamurti@larsentoubro.com', org:'L&T EPC',          facility:'L&T Powai Complex Mumbai',    status:'ACTIVE',   dept:'HSE',                    phone:'+91 98201 50004', joined:'15 May 2024' },
+  // Prestige — extended
+  { id:'U47', name:'Ranjith Kumar',     role:'manager',  email:'r.kumar@prestigeconstructs.com',  org:'Prestige Group',   facility:'Prestige Shantiniketan',      status:'ACTIVE',   dept:'Safety',                 phone:'+91 98201 60003', joined:'01 May 2024' },
+  { id:'U48', name:'Shilpa Nair',       role:'auditor',  email:'s.nair@prestigeconstructs.com',   org:'Prestige Group',   facility:'Prestige Shantiniketan',      status:'ACTIVE',   dept:'Audit',                  phone:'+91 98201 60004', joined:'15 May 2024' },
+  // TCS — extended
+  { id:'U49', name:'Rohan Menon',       role:'manager',  email:'r.menon@tcs.com',                 org:'TCS Limited',      facility:'TCS Manyata Campus Bengaluru',status:'ACTIVE',  dept:'Safety',                 phone:'+91 98201 70003', joined:'01 May 2024' },
+  { id:'U50', name:'Kavitha Pillai',    role:'auditor',  email:'k.pillai@tcs.com',                org:'TCS Limited',      facility:'TCS Manyata Campus Bengaluru',status:'ACTIVE',  dept:'Audit',                  phone:'+91 98201 70004', joined:'15 May 2024' },
+  // BEL — extended
+  { id:'U51', name:'Santosh Gupta',     role:'manager',  email:'s.gupta@bel-india.in',            org:'BEL',              facility:'BEL Electronics Complex',     status:'ACTIVE',   dept:'Safety',                 phone:'+91 98201 80002', joined:'01 May 2024' },
+  { id:'U52', name:'Anand Rao',         role:'auditor',  email:'a.rao@bel-india.in',              org:'BEL',              facility:'BEL Electronics Complex',     status:'ON_LEAVE', dept:'Audit',                  phone:'+91 98201 80003', joined:'15 May 2024' },
+  // Brigade — extended
+  { id:'U53', name:'Deepak Nair',       role:'manager',  email:'d.nair@brigadegroup.com',         org:'Brigade Group',    facility:'Brigade Metropolis Bengaluru',status:'ACTIVE',   dept:'Safety',                 phone:'+91 98201 90003', joined:'01 May 2024' },
+  { id:'U54', name:'Savitha Reddy',     role:'auditor',  email:'s.reddy@brigadegroup.com',        org:'Brigade Group',    facility:'Brigade Metropolis Bengaluru',status:'ACTIVE',   dept:'Audit',                  phone:'+91 98201 90004', joined:'15 May 2024' },
+  // Govt — extended
+  { id:'U55', name:'C. Ramamurthy',     role:'govt',     email:'c.ramamurthy@ksfes.kar.gov.in',   org:'Karnataka Govt',   facility:'South Bengaluru Division',    status:'ACTIVE',   dept:'Government',             phone:'+91 80 2294 4403', joined:'01 Feb 2024' },
+  { id:'U56', name:'P. Venkatesh',      role:'govt',     email:'p.venkatesh@mcgm.gov.in',         org:'Maharashtra Govt', facility:'Mumbai Fire Brigade',         status:'ACTIVE',   dept:'Government',             phone:'+91 22 2308 4500', joined:'01 Jan 2024' },
+  // FireShield AI internal
+  { id:'U57', name:'Shilpa Agarwal',    role:'admin',    email:'shilpa.agarwal@fireshield.ai',    org:'FireShield AI',    facility:'All Facilities',              status:'ACTIVE',   dept:'Customer Success',       phone:'+91 98201 00003', joined:'01 Mar 2024' },
+  { id:'U58', name:'Nitin Jain',        role:'admin',    email:'nitin.jain@fireshield.ai',        org:'FireShield AI',    facility:'All Facilities',              status:'ACTIVE',   dept:'Engineering',            phone:'+91 98201 00004', joined:'15 Mar 2024' },
 ]
 
 // ─── NOC Applications ────────────────────────────────────────────────────────

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Shield, AlertTriangle, CheckCircle, Clock, ChevronDown, ChevronUp, FileText, ArrowRight, Plus } from 'lucide-react'
 import ScoreRing from '@/components/ui/ScoreRing'
+import { QRCodeSVG } from 'qrcode.react'
 
 // ─── Types & Data ─────────────────────────────────────────────────────────────
 type NOCStatus = 'Draft' | 'Submitted' | 'Under Review' | 'Deficiency Raised' | 'Inspection Scheduled' | 'Approved' | 'Rejected' | 'NOC Issued'
@@ -206,8 +207,36 @@ function ApplicationCard({ app }: { app: NOCApplication }) {
           ))}
         </div>
 
-        {expanded && (
+        {expanded && app.status === 'NOC Issued' && app.nocNumber && (
           <div className="mt-4 pt-4 border-t border-[var(--border)]">
+            <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">NOC Certificate</div>
+            <div className="flex gap-6 items-start bg-green-50 rounded-xl p-4 mb-4">
+              <div className="bg-white p-3 rounded-xl border border-green-200 shadow-sm">
+                <QRCodeSVG
+                  value={`https://fireshield.ai/verify?noc=${app.nocNumber}`}
+                  size={100}
+                  bgColor="#ffffff"
+                  fgColor="#1a3a6b"
+                  level="M"
+                  includeMargin={false}
+                />
+              </div>
+              <div className="flex-1">
+                <div className="text-xs text-slate-500 mb-1">NOC Number</div>
+                <div className="font-bold text-green-800 text-sm mb-2">{app.nocNumber}</div>
+                <div className="text-xs text-slate-500 mb-1">Valid Until</div>
+                <div className="font-semibold text-green-700 text-sm mb-3">{app.validUpto}</div>
+                <div className="text-[10px] text-slate-500 leading-relaxed">
+                  Scan QR code to verify NOC authenticity at fireshield.ai/verify<br />
+                  Issued by {app.authority}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {expanded && (
+          <div className={`${app.status === 'NOC Issued' && app.nocNumber ? '' : 'mt-4 pt-4 border-t border-[var(--border)]'}`}>
             <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Application Timeline</div>
             <div className="space-y-0">
               {app.timeline.map((ev, i) => (
