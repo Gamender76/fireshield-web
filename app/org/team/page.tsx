@@ -2,9 +2,25 @@
 import DashboardLayout from '@/components/layout/DashboardLayout'
 import Badge from '@/components/ui/Badge'
 import { useState } from 'react'
-import { Plus, Search, Mail, Phone, X } from 'lucide-react'
+import { Plus, Search, Mail, Phone, X, CheckCircle2 } from 'lucide-react'
 
-const TEAM = [
+const FACILITIES = [
+  { id:'F001', name:'Phoenix Marketcity Bengaluru', buildings:['Main Mall','Food Court Tower','Multiplex Block'] },
+  { id:'F011', name:'Mall of Asia Bengaluru',       buildings:['East Wing','West Wing','Parking Tower'] },
+  { id:'F012', name:'Phoenix Marketcity Pune',      buildings:['Main Block','Anchor Store','Entertainment Zone'] },
+  { id:'F013', name:'Palladium Mumbai',             buildings:['High Street','Luxury Wing','Office Block'] },
+  { id:'F014', name:'Citadel Indore',               buildings:['Retail Block','Cinema Tower','Food Hall'] },
+]
+
+const QUALIFICATIONS = ['Fire Safety Officer','Lead Auditor ISO 45001','NBC Compliance Auditor','NEBOSH IGC','Fire Safety Auditor','NFPA Certified Inspector','Diploma in Fire Engineering']
+
+type TeamMember = {
+  id: string; name: string; role: string; facility: string; email: string;
+  phone: string; status: string; cert: string; certExpiry: string; joined: string;
+  employeeId?: string; mobile?: string; experience?: string; facilities?: string[];
+}
+
+const INITIAL_TEAM: TeamMember[] = [
   { id:'T01', name:'Arjun Sharma',   role:'manager', facility:'Phoenix Marketcity Bengaluru', email:'arjun.sharma@phoenix.com',   phone:'+91 98450 11234', status:'ACTIVE',   cert:'Fire Safety Officer',   certExpiry:'Mar 2027', joined:'Jan 2022' },
   { id:'T02', name:'Kavitha Nair',   role:'manager', facility:'Mall of Asia Bengaluru',       email:'kavitha.nair@phoenix.com',   phone:'+91 98450 22345', status:'ACTIVE',   cert:'Fire Safety Officer',   certExpiry:'Jun 2027', joined:'Mar 2022' },
   { id:'T03', name:'Meera Pillai',   role:'manager', facility:'Phoenix Marketcity Pune',      email:'meera.pillai@phoenix.com',   phone:'+91 98450 33456', status:'ACTIVE',   cert:'Fire Safety Officer',   certExpiry:'Jan 2027', joined:'Jun 2021' },
@@ -20,13 +36,269 @@ const TEAM = [
 const ROLE_STYLE: Record<string,string> = { manager:'bg-blue-100 text-blue-700', auditor:'bg-indigo-100 text-indigo-700' }
 const ROLE_LABEL: Record<string,string> = { manager:'Safety Manager', auditor:'Auditor' }
 
+const BLANK_FORM = {
+  firstName:'', lastName:'', employeeId:'', email:'', mobile:'',
+  role:'manager', qualification:'Fire Safety Officer', experience:'',
+  facilities:[] as string[], buildings:[] as string[], floors:[] as string[],
+}
+
+function CreateUserModal({ onClose, onAdd }: { onClose:()=>void; onAdd:(m:TeamMember)=>void }) {
+  const [form, setForm] = useState(BLANK_FORM)
+  const [step, setStep] = useState(1)
+  const [done, setDone] = useState(false)
+  const [errors, setErrors] = useState<Record<string,string>>({})
+
+  const set = (k: string, v: string | string[]) => setForm(f => ({ ...f, [k]: v }))
+
+  const toggleFacility = (id: string) => {
+    const next = form.facilities.includes(id)
+      ? form.facilities.filter(x => x !== id)
+      : [...form.facilities, id]
+    set('facilities', next)
+    set('buildings', [])
+    set('floors', [])
+  }
+
+  const toggleBuilding = (b: string) => {
+    const next = form.buildings.includes(b)
+      ? form.buildings.filter(x => x !== b)
+      : [...form.buildings, b]
+    set('buildings', next)
+  }
+
+  const availableBuildings = FACILITIES
+    .filter(f => form.facilities.includes(f.id))
+    .flatMap(f => f.buildings)
+
+  const validate1 = () => {
+    const e: Record<string,string> = {}
+    if (!form.firstName.trim()) e.firstName = 'Required'
+    if (!form.lastName.trim()) e.lastName = 'Required'
+    if (!form.employeeId.trim()) e.employeeId = 'Required'
+    if (!form.email.trim() || !form.email.includes('@')) e.email = 'Valid email required'
+    if (!form.mobile.trim()) e.mobile = 'Required'
+    if (!form.experience.trim()) e.experience = 'Required'
+    setErrors(e)
+    return Object.keys(e).length === 0
+  }
+
+  const validate2 = () => {
+    const e: Record<string,string> = {}
+    if (form.facilities.length === 0) e.facilities = 'Select at least one facility'
+    setErrors(e)
+    return Object.keys(e).length === 0
+  }
+
+  const handleNext = () => {
+    if (step === 1 && validate1()) setStep(2)
+    else if (step === 2 && validate2()) setStep(3)
+  }
+
+  const handleSubmit = () => {
+    const facNames = FACILITIES.filter(f => form.facilities.includes(f.id)).map(f => f.name)
+    const newMember: TeamMember = {
+      id: `T${Date.now()}`,
+      name: `${form.firstName} ${form.lastName}`,
+      role: form.role,
+      facility: facNames.length > 1 ? `${facNames.length} Facilities` : facNames[0] ?? '',
+      email: form.email,
+      phone: form.mobile,
+      status: 'ACTIVE',
+      cert: form.qualification,
+      certExpiry: 'TBD',
+      joined: new Date().toLocaleDateString('en-IN', { month:'short', year:'numeric' }),
+      employeeId: form.employeeId,
+      mobile: form.mobile,
+      experience: form.experience,
+      facilities: facNames,
+    }
+    onAdd(newMember)
+    setDone(true)
+  }
+
+  if (done) return (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-2xl p-8 max-w-sm w-full shadow-2xl text-center">
+        <CheckCircle2 size={48} className="text-green-500 mx-auto mb-3" />
+        <h3 className="font-bold text-lg text-slate-800 mb-1">User Created!</h3>
+        <p className="text-sm text-slate-500 mb-2"><strong>{form.firstName} {form.lastName}</strong> has been added as {ROLE_LABEL[form.role]}.</p>
+        <p className="text-xs text-slate-400 mb-5">An invitation email would be sent to {form.email} in production.</p>
+        <button onClick={onClose} className="btn btn-primary w-full">Done</button>
+      </div>
+    </div>
+  )
+
+  return (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg flex flex-col max-h-[90vh]">
+        {/* Header */}
+        <div className="flex items-center justify-between p-5 border-b border-slate-100">
+          <div>
+            <h3 className="font-bold text-lg text-slate-800">Add Team Member</h3>
+            <p className="text-xs text-slate-400">Step {step} of 3</p>
+          </div>
+          <button onClick={onClose}><X size={18} className="text-slate-400" /></button>
+        </div>
+
+        {/* Progress */}
+        <div className="px-5 pt-4 flex gap-2">
+          {['Personal Details','Facility Assignment','Review & Confirm'].map((s, i) => (
+            <div key={s} className="flex-1">
+              <div className={`h-1 rounded-full ${i + 1 <= step ? 'bg-amber-400' : 'bg-slate-200'}`} />
+              <div className={`text-[10px] mt-1 ${i + 1 === step ? 'text-amber-600 font-semibold' : 'text-slate-400'}`}>{s}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Body */}
+        <div className="overflow-y-auto flex-1 px-5 py-4 space-y-3">
+          {step === 1 && (
+            <>
+              <div className="grid grid-cols-2 gap-3">
+                <Field label="First Name" error={errors.firstName}>
+                  <input value={form.firstName} onChange={e => set('firstName', e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+                </Field>
+                <Field label="Last Name" error={errors.lastName}>
+                  <input value={form.lastName} onChange={e => set('lastName', e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+                </Field>
+              </div>
+              <Field label="Employee ID" error={errors.employeeId}>
+                <input value={form.employeeId} onChange={e => set('employeeId', e.target.value)} placeholder="EMP-0001" className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+              </Field>
+              <Field label="Email Address" error={errors.email}>
+                <input type="email" value={form.email} onChange={e => set('email', e.target.value)} placeholder="name@company.com" className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+              </Field>
+              <Field label="Mobile Number" error={errors.mobile}>
+                <input value={form.mobile} onChange={e => set('mobile', e.target.value)} placeholder="+91 98xxx xxxxx" className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+              </Field>
+              <Field label="Role">
+                <select value={form.role} onChange={e => set('role', e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
+                  <option value="manager">Safety Manager</option>
+                  <option value="auditor">Auditor</option>
+                </select>
+              </Field>
+              <div className="grid grid-cols-2 gap-3">
+                <Field label="Qualification">
+                  <select value={form.qualification} onChange={e => set('qualification', e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
+                    {QUALIFICATIONS.map(q => <option key={q}>{q}</option>)}
+                  </select>
+                </Field>
+                <Field label="Experience (years)" error={errors.experience}>
+                  <input value={form.experience} onChange={e => set('experience', e.target.value)} placeholder="e.g. 5" className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+                </Field>
+              </div>
+            </>
+          )}
+
+          {step === 2 && (
+            <>
+              <div className="mb-1">
+                <div className="text-xs font-semibold text-slate-600 mb-2">Assigned Facilities <span className="text-red-500">*</span></div>
+                {errors.facilities && <div className="text-xs text-red-500 mb-2">{errors.facilities}</div>}
+                <div className="space-y-2">
+                  {FACILITIES.map(f => (
+                    <label key={f.id} className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${form.facilities.includes(f.id) ? 'border-amber-400 bg-amber-50' : 'border-slate-200 hover:border-slate-300'}`}>
+                      <input type="checkbox" checked={form.facilities.includes(f.id)} onChange={() => toggleFacility(f.id)} className="accent-amber-500" />
+                      <span className="text-sm font-medium text-slate-700">{f.name}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              {availableBuildings.length > 0 && (
+                <div>
+                  <div className="text-xs font-semibold text-slate-600 mb-2">Assigned Buildings <span className="text-slate-400">(optional)</span></div>
+                  <div className="flex flex-wrap gap-2">
+                    {availableBuildings.map(b => (
+                      <label key={b} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs cursor-pointer transition-colors ${form.buildings.includes(b) ? 'border-amber-400 bg-amber-50 text-amber-700 font-medium' : 'border-slate-200 text-slate-600 hover:border-slate-300'}`}>
+                        <input type="checkbox" checked={form.buildings.includes(b)} onChange={() => toggleBuilding(b)} className="accent-amber-500 scale-90" />
+                        {b}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <div className="text-xs font-semibold text-slate-600 mb-2">Assigned Floors <span className="text-slate-400">(optional — leave blank for all floors)</span></div>
+                <input value={form.floors.join(', ')} onChange={e => set('floors', e.target.value.split(',').map(s => s.trim()).filter(Boolean))}
+                  placeholder="e.g. G, 1, 2, 3  (comma-separated)" className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+              </div>
+            </>
+          )}
+
+          {step === 3 && (
+            <div className="space-y-4">
+              <div className="bg-slate-50 rounded-xl p-4 space-y-2">
+                <div className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">Personal Details</div>
+                {[
+                  ['Name', `${form.firstName} ${form.lastName}`],
+                  ['Employee ID', form.employeeId],
+                  ['Email', form.email],
+                  ['Mobile', form.mobile],
+                  ['Role', ROLE_LABEL[form.role]],
+                  ['Qualification', form.qualification],
+                  ['Experience', `${form.experience} years`],
+                ].map(([l, v]) => (
+                  <div key={l} className="flex justify-between text-sm">
+                    <span className="text-slate-400">{l}</span>
+                    <span className="font-medium text-slate-700">{v}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="bg-slate-50 rounded-xl p-4">
+                <div className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">Facility Assignment</div>
+                <div className="space-y-1">
+                  {FACILITIES.filter(f => form.facilities.includes(f.id)).map(f => (
+                    <div key={f.id} className="text-sm">
+                      <span className="font-medium text-slate-700">{f.name}</span>
+                      {form.buildings.some(b => f.buildings.includes(b)) && (
+                        <div className="text-xs text-slate-400 mt-0.5 pl-2">
+                          {form.buildings.filter(b => f.buildings.includes(b)).join(', ')}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                  {form.floors.length > 0 && (
+                    <div className="text-xs text-slate-400 mt-1">Floors: {form.floors.join(', ')}</div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Footer */}
+        <div className="flex gap-3 p-5 border-t border-slate-100">
+          {step > 1 && <button onClick={() => setStep(s => s - 1)} className="btn btn-outline flex-1">Back</button>}
+          {step < 3
+            ? <button onClick={handleNext} className="btn btn-primary flex-1">Next</button>
+            : <button onClick={handleSubmit} className="btn btn-primary flex-1">Create User & Send Invite</button>
+          }
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function Field({ label, error, children }: { label:string; error?:string; children:React.ReactNode }) {
+  return (
+    <div>
+      <label className="text-xs font-semibold text-slate-600 block mb-1">{label}</label>
+      {children}
+      {error && <div className="text-xs text-red-500 mt-0.5">{error}</div>}
+    </div>
+  )
+}
+
 export default function OrgTeamPage() {
+  const [team, setTeam] = useState<TeamMember[]>(INITIAL_TEAM)
   const [search, setSearch] = useState('')
   const [roleFilter, setRoleFilter] = useState('ALL')
   const [addModal, setAddModal] = useState(false)
-  const [selected, setSelected] = useState<typeof TEAM[0]|null>(null)
+  const [selected, setSelected] = useState<TeamMember|null>(null)
 
-  const filtered = TEAM.filter(m =>
+  const filtered = team.filter(m =>
     (roleFilter === 'ALL' || m.role === roleFilter) &&
     m.name.toLowerCase().includes(search.toLowerCase())
   )
@@ -36,7 +308,7 @@ export default function OrgTeamPage() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-xl font-bold text-[var(--text)]">Team — Phoenix Group</h1>
-          <p className="text-sm text-[var(--text-muted)] mt-0.5">{TEAM.length} members · 5 Safety Managers · 5 Auditors</p>
+          <p className="text-sm text-[var(--text-muted)] mt-0.5">{team.length} members · {team.filter(m=>m.role==='manager').length} Safety Managers · {team.filter(m=>m.role==='auditor').length} Auditors</p>
         </div>
         <button onClick={() => setAddModal(true)} className="btn btn-primary text-sm flex items-center gap-1.5"><Plus size={14}/> Add Member</button>
       </div>
@@ -44,9 +316,9 @@ export default function OrgTeamPage() {
       {/* Stats */}
       <div className="grid grid-cols-3 gap-4 mb-6">
         {[
-          { label:'Safety Managers', count: TEAM.filter(m=>m.role==='manager').length, color:'text-blue-600', bg:'bg-blue-50' },
-          { label:'Auditors',        count: TEAM.filter(m=>m.role==='auditor').length,  color:'text-indigo-600', bg:'bg-indigo-50' },
-          { label:'Active Now',      count: TEAM.filter(m=>m.status==='ACTIVE').length, color:'text-green-600', bg:'bg-green-50' },
+          { label:'Safety Managers', count: team.filter(m=>m.role==='manager').length, color:'text-blue-600', bg:'bg-blue-50' },
+          { label:'Auditors',        count: team.filter(m=>m.role==='auditor').length,  color:'text-indigo-600', bg:'bg-indigo-50' },
+          { label:'Active Now',      count: team.filter(m=>m.status==='ACTIVE').length, color:'text-green-600', bg:'bg-green-50' },
         ].map(s => (
           <div key={s.label} className={`card text-center ${s.bg}`}>
             <div className={`text-3xl font-bold ${s.color}`}>{s.count}</div>
@@ -103,34 +375,10 @@ export default function OrgTeamPage() {
       </div>
 
       {addModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-lg text-slate-800">Add Team Member</h3>
-              <button onClick={()=>setAddModal(false)}><X size={18} className="text-slate-400"/></button>
-            </div>
-            <div className="space-y-3">
-              <div className="grid grid-cols-2 gap-3">
-                <div><label className="text-xs font-semibold text-slate-600 block mb-1">First Name</label><input className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm"/></div>
-                <div><label className="text-xs font-semibold text-slate-600 block mb-1">Last Name</label><input className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm"/></div>
-              </div>
-              <div><label className="text-xs font-semibold text-slate-600 block mb-1">Email</label><input type="email" className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm"/></div>
-              <div><label className="text-xs font-semibold text-slate-600 block mb-1">Role</label>
-                <select className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm"><option>Safety Manager</option><option>Auditor</option></select>
-              </div>
-              <div><label className="text-xs font-semibold text-slate-600 block mb-1">Assigned Facility</label>
-                <select className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm">
-                  <option>Phoenix Marketcity Bengaluru</option><option>Phoenix Marketcity Pune</option>
-                  <option>Palladium Mumbai</option><option>Citadel Indore</option><option>Mall of Asia Bengaluru</option>
-                </select>
-              </div>
-            </div>
-            <div className="flex gap-3 mt-5">
-              <button className="btn btn-primary flex-1">Invite & Add</button>
-              <button onClick={()=>setAddModal(false)} className="btn btn-outline flex-1">Cancel</button>
-            </div>
-          </div>
-        </div>
+        <CreateUserModal
+          onClose={() => setAddModal(false)}
+          onAdd={m => { setTeam(t => [...t, m]); setAddModal(false) }}
+        />
       )}
     </DashboardLayout>
   )
