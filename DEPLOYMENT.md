@@ -89,14 +89,36 @@ docker run -p 3000:3000 fireshield-ai
 
 ---
 
+## Demo Accounts
+
+| Role | Email | Password |
+|---|---|---|
+| Platform Admin | platformadmin@ey.com | Password@123 |
+| Org Admin | orgadmin@phoenix.com | Password@123 |
+| Safety Manager | safetymanager@phoenix.com | Password@123 |
+| Auditor | auditor@phoenix.com | Password@123 |
+
+Government Officer: log in as any above user, navigate to `/govt` directly.
+
+## Recommended Demo Flow
+
+1. **Platform Admin** → `/admin` → Industry Analytics tab → Compliance heatmap
+2. **Org Admin** → `/org/docs` → "Analyse & Upload" → AI 5-step pipeline
+3. **Org Admin** → `/org/team` → "+ Add Member" → 3-step create user workflow
+4. **Org Admin** → `/org/noc/apply` → 5-step NOC application form
+5. **Safety Manager** → `/manager` → switch facilities → Systems tab
+6. **Auditor** → `/auditor/execute` → drill to asset → mark YES/NO/NA → Standard Checklist tab → Audit Summary → Report Preview → Print
+
 ## Post-Deployment Checklist
 
 - [ ] Verify login with all 4 demo accounts
-- [ ] Check `/admin` dashboard loads with data
-- [ ] Check `/auditor/execute` loads facility selector
-- [ ] Check `/org/noc/apply` loads NOC form
-- [ ] Check `/admin/regulations` Versioning tab
-- [ ] Verify navigation works for all 5 roles
+- [ ] Check `/admin` → Industry tab renders all 7 sectors
+- [ ] Check `/auditor/execute` → asset inspection + compliance scores at building/floor level
+- [ ] Check `/org/docs` → AI pipeline triggers on "Analyse & Upload"
+- [ ] Check `/org/team` → Create User modal completes all 3 steps
+- [ ] Check `/org/noc/apply` → completes all 5 steps to acknowledgement
+- [ ] Check `/admin/regulations` → Regulation Engine tabs load
+- [ ] Verify Report Preview modal prints cleanly
 - [ ] Check mobile responsiveness on login page
 
 ---
