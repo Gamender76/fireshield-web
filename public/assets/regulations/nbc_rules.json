@@ -1,0 +1,908 @@
+{
+  "meta": {
+    "standard": "NBC 2016",
+    "fullName": "National Building Code of India 2016 (BIS SP 7:2016)",
+    "issuedBy": "Bureau of Indian Standards (BIS)",
+    "version": "2016",
+    "lastAmended": "2024-03-01",
+    "effectiveFrom": "2016-01-01",
+    "parts": {
+      "Part1": "Definitions",
+      "Part2": "Administration",
+      "Part3": "Development Control Rules",
+      "Part4": "Fire and Life Safety",
+      "Part5": "Building Materials",
+      "Part6": "Structural Design",
+      "Part7": "Constructional Practices",
+      "Part8": "Building Services",
+      "Part9": "Plumbing"
+    }
+  },
+  "rules": [
+
+    {
+      "id": "NBC-4.1.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "4.1.1",
+      "title": "Fire Resistance Rating — Structural Elements",
+      "category": "Structural Fire Protection",
+      "requirement": "All structural elements (columns, beams, floors, load-bearing walls) shall have a minimum Fire Resistance Rating (FRR) as specified in Table 1 of Part 4, varying from 1 hour to 4 hours based on building height and occupancy.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 15,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department / Building Authority",
+      "whyItApplies": "Buildings exceeding 15m height require rated structural protection to prevent progressive collapse during fire events, allowing evacuation time.",
+      "consequences": "Structural collapse during fire; failure of NOC; building deemed unsafe for occupancy.",
+      "requiredDocuments": ["Structural Fire Rating Certificate", "FRR Test Reports", "Material Specifications"],
+      "requiredSystems": [],
+      "recommendations": ["Obtain FRR certificates from BIS-approved labs", "Inspect all penetrations through rated elements", "Document all fire-rated assemblies on as-built drawings"]
+    },
+
+    {
+      "id": "NBC-4.2.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "4.2.1",
+      "title": "Compartmentation — Fire Barriers",
+      "category": "Compartmentation",
+      "requirement": "Buildings shall be divided into fire compartments of maximum 2000 sqm (single storey) or 750 sqm (multi-storey unsprinklered) using fire-rated barriers. Sprinklered buildings may have compartments up to double the standard size.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 500,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department / NBC Compliance Cell",
+      "whyItApplies": "Compartmentation limits fire spread, protects adjacent occupancies, and preserves escape routes during a fire event.",
+      "consequences": "Uncontrolled fire spread; increased life safety risk; NOC refusal; mandatory shutdown order.",
+      "requiredDocuments": ["Compartmentation Drawing", "Fire Door Schedule", "Barrier Material Certificates"],
+      "requiredSystems": ["Fire Doors", "Intumescent Seals at Penetrations"],
+      "recommendations": ["Audit all cable/pipe penetrations through fire walls", "Replace missing intumescent collars immediately", "Mark all fire doors with FRR rating"]
+    },
+
+    {
+      "id": "NBC-4.3.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "4.3.1",
+      "title": "Occupancy Load Calculation",
+      "category": "Occupancy",
+      "requirement": "Maximum occupancy load shall be calculated as per NBC Table 3 — occupancy factors range from 1.5 sqm/person (Assembly) to 30 sqm/person (Storage). Total evacuation capacity must be verified against all exit widths combined.",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Overcrowding is a primary cause of mass casualty events during fire emergencies. Verified occupancy loads ensure evacuation is achievable within NBC-prescribed evacuation times.",
+      "consequences": "Overcrowding; evacuation failure; stampede risk; prosecution under Building Bylaws.",
+      "requiredDocuments": ["Occupancy Load Calculation Sheet", "Floor-wise Capacity Certificate"],
+      "requiredSystems": [],
+      "recommendations": ["Post maximum occupancy limits at each entry point", "Install occupancy monitoring (people counters) for high-density occupancies", "Review load calculations when floor usage changes"]
+    },
+
+    {
+      "id": "NBC-4.4.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "4.4.1",
+      "title": "Exit Width Requirements",
+      "category": "Means of Escape",
+      "requirement": "Every exit shall have a minimum clear width of 1000mm. For occupancies exceeding 50 persons, minimum 1050mm. Width per person unit = 5mm/person for corridors, 8mm/person for stairs. Total exit width shall accommodate 100% evacuation within prescribed time.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Insufficient exit width is the leading cause of evacuation delays and fatalities in fire incidents. All occupancies must be evacuable within 2.5 minutes.",
+      "consequences": "Evacuation failure; prosecution; NOC cancellation; potential manslaughter charges in event of casualty.",
+      "requiredDocuments": ["Exit Width Calculation Sheet", "Architectural Exit Plan"],
+      "requiredSystems": [],
+      "recommendations": ["Measure and document all exit widths physically", "Remove all obstructions within 1.2m of exit doors", "Mark exit widths on floor plans and audit quarterly"]
+    },
+
+    {
+      "id": "NBC-4.4.3",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "4.4.3",
+      "title": "Exit Door Operation — Direction and Hardware",
+      "category": "Means of Escape",
+      "requirement": "All exit doors serving occupancies of more than 50 persons shall open in the direction of egress (outward-swinging or sliding). Panic hardware (push bar) mandatory on all exit doors serving >100 persons. No key-operated lock on any exit during occupancy hours.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["A1","A2","B1","B2","C","D","E","F","G"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Inward-swinging doors and locked exits have caused mass casualties in multiple historical fire incidents in India. Panic hardware enables fast single-action exit.",
+      "consequences": "Fatalities in evacuation; criminal prosecution; building closure order; NOC suspension.",
+      "requiredDocuments": ["Exit Door Schedule", "Hardware Specification Sheet"],
+      "requiredSystems": ["Panic Hardware", "Door Closer"],
+      "recommendations": ["Test all exit doors quarterly for smooth operation", "Maintain panic hardware under AMC", "Display 'Fire Exit — Keep Clear' signage on both sides"]
+    },
+
+    {
+      "id": "NBC-4.4.4",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "4.4.4",
+      "title": "Exit Signage and Illumination",
+      "category": "Means of Escape",
+      "requirement": "Exit signs shall be provided at all exits and at all changes of direction. Signs shall be internally illuminated or photoluminescent. Minimum illumination 50 lux at 2m height during normal power; legible from 30m distance. Operational during power failure.",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Occupants unfamiliar with a building cannot self-evacuate without clearly visible exit signage, especially in smoke-obscured conditions.",
+      "consequences": "Failed evacuation; compliance violation; NOC denial; increased liability.",
+      "requiredDocuments": ["Signage Layout Plan"],
+      "requiredSystems": ["Emergency Exit Signs", "Photoluminescent Path Markers"],
+      "recommendations": ["Install ISO 7010 compliant green exit signs", "Add floor-level photoluminescent strips for smoke conditions", "Test battery backup of all illuminated signs monthly"]
+    },
+
+    {
+      "id": "NBC-4.5.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "4.5.1",
+      "title": "Number of Exits Required",
+      "category": "Means of Escape",
+      "requirement": "Every floor shall have a minimum of 2 exits. Exits shall be positioned such that they are separated by at least one-third of the diagonal distance of the floor area served. For floors exceeding 500 sqm or occupancy >300, minimum 3 exits required.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department / NBC Compliance",
+      "whyItApplies": "A single exit creates a single point of failure during fire. Separated exits ensure at least one is always accessible regardless of fire location.",
+      "consequences": "Evacuation bottleneck; potential for entrapment; NOC refusal.",
+      "requiredDocuments": ["Exit Layout Plan showing separation distance"],
+      "requiredSystems": [],
+      "recommendations": ["Verify exit separation on each floor using diagonal rule", "Ensure both exits are accessible from all parts of the floor", "Mark exit routes on emergency response plan"]
+    },
+
+    {
+      "id": "NBC-4.6.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "4.6.1",
+      "title": "Exit Staircase — Width and Construction",
+      "category": "Means of Escape",
+      "requirement": "Exit staircases shall have minimum clear width of 1200mm. Staircases shall be enclosed in fire-rated construction (2 hours for buildings up to 30m, 4 hours above 30m). Risers not exceeding 190mm, treads not less than 250mm. No combustible materials permitted in staircase enclosures.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 9,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Staircases are the primary vertical escape route. Fire-rated enclosures protect them from smoke and heat, ensuring they remain usable for full evacuation duration.",
+      "consequences": "Staircase becomes untenable during fire; trapped occupants; fatalities; criminal prosecution.",
+      "requiredDocuments": ["Staircase Construction Certificate", "FRR of Enclosing Walls"],
+      "requiredSystems": ["Staircase Pressurisation (for >30m buildings)"],
+      "recommendations": ["Clear all combustible materials from stairwells immediately", "Ensure self-closing fire doors at each floor landing", "Test staircase pressurisation system quarterly"]
+    },
+
+    {
+      "id": "NBC-4.6.3",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "4.6.3",
+      "title": "Staircase Pressurisation",
+      "category": "Means of Escape",
+      "requirement": "Pressurised staircases are mandatory for buildings exceeding 30m in height. Minimum positive pressure differential of 25 Pa (door closed) to 12.5 Pa (door open). Pressurisation system shall maintain tenable conditions for minimum 60 minutes. System shall be triggered automatically by fire alarm.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 30,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Above 30m, natural smoke movement is insufficient. Pressurisation actively prevents smoke ingress into escape staircases, which is the most critical life safety measure in high-rise buildings.",
+      "consequences": "Smoke-filled staircases; complete evacuation failure; mass casualties; NOC cancellation.",
+      "requiredDocuments": ["Pressurisation System Design", "Commissioning Report", "Annual Test Certificate"],
+      "requiredSystems": ["Staircase Pressurisation System", "Air Handling Unit", "Pressure Differential Monitoring"],
+      "recommendations": ["Commission pressurisation system annually by certified agency", "Test auto-activation from fire alarm quarterly", "Verify pressure differential with calibrated gauge during each audit"]
+    },
+
+    {
+      "id": "NBC-4.7.3",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "4.7.3",
+      "title": "Escape Corridor Obstruction",
+      "category": "Means of Escape",
+      "requirement": "Escape routes and corridors leading to exits shall be maintained clear of all obstructions at all times. Minimum corridor width shall be maintained throughout. No temporary storage, display stands, carts, charging stations, or equipment permitted within escape corridor.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Obstructed escape routes are the single most common fire safety violation found in Indian commercial buildings. Any obstruction reduces effective width and creates evacuation risk.",
+      "consequences": "Evacuation delay; bottleneck; potential fatalities; on-the-spot shutdown notice from fire officer.",
+      "requiredDocuments": [],
+      "requiredSystems": [],
+      "recommendations": ["Walk all escape routes during each audit", "Mark corridor boundaries with floor markings", "Establish a corridor compliance policy and enforce with tenants", "Include corridor checks in weekly HSE inspection rounds"]
+    },
+
+    {
+      "id": "NBC-4.8.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "4.8.1",
+      "title": "Travel Distance to Exit",
+      "category": "Means of Escape",
+      "requirement": "Maximum travel distance from any point on a floor to the nearest exit: 30m (unsprinklered), 45m (fully sprinklered). Dead-end corridor limit: 6m (unsprinklered), 12m (sprinklered). Measurements shall be along the actual travel path, not straight-line distance.",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Excessive travel distance means occupants cannot reach safety before fire conditions become untenable. The 30m/45m limit is based on human movement speed vs fire development rate.",
+      "consequences": "Non-compliance on NOC application; requirement to add additional exit or install sprinklers.",
+      "requiredDocuments": ["Travel Distance Calculation Sheet", "Floor Plan with Scaled Measurement"],
+      "requiredSystems": ["Automatic Sprinkler System (if distance exceeds 30m)"],
+      "recommendations": ["Measure actual travel distances on each floor during audit", "If any point exceeds 30m, prioritise sprinkler installation", "Review travel distances when floor layouts are reconfigured"]
+    },
+
+    {
+      "id": "NBC-4.9.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "4.9.1",
+      "title": "Emergency Lighting — General Requirement",
+      "category": "Emergency Lighting",
+      "requirement": "Emergency lighting shall be provided throughout all escape routes, exits, stairwells, basements, plant rooms, and public areas. Emergency lighting shall activate automatically on mains failure within 5 seconds. Minimum illuminance: 1 lux along escape route centre line, 0.5 lux across corridor width.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department / Electrical Inspector",
+      "whyItApplies": "Power failure during fire is common. Without emergency lighting, occupants cannot navigate escape routes in smoke-filled, darkened corridors.",
+      "consequences": "Evacuation failure; entrapment; fatalities; non-compliance on electrical safety certificate.",
+      "requiredDocuments": ["Emergency Lighting Layout Plan", "Photometric Calculation", "Battery Backup Certificate"],
+      "requiredSystems": ["Emergency Lighting (Central Battery or Self-Contained)", "UPS / Battery Backup"],
+      "recommendations": ["Test every emergency light monthly (functional test)", "Perform full battery discharge test every 6 months", "Replace failing batteries proactively, not reactively"]
+    },
+
+    {
+      "id": "NBC-4.9.3",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "4.9.3",
+      "title": "Emergency Lighting — Duration",
+      "category": "Emergency Lighting",
+      "requirement": "Battery backup for emergency lighting shall provide a minimum of 1 hour continuous illumination for buildings up to 30m, and 3 hours for buildings exceeding 30m or classified as high-risk occupancy (hospitals, assembly, hotels).",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Electrical Inspector / Local Fire Department",
+      "whyItApplies": "Evacuation of large or high-rise buildings can take over 30 minutes. 3-hour duration is required for high-rise buildings where fire brigade operations also require lighting.",
+      "consequences": "Emergency lighting failure before evacuation completes; increased risk to fire brigade; NOC non-compliance.",
+      "requiredDocuments": ["Battery Capacity Calculation", "Discharge Test Report"],
+      "requiredSystems": ["Central Battery System or Self-Contained Units with 1–3 hr backup"],
+      "recommendations": ["Conduct annual 3-hour discharge test for high-rise buildings", "Log test results in maintenance register", "Upgrade batteries if duration falls below required minimum"]
+    },
+
+    {
+      "id": "NBC-5.2.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "5.2.1",
+      "title": "Automatic Fire Detection — Coverage",
+      "category": "Fire Detection",
+      "requirement": "Automatic fire detection shall be provided in all areas including concealed ceiling voids, raised floors, plant rooms, and basements. Type of detector (smoke, heat, beam) shall be appropriate for the hazard. Smoke detectors in open areas shall not exceed 7.5m radius coverage per detector.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 500,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Early detection is the single most important factor in reducing fire casualties. Systems installed per NBC provide 3–8 minutes earlier warning compared to occupant detection, enabling faster evacuation.",
+      "consequences": "Delayed detection; increased injury/fatality risk; loss of property; insurance non-compliance; NOC refusal.",
+      "requiredDocuments": ["Detection System Layout", "Detector Specification", "System Design Certificate"],
+      "requiredSystems": ["Automatic Fire Detection System", "Control Panel", "Addressable Detectors"],
+      "recommendations": ["Verify detector coverage calculation using as-built drawings", "Check all detectors in concealed spaces (ceiling voids, shafts)", "Ensure detectors are appropriate type for each area's expected fire scenario"]
+    },
+
+    {
+      "id": "NBC-5.3.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "5.3.1",
+      "title": "Fire Alarm Panel — Status and Integrity",
+      "category": "Fire Detection",
+      "requirement": "Fire alarm control panel shall be maintained in normal condition with no zone bypasses, disables, or faults active. Panel shall be monitored 24/7 and display panel shall be positioned for immediate visibility at security desk. Panel shall have monitored 24V DC backup with minimum 24-hour standby.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "A bypassed alarm panel will not alert occupants to fire. This is equivalent to having no fire detection system. Multiple fatal fires in India have occurred in buildings with bypassed panels.",
+      "consequences": "System failure; undetected fire; mass casualties; criminal prosecution under IPC; permanent licence revocation.",
+      "requiredDocuments": ["Panel Inspection Report", "Bypass Log (must be zero)", "AMC Certificate"],
+      "requiredSystems": ["Addressable Fire Alarm Panel", "24V Backup Battery"],
+      "recommendations": ["Prohibit any zone bypass without written HOD approval and fire watch protocol", "Review panel event log during every audit", "Maintain zero bypass policy — any bypass must be resolved within 24 hours"]
+    },
+
+    {
+      "id": "NBC-5.3.2",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "5.3.2",
+      "title": "Manual Call Points (MCP)",
+      "category": "Fire Detection",
+      "requirement": "Manual call points (break glass units) shall be installed at all exit doors and at regular intervals not exceeding 30m travel distance from any point on a floor. MCPs shall be mounted at 1.4m height and shall be clearly visible and accessible.",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "MCPs allow any occupant to manually activate the fire alarm before automatic detection occurs, providing critical additional minutes for evacuation.",
+      "consequences": "Delayed alarm; increased evacuation time; potential for undetected fire in automatic system failure scenarios.",
+      "requiredDocuments": ["MCP Location Plan"],
+      "requiredSystems": ["Manual Call Points"],
+      "recommendations": ["Verify all MCPs are unobstructed and at correct height", "Test all MCPs annually using test key", "Add MCP signage visible from 20m distance"]
+    },
+
+    {
+      "id": "NBC-5.4.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "5.4.1",
+      "title": "Fire Alarm Audibility",
+      "category": "Fire Detection",
+      "requirement": "Fire alarm sounders shall produce minimum 65 dB(A) at any occupied point, or 5 dB above ambient noise level (whichever is greater). In sleeping risk occupancies (hotels, hospitals), minimum 75 dB(A) at pillow level. Visual strobes mandatory in areas exceeding 90 dB ambient.",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "An alarm that cannot be heard provides no evacuation benefit. Industrial areas with high ambient noise and sleeping occupancies with closed doors require higher sound levels.",
+      "consequences": "Occupants fail to hear alarm; delayed evacuation; non-compliance with IS 2189.",
+      "requiredDocuments": ["Sound Level Survey Report", "Sounder Layout Plan"],
+      "requiredSystems": ["Fire Alarm Sounders", "Visual Strobes (where required)"],
+      "recommendations": ["Conduct decibel survey at multiple points including closed rooms", "Add sounders in areas below 65 dB", "Install strobes in plant rooms, noisy workshops, and areas accessible to hearing-impaired persons"]
+    },
+
+    {
+      "id": "NBC-5.5.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "5.5.1",
+      "title": "Automatic Sprinkler System — Mandatory Requirement",
+      "category": "Sprinkler System",
+      "requirement": "Automatic wet pipe sprinkler system is mandatory for: (a) buildings >15m height, (b) basement areas >200 sqm, (c) assembly occupancies >1000 sqm, (d) shopping malls >1000 sqm, (e) hotels with >10 rooms, (f) hospitals >500 sqm, (g) high-hazard industrial areas. System shall comply with NBC Part 4 Section 5.5 and IS 15105.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["shopping_mall","hotel","hospital","mixed_use","residential_tower","warehouse","airport"],
+        "heightMin": 15,
+        "heightMax": null,
+        "areaMin": 1000,
+        "occupancyGroups": ["A1","A2","B1","B2","C","D","E","F"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Sprinklers are the most effective automatic fire suppression system available. They activate within 1-2 minutes of a fire, contain the fire to its room of origin in >96% of cases, and eliminate risk of flashover.",
+      "consequences": "NOC refusal; mandatory retrofit requirement; increased insurance premium; higher risk of total fire loss.",
+      "requiredDocuments": ["Sprinkler Design Report (by Chartered Fire Engineer)", "Hydraulic Calculation", "System Commissioning Certificate", "Flow Test Reports"],
+      "requiredSystems": ["Wet Pipe Sprinkler System", "Fire Pump (Electric + Diesel)", "Jockey Pump", "Overhead Tank / UG Sump"],
+      "recommendations": ["Verify sprinkler coverage on every floor including additions", "Never store materials closer than 450mm below sprinkler heads", "Maintain dedicated sprinkler water reserve — never use for other purposes", "Commission system annually with full flow test"]
+    },
+
+    {
+      "id": "NBC-5.5.3",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "5.5.3",
+      "title": "Sprinkler Head Obstruction",
+      "category": "Sprinkler System",
+      "requirement": "No obstruction shall be placed within 450mm below or 100mm to the side of any sprinkler head. Sprinkler heads shall not be painted, obscured, or damaged. Concealed fixtures of modified coverage sprinklers shall be per manufacturer specifications only.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "An obstructed sprinkler head will not activate or will have severely reduced coverage, allowing the fire to grow beyond control.",
+      "consequences": "Sprinkler failure; fire spreads beyond origin room; total loss of property; insurance claim rejection.",
+      "requiredDocuments": [],
+      "requiredSystems": [],
+      "recommendations": ["Walk every floor during audit checking clearances below all sprinkler heads", "Pay special attention to storage areas where stacking varies", "Immediately remove any storage within 450mm of heads", "Photograph all violations with location reference"]
+    },
+
+    {
+      "id": "NBC-5.5.4",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "5.5.4",
+      "title": "Sprinkler System Pressure and Water Supply",
+      "category": "Sprinkler System",
+      "requirement": "Sprinkler system residual pressure at the most hydraulically remote sprinkler shall not be less than 0.5 bar. Static pressure at the system main shall meet design pressure. Electric fire pump primary, diesel pump standby — both shall start automatically on pressure drop. UG sump shall store minimum 30-minute design flow volume.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Inadequate water pressure will result in sprinklers activating but delivering insufficient flow to suppress the fire. This is a common and dangerous deficiency found during audits.",
+      "consequences": "Sprinkler system ineffective; fire spreads beyond origin; total loss; insurance dispute.",
+      "requiredDocuments": ["Pump Room Inspection Report", "Flow Test Certificate", "Water Storage Volume Calculation"],
+      "requiredSystems": ["Electric Fire Pump", "Diesel Fire Pump (Standby)", "Jockey Pump", "UG Sump / Overhead Tank"],
+      "recommendations": ["Read and record system pressure at panel gauge during every audit", "Conduct flow test annually — record flow rate at most remote head", "Ensure diesel pump fuel is replenished and tested weekly", "Inspect suction and delivery pipework for corrosion annually"]
+    },
+
+    {
+      "id": "NBC-5.6.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "5.6.1",
+      "title": "Yard Hydrant System — Spacing and Coverage",
+      "category": "Hydrant System",
+      "requirement": "External (yard) hydrants shall be installed at a spacing not exceeding 45m around the building perimeter. Every part of the building shall be reachable by a 30m hose from a hydrant. Hydrants shall be accessible to fire brigade vehicles at all times. Inlet connections shall be compatible with fire brigade equipment.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Fire brigade operations require reliable hydrant connections. Inaccessible or incompatible hydrants mean the fire brigade cannot effectively fight a fire.",
+      "consequences": "Fire brigade unable to fight fire effectively; total building loss; NOC denial.",
+      "requiredDocuments": ["Hydrant Layout Plan", "System Commissioning Certificate"],
+      "requiredSystems": ["Yard Hydrant Network", "Internal Rising Main"],
+      "recommendations": ["Walk building perimeter checking hydrant spacing and accessibility", "Verify fire brigade vehicle access roads are clear and unobstructed", "Ensure all hydrants have compatible instantaneous couplings (63mm Storz or fire brigade standard)"]
+    },
+
+    {
+      "id": "NBC-5.6.3",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "5.6.3",
+      "title": "Hose Reels — Condition and Coverage",
+      "category": "Hydrant System",
+      "requirement": "Hose reels (19mm bore, 30m length) shall be installed on every floor at maximum 45m from any point. Hose shall be in sound condition, properly coiled. Nozzle shall be present and functional. Hose reel cabinet shall be unobstructed and clearly labelled. Water supply shall be under constant pressure (jockey pump).",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Hose reels are the primary first-attack firefighting tool for trained staff. A defective hose reel is worse than no hose reel as it creates a false sense of security.",
+      "consequences": "Inability to contain incipient fire; fire grows before brigade arrives; increased damage.",
+      "requiredDocuments": ["Hose Reel Inspection Record"],
+      "requiredSystems": ["Hose Reels", "Rising Main"],
+      "recommendations": ["Test each hose reel by physically running out 10m of hose", "Replace any cracked, kinked, or perished hose sections", "Ensure nozzles are present — theft of nozzles is a common issue"]
+    },
+
+    {
+      "id": "NBC-5.9.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "5.9.1",
+      "title": "Portable Fire Extinguishers — Selection",
+      "category": "Portable Extinguishers",
+      "requirement": "Portable fire extinguishers shall be of the appropriate type for the hazard in each area: ABC dry powder or CO2 for general areas; CO2 for electrical panels and server rooms; foam for fuel storage; wet chemical for commercial kitchen. Capacity and quantity per NBC Table 9 based on floor area.",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "The wrong type of extinguisher on a fire (e.g., water on electrical fire) can cause fatalities. Correct selection is fundamental to first-response fire fighting.",
+      "consequences": "Extinguisher ineffective or dangerous; increased risk to first responder; non-compliance with IS 2190.",
+      "requiredDocuments": ["Extinguisher Schedule", "Inspection Tags on Each Unit"],
+      "requiredSystems": ["Portable Fire Extinguishers"],
+      "recommendations": ["Map each area's fire hazard type and match extinguisher type", "Keep extinguisher schedule up to date when area use changes", "Conduct annual extinguisher training for all staff"]
+    },
+
+    {
+      "id": "NBC-5.9.2",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "5.9.2",
+      "title": "Portable Extinguishers — Placement and Mounting",
+      "category": "Portable Extinguishers",
+      "requirement": "Extinguishers shall be mounted with top not exceeding 1.5m from floor. Maximum travel distance to nearest extinguisher: 15m (high hazard), 22m (moderate), 30m (low hazard). Extinguisher locations shall be clearly signed. Minimum 1m clearance in front of each extinguisher.",
+      "severity": "MINOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Correctly placed extinguishers can be located and used quickly during an emergency. Hidden or inaccessible extinguishers are as useless as no extinguisher.",
+      "consequences": "Delayed access to extinguisher; minor fire escalates; increased property damage.",
+      "requiredDocuments": [],
+      "requiredSystems": [],
+      "recommendations": ["Install extinguisher signs visible from 10m", "Ensure extinguishers are not hidden behind doors or in cabinets without clear signage", "Check floor area coverage calculation annually or after layout changes"]
+    },
+
+    {
+      "id": "NBC-5.10.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "5.10.1",
+      "title": "Kitchen Fire Suppression — Commercial Cooking",
+      "category": "Special Suppression",
+      "requirement": "Commercial cooking ranges, deep fryers, and canopy exhaust systems shall be protected by a listed wet chemical suppression system. System shall automatically shut off gas/electrical supply to cooking equipment on activation. Manual pull station required within 3m of cooking line.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["hotel","hospital","shopping_mall","airport","educational"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["B1","B2","D","E"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Commercial kitchen fires (Class F — cooking oil fires) cannot be extinguished with water or standard dry powder. Kitchen fires are the leading cause of fires in hotels, malls, and hospitals.",
+      "consequences": "Kitchen fire becomes untenable within 30 seconds; rapid spread through exhaust duct system; total kitchen loss; potential building fire.",
+      "requiredDocuments": ["Kitchen Suppression System Certificate", "Gas Interlocking Test Report"],
+      "requiredSystems": ["Wet Chemical Kitchen Suppression System", "Gas Interlock"],
+      "recommendations": ["Test kitchen suppression system semi-annually", "Clean exhaust duct from cooking range monthly — grease buildup is a major fire hazard", "Ensure all kitchen staff know how to activate manual pull station"]
+    },
+
+    {
+      "id": "NBC-5.11.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "5.11.1",
+      "title": "Gas Suppression — Server Rooms and LV Rooms",
+      "category": "Special Suppression",
+      "requirement": "Server rooms, data centres, UPS rooms, HV/LV switchgear rooms, and control rooms shall be protected by a total flooding gas suppression system (FM-200, Novec 1230, or CO2). Minimum design concentration per NFPA 2001. Pre-discharge alarm mandatory. Door closers and dampers interlocked.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Water-based suppression will destroy electrical equipment and data. Gas systems suppress fire without residue damage. Failure to protect critical electrical rooms causes total data loss and extended business interruption.",
+      "consequences": "Total destruction of IT/electrical infrastructure; data loss; extended downtime; insurance dispute; potential safety risk from electrical fire.",
+      "requiredDocuments": ["Gas Suppression Design Report", "Cylinder Weight Record", "Annual Discharge Test Certificate"],
+      "requiredSystems": ["Gas Suppression System (FM-200/Novec/CO2)", "Pre-Discharge Alarm", "Solenoid-operated dampers"],
+      "recommendations": ["Weigh all gas cylinders quarterly — replace any cylinder below 5% of rated fill weight", "Test pre-discharge alarm annually", "Ensure discharge nozzle locations are not blocked by server racks or new equipment additions"]
+    },
+
+    {
+      "id": "NBC-6.1.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "6.1.1",
+      "title": "Electrical Installations — Fire Safety Requirements",
+      "category": "Electrical Safety",
+      "requirement": "All electrical installations shall comply with IE Rules 1956 and IS 732. Cable trays and conduits passing through fire-rated walls/floors shall be sealed with fire-rated compound. Distribution boards shall be enclosed and not installed in stairways. Thermal imaging survey of HV/LV equipment mandatory annually.",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Chief Electrical Inspector / Local Fire Department",
+      "whyItApplies": "Electrical faults are the number one cause of fires in Indian commercial buildings. Thermal imaging identifies overloaded circuits and loose connections before they cause fires.",
+      "consequences": "Electrical fire; total loss; insurance claim rejection if electrical safety certificate is invalid; prosecution.",
+      "requiredDocuments": ["Electrical Safety Certificate (from Licensed Electrical Contractor)", "Thermal Imaging Report", "Earthing Test Certificate"],
+      "requiredSystems": [],
+      "recommendations": ["Conduct thermal imaging of all HV/LV panels annually", "Renew Electrical Safety Certificate annually", "Replace any cable showing signs of overheating or insulation damage immediately"]
+    },
+
+    {
+      "id": "NBC-6.2.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "6.2.1",
+      "title": "Diesel Generator — Fire Safety",
+      "category": "Electrical Safety",
+      "requirement": "DG sets shall be installed in a dedicated fire-rated room (2-hour minimum FRR). Day tank capacity not to exceed 990 litres. Day tank shall have bunded containment. Exhaust system shall be insulated and routed away from combustibles. Fire extinguisher (CO2 or ABC) shall be installed adjacent to each DG set.",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department / PESO (if above 990 L storage)",
+      "whyItApplies": "DG fuel storage and hot exhaust systems create significant ignition risk. Uncontained fuel spills have caused multiple fatal fires in Indian commercial buildings.",
+      "consequences": "Fuel fire; explosion risk if vapours accumulate; loss of emergency power; NOC non-compliance.",
+      "requiredDocuments": ["DG Room Fire Rating Certificate", "PESO Licence (if storage >990L)", "Earthing Certificate for DG"],
+      "requiredSystems": ["CO2 or ABC Extinguisher at DG", "Bunded Containment for Fuel Tank"],
+      "recommendations": ["Verify day tank containment bund is intact and free of spills", "Ensure DG exhaust exits away from air intakes and combustibles", "Conduct monthly DG run test and record in log"]
+    },
+
+    {
+      "id": "NBC-6.3.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "6.3.1",
+      "title": "HVAC — Fire Dampers and Smoke Control",
+      "category": "HVAC and Smoke Control",
+      "requirement": "Fire dampers shall be installed wherever air handling ducts penetrate fire-rated walls or floors. Smoke dampers shall be installed in HVAC systems serving more than one fire compartment. Dampers shall be interlocked with the fire alarm system. HVAC shall shut down (or switch to smoke control mode) on fire alarm activation.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 15,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "HVAC systems are the primary pathway for smoke and toxic gases to spread between floors and compartments. A building with unprotected HVAC ducts has no effective compartmentation.",
+      "consequences": "Smoke spreads beyond fire origin floor; multiple floors become untenable; mass evacuation required; increased casualties.",
+      "requiredDocuments": ["HVAC System Fire Integration Design", "Damper Test Report", "HVAC/Fire Alarm Interlock Test Certificate"],
+      "requiredSystems": ["Fire Dampers", "Smoke Dampers", "Mechanical Smoke Exhaust (for >30m buildings)"],
+      "recommendations": ["Test fire damper closure from fire alarm signal annually", "Access all damper locations and verify free operation — many dampers seize due to dust/disuse", "Map all duct penetrations through fire barriers and verify damper presence"]
+    },
+
+    {
+      "id": "NBC-7.1.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "7.1.1",
+      "title": "Fire Safety Plan and Emergency Response Procedure",
+      "category": "Fire Safety Management",
+      "requirement": "Every building shall have a documented Fire Safety Plan including: evacuation procedures, warden assignments (1 warden per 500 sqm or per floor), assembly point locations, fire equipment locations, emergency contact directory, and fire brigade response information. Plan shall be updated when layout or occupancy changes.",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Without a documented and practiced emergency plan, occupants do not know evacuation routes, wardens are not designated, and fire brigade response is delayed. The plan must be rehearsed to be effective.",
+      "consequences": "Disorganised evacuation; delayed fire brigade call; warden failure; increased casualties; prosecution for negligence.",
+      "requiredDocuments": ["Fire Safety Plan (current year)", "Warden Appointment Letters", "Assembly Point Drawing"],
+      "requiredSystems": [],
+      "recommendations": ["Review and update Fire Safety Plan annually or after any layout change", "Conduct evacuation drill twice per year", "Display evacuation plan on every floor near exit staircases", "Maintain fire warden register with current contact details"]
+    },
+
+    {
+      "id": "NBC-7.2.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "7.2.1",
+      "title": "Fire Safety Training",
+      "category": "Fire Safety Management",
+      "requirement": "All occupants shall receive basic fire safety awareness training annually. Fire wardens shall receive enhanced training covering use of extinguishers, alarm procedures, evacuation coordination, and fire brigade liaison. Training shall be documented with date, attendees, and topics covered.",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Training transforms passive bystanders into active participants in fire emergency response. Trained wardens can ensure orderly evacuation within NBC time limits.",
+      "consequences": "Panic during evacuation; untrained occupants delay evacuation; fire warden fails to perform duties; potential prosecution for negligence.",
+      "requiredDocuments": ["Training Attendance Register", "Training Calendar"],
+      "requiredSystems": [],
+      "recommendations": ["Schedule annual fire safety training for all staff", "Train new employees as part of induction programme", "Conduct live extinguisher training with controlled fire (outdoor)"]
+    },
+
+    {
+      "id": "NBC-8.1.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "8.1.1",
+      "title": "Basement Fire Safety",
+      "category": "Basement Requirements",
+      "requirement": "Basements shall have mechanical smoke exhaust capable of 6 air changes per hour (or as per NBC Table 11). Each basement level shall have at least 2 exits opening directly to outside or smoke-free staircase. Basements shall have automatic sprinkler coverage throughout. No combustible materials shall be stored in basements exceeding NBC limits.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["all"],
+        "basementsMin": 1,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department",
+      "whyItApplies": "Basements are the most dangerous area during a fire due to accumulation of smoke (which is denser than air at low temperatures), limited natural ventilation, and restricted access for fire brigade.",
+      "consequences": "Basement fire rapidly becomes unsurvivable; fire brigade cannot safely enter; total loss of basement contents and structure.",
+      "requiredDocuments": ["Basement Smoke Exhaust Design", "Basement Sprinkler Coverage Certificate", "Basement Exit Plan"],
+      "requiredSystems": ["Mechanical Smoke Exhaust", "Automatic Sprinklers", "Emergency Lighting"],
+      "recommendations": ["Test smoke exhaust system quarterly", "Ensure all basement exit routes are maintained clear at all times", "Limit combustible storage in basement car parks — enforce strictly", "Check basement ventilation louvers are not blocked by vehicles or storage"]
+    },
+
+    {
+      "id": "NBC-9.1.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "9.1.1",
+      "title": "Hospital-Specific: Horizontal Evacuation",
+      "category": "Healthcare Specific",
+      "requirement": "Hospitals shall implement a RACE/PASS-based fire response and horizontal evacuation protocol. Patients unable to self-evacuate shall be moved to adjacent smoke compartment ('defend in place' for ICU/critical care). Each floor shall have at least one refuge zone capable of holding non-ambulatory patients.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["hospital"],
+        "heightMin": 0,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["B1","B2"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department / NABH",
+      "whyItApplies": "Vertical evacuation of bedridden patients is not feasible within standard evacuation times. Horizontal compartmentation allows patients to be moved to safety on the same floor, eliminating staircase dependence.",
+      "consequences": "Inability to evacuate non-ambulatory patients; patient fatalities; hospital licence revocation; criminal prosecution.",
+      "requiredDocuments": ["Hospital Emergency Response Plan (HERP)", "Horizontal Evacuation Procedure", "Patient Wristband/Tagging System"],
+      "requiredSystems": ["Horizontal Fire Barriers with Self-Closing Fire Doors", "Refuge Areas per Floor", "Staff Call System"],
+      "recommendations": ["Conduct quarterly evacuation drills using dummy patients", "Ensure every nurse station has laminated evacuation procedure", "Identify and tag patients by evacuation priority", "Train all nursing staff in patient relocation techniques"]
+    },
+
+    {
+      "id": "NBC-9.2.1",
+      "standard": "NBC 2016",
+      "part": "Part 4 — Fire and Life Safety",
+      "clause": "9.2.1",
+      "title": "High-Rise Buildings — Refuge Floor",
+      "category": "High-Rise Requirements",
+      "requirement": "Buildings exceeding 60m shall have at least one refuge floor at not more than every 25 floors. Refuge floor shall be open to external air on at least two sides. Structural elements of refuge floor shall have minimum 4-hour FRR. No combustible materials permitted on refuge floor.",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["residential_tower","hotel","mixed_use","airport"],
+        "heightMin": 60,
+        "heightMax": null,
+        "areaMin": 0,
+        "occupancyGroups": ["A1","A2","C","D","E","F"],
+        "basementsMin": 0,
+        "states": ["all"]
+      },
+      "authority": "Local Fire Department / Urban Development Authority",
+      "whyItApplies": "Evacuation of occupants from above 60m can take over 60 minutes. Refuge floors provide intermediate safe havens where occupants can wait for fire brigade assistance.",
+      "consequences": "Occupants unable to complete full building evacuation; entrapment in untenable staircase; fatalities.",
+      "requiredDocuments": ["Refuge Floor Design Certificate", "FRR Certificate for Refuge Floor Structure"],
+      "requiredSystems": ["Two-way Communication at Refuge Floor", "Emergency Lighting", "Signage at Stairs indicating Refuge Floor location"],
+      "recommendations": ["Ensure refuge floors are completely clear of any materials", "Test two-way communication system to fire command centre monthly", "Display clear signage at each staircase landing indicating refuge floor location"]
+    }
+
+  ]
+}

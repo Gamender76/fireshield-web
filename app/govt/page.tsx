@@ -5,6 +5,7 @@ import Badge from '@/components/ui/Badge'
 import ScoreRing from '@/components/ui/ScoreRing'
 import { BarChart, LineChart } from '@/components/charts/Charts'
 import { useState } from 'react'
+import { TrendingUp, TrendingDown } from 'lucide-react'
 
 const OFFICER = { name:'A.K. Sharma', jurisdiction:'Bengaluru Urban', state:'Karnataka', dept:'Karnataka State Fire & Emergency Services' }
 
@@ -251,12 +252,7 @@ export default function GovtPage() {
         </div>
       )}
 
-      {tab === 'Analytics' && (
-        <div className="card text-center py-16 text-[var(--text-muted)]">
-          <div className="text-4xl mb-2">📊</div>
-          <div className="font-medium">Advanced Analytics — coming in Phase 3</div>
-        </div>
-      )}
+      {tab === 'Analytics' && <GovtAnalyticsInline />}
 
       {/* Issue Notice Modal */}
       {noticeModal && (
@@ -303,5 +299,162 @@ export default function GovtPage() {
         </div>
       )}
     </DashboardLayout>
+  )
+}
+
+// ─── Inline Analytics (replaces Coming Soon) ─────────────────────────────────
+const ANA_ZONE_DATA = [
+  { zone:'Whitefield',    score:78, buildings:42, critical:3,  color:'#f59e0b' },
+  { zone:'Koramangala',   score:65, buildings:31, critical:7,  color:'#ef4444' },
+  { zone:'MG Road',       score:82, buildings:28, critical:2,  color:'#22c55e' },
+  { zone:'Indiranagar',   score:71, buildings:35, critical:4,  color:'#f59e0b' },
+  { zone:'Hebbal',        score:59, buildings:24, critical:9,  color:'#ef4444' },
+  { zone:'Yelahanka',     score:74, buildings:19, critical:2,  color:'#f59e0b' },
+  { zone:'JP Nagar',      score:68, buildings:27, critical:5,  color:'#ef4444' },
+]
+
+const ANA_NOC_TREND = [
+  { month:'Jan', issued:12, renewed:8  }, { month:'Feb', issued:15, renewed:11 },
+  { month:'Mar', issued:10, renewed:9  }, { month:'Apr', issued:18, renewed:14 },
+  { month:'May', issued:14, renewed:12 }, { month:'Jun', issued:11, renewed:10 },
+]
+
+const AUDIT_TREND = [
+  { month:'Jan', completed:18, failed:4 }, { month:'Feb', completed:22, failed:3 },
+  { month:'Mar', completed:19, failed:6 }, { month:'Apr', completed:25, failed:3 },
+  { month:'May', completed:21, failed:5 }, { month:'Jun', completed:17, failed:2 },
+]
+
+const ENFORCEMENT = [
+  { zone:'Koramangala', notices:12, closures:2, fines:3, trend:'up'   },
+  { zone:'Hebbal',      notices:18, closures:4, fines:5, trend:'up'   },
+  { zone:'Whitefield',  notices:6,  closures:0, fines:1, trend:'down' },
+  { zone:'Indiranagar', notices:9,  closures:1, fines:2, trend:'flat' },
+  { zone:'MG Road',     notices:4,  closures:0, fines:0, trend:'down' },
+]
+
+function GovtAnalyticsInline() {
+  const [atab, setAtab] = useState('Overview')
+  const ATABS = ['Overview', 'Zone Comparison', 'Enforcement', 'NOC Analytics']
+
+  return (
+    <div className="space-y-4">
+      <div className="flex gap-1 border-b border-[var(--border)] mb-4">
+        {ATABS.map(t => (
+          <button key={t} onClick={() => setAtab(t)}
+            className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${atab===t?'border-amber-400 text-[var(--text)]':'border-transparent text-[var(--text-muted)] hover:text-[var(--text)]'}`}>
+            {t}
+          </button>
+        ))}
+      </div>
+
+      {atab === 'Overview' && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {[{l:'Total Buildings',v:'1,284',sub:'Bengaluru Urban',c:'blue'},{l:'Audits This Month',v:'24',sub:'+3 vs last month',c:'green'},{l:'NOC Issued YTD',v:'842',sub:'FY 2025–26',c:'amber'},{l:'Pending Clearance',v:'38',sub:'Awaiting inspection',c:'red'}].map(k=>(
+              <div key={k.l} className="card">
+                <div className="text-xs text-[var(--text-muted)] mb-1">{k.l}</div>
+                <div className={`text-2xl font-black ${k.c==='blue'?'text-blue-600':k.c==='green'?'text-green-600':k.c==='amber'?'text-amber-500':'text-red-600'}`}>{k.v}</div>
+                <div className="text-[10px] text-[var(--text-muted)] mt-0.5">{k.sub}</div>
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="card">
+              <h3 className="font-semibold text-[var(--text)] mb-1">Monthly Audit Activity</h3>
+              <p className="text-xs text-[var(--text-muted)] mb-3">Completed vs failed — FY 2025–26</p>
+              <BarChart data={AUDIT_TREND} xKey="month" bars={[{key:'completed',label:'Completed',color:'#22c55e'},{key:'failed',label:'Failed',color:'#ef4444'}]} />
+            </div>
+            <div className="card">
+              <h3 className="font-semibold text-[var(--text)] mb-1">Zone Compliance Overview</h3>
+              <p className="text-xs text-[var(--text-muted)] mb-3">Bengaluru zones by compliance score</p>
+              <div className="space-y-2">
+                {ANA_ZONE_DATA.map(z => (
+                  <div key={z.zone} className="flex items-center gap-2">
+                    <span className="text-xs text-[var(--text-muted)] w-24 shrink-0">{z.zone}</span>
+                    <div className="flex-1 h-2.5 bg-slate-100 rounded-full">
+                      <div className="h-2.5 rounded-full transition-all" style={{width:`${z.score}%`,background:z.color}} />
+                    </div>
+                    <span className="text-xs font-semibold w-8 text-right">{z.score}%</span>
+                    <span className="text-[10px] text-red-500 w-12 text-right">{z.critical} critical</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {atab === 'Zone Comparison' && (
+        <div className="space-y-4">
+          <div className="card">
+            <h3 className="font-semibold text-[var(--text)] mb-3">Zone-wise Compliance Ranking</h3>
+            <table className="data-table">
+              <thead><tr><th>Rank</th><th>Zone</th><th>Buildings</th><th>Compliance</th><th>Critical Findings</th><th>Status</th></tr></thead>
+              <tbody>
+                {[...ANA_ZONE_DATA].sort((a,b)=>b.score-a.score).map((z,i)=>(
+                  <tr key={z.zone}>
+                    <td className="font-bold text-lg text-[var(--text-muted)]">#{i+1}</td>
+                    <td className="font-medium text-[var(--text)]">{z.zone}</td>
+                    <td className="text-center">{z.buildings}</td>
+                    <td>
+                      <div className="flex items-center gap-2">
+                        <div className="w-20 h-2 bg-slate-100 rounded-full"><div className="h-2 rounded-full" style={{width:`${z.score}%`,background:z.color}}/></div>
+                        <span className="font-semibold">{z.score}%</span>
+                      </div>
+                    </td>
+                    <td className="text-center"><span className={`font-semibold ${z.critical>=7?'text-red-600':z.critical>=4?'text-amber-600':'text-green-600'}`}>{z.critical}</span></td>
+                    <td><span className={`text-xs px-2 py-0.5 rounded-full font-medium ${z.score>=80?'bg-green-100 text-green-700':z.score>=70?'bg-amber-100 text-amber-700':'bg-red-100 text-red-700'}`}>{z.score>=80?'Good':z.score>=70?'Monitor':'At Risk'}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {atab === 'Enforcement' && (
+        <div className="card">
+          <h3 className="font-semibold text-[var(--text)] mb-3">Enforcement Actions — FY 2025–26</h3>
+          <table className="data-table">
+            <thead><tr><th>Zone</th><th>Notices Issued</th><th>Closures</th><th>Fines Levied</th><th>Trend</th></tr></thead>
+            <tbody>
+              {ENFORCEMENT.map(e=>(
+                <tr key={e.zone}>
+                  <td className="font-medium text-[var(--text)]">{e.zone}</td>
+                  <td className="text-center font-semibold text-amber-600">{e.notices}</td>
+                  <td className="text-center font-semibold text-red-600">{e.closures}</td>
+                  <td className="text-center font-semibold text-purple-600">{e.fines}</td>
+                  <td>
+                    {e.trend==='up' ? <span className="flex items-center gap-1 text-red-500 text-xs font-medium"><TrendingUp size={12}/>Increasing</span>
+                    : e.trend==='down' ? <span className="flex items-center gap-1 text-green-500 text-xs font-medium"><TrendingDown size={12}/>Decreasing</span>
+                    : <span className="text-xs text-[var(--text-muted)]">Stable</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {atab === 'NOC Analytics' && (
+        <div className="space-y-4">
+          <div className="card">
+            <h3 className="font-semibold text-[var(--text)] mb-1">NOC Issuance Trend</h3>
+            <p className="text-xs text-[var(--text-muted)] mb-3">Issued vs Renewed — FY 2025–26</p>
+            <LineChart data={ANA_NOC_TREND} xKey="month" lines={[{key:'issued',label:'NOC Issued',color:'#22c55e'},{key:'renewed',label:'Renewed',color:'#60a5fa'}]} />
+          </div>
+          <div className="grid grid-cols-3 gap-4">
+            {[{l:'Avg Processing Time',v:'18 days',s:'Target: 30 days'},{l:'First-Time Approval',v:'74%',s:'Applications approved without deficiency'},{l:'Deficiency Rate',v:'26%',s:'Required resubmission'}].map(k=>(
+              <div key={k.l} className="card text-center">
+                <div className="text-2xl font-black text-amber-500 mb-1">{k.v}</div>
+                <div className="text-xs font-semibold text-[var(--text)]">{k.l}</div>
+                <div className="text-[10px] text-[var(--text-muted)] mt-0.5">{k.s}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   )
 }

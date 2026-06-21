@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "description": "Version history for all fire safety codes and standards tracked by FireShield AI. The regulation engine reads this file to display version timelines, upcoming changes, and draft amendments. No code changes required when new versions are published — update this file only.",
+    "lastUpdated": "2025-06-21"
+  },
+  "standards": [
+    {
+      "standardId": "NBC",
+      "fullName": "National Building Code of India",
+      "issuedBy": "Bureau of Indian Standards (BIS)",
+      "governingBody": "Ministry of Housing and Urban Affairs (MoHUA)",
+      "portalUrl": "https://bis.gov.in",
+      "versions": [
+        {
+          "id": "NBC-1970",
+          "version": "NBC 1970",
+          "status": "SUPERSEDED",
+          "publishedDate": "1970-01-01",
+          "supersededDate": "1983-01-01",
+          "supersededBy": "NBC-1983",
+          "keyChanges": [
+            "First edition of the National Building Code of India",
+            "Established basic fire safety requirements for buildings",
+            "Introduced occupancy group classification"
+          ],
+          "applicableParts": ["Part IV — Fire Safety"]
+        },
+        {
+          "id": "NBC-1983",
+          "version": "NBC 1983",
+          "status": "SUPERSEDED",
+          "publishedDate": "1983-01-01",
+          "supersededDate": "2005-01-01",
+          "supersededBy": "NBC-2005",
+          "keyChanges": [
+            "Revised fire resistance ratings for structural elements",
+            "Introduced mandatory fire detection requirements for high-rise buildings",
+            "Updated exit width and travel distance requirements",
+            "Aligned with IS standards for fire systems"
+          ],
+          "applicableParts": ["Part IV — Fire Safety"]
+        },
+        {
+          "id": "NBC-2005",
+          "version": "NBC 2005",
+          "status": "SUPERSEDED",
+          "publishedDate": "2005-01-01",
+          "supersededDate": "2016-11-01",
+          "supersededBy": "NBC-2016",
+          "keyChanges": [
+            "Major restructuring into 9 parts",
+            "Introduced sprinkler requirements for buildings above 15m",
+            "Added smoke management requirements",
+            "Introduced firefighting lift requirements",
+            "Enhanced hospital fire safety provisions"
+          ],
+          "applicableParts": ["Part 4 — Fire and Life Safety"]
+        },
+        {
+          "id": "NBC-2016",
+          "version": "NBC 2016",
+          "status": "CURRENT",
+          "publishedDate": "2016-11-01",
+          "supersededDate": null,
+          "supersededBy": null,
+          "effectiveFrom": "2016-11-01",
+          "documentReference": "BIS SP 7:2016",
+          "keyChanges": [
+            "Comprehensive revision with enhanced fire and life safety provisions",
+            "Mandatory sprinkler systems for shopping malls above 1000 sqm",
+            "Staircase pressurisation mandatory above 30m",
+            "Refuge floors required for buildings above 60m",
+            "Enhanced hospital fire provisions — horizontal evacuation",
+            "Kitchen suppression requirements for commercial cooking",
+            "Revised means of escape provisions aligned with international standards",
+            "Added gas suppression requirements for server rooms and LV rooms",
+            "Enhanced basement fire safety requirements",
+            "Introduced voice alarm requirements for assembly occupancies"
+          ],
+          "applicableParts": [
+            "Part 4 — Fire and Life Safety",
+            "Part 8 — Building Services (Fire-related provisions)",
+            "Part 3 — Development Control Rules (setbacks for fire access)"
+          ],
+          "amendments": [
+            {
+              "amendmentNo": "AMD 1",
+              "date": "2019-06-01",
+              "description": "Clarification on sprinkler system requirements for mixed-use buildings"
+            },
+            {
+              "amendmentNo": "AMD 2",
+              "date": "2022-01-01",
+              "description": "Updated fire resistance rating requirements for structural elements in seismic zones"
+            }
+          ],
+          "implementationStatus": {
+            "Karnataka": "Adopted",
+            "Maharashtra": "Adopted",
+            "Delhi": "Adopted",
+            "Tamil Nadu": "Adopted",
+            "Gujarat": "Adopted",
+            "Madhya Pradesh": "Adopted",
+            "Rajasthan": "Adopted",
+            "West Bengal": "Partially Adopted",
+            "Uttar Pradesh": "Adopted",
+            "Telangana": "Adopted"
+          }
+        },
+        {
+          "id": "NBC-FUTURE",
+          "version": "NBC (Next Revision — TBD)",
+          "status": "ANTICIPATED",
+          "publishedDate": null,
+          "anticipatedYear": "TBD",
+          "supersededDate": null,
+          "supersededBy": null,
+          "note": "BIS periodically revises the NBC. The FireShield AI regulation engine is configuration-driven — when the next revision is published, only the JSON configuration files need to be updated. No application code changes or redeployment required.",
+          "anticipatedChanges": [
+            "Enhanced provisions for EV charging areas in basements",
+            "Updated requirements for lithium-ion battery storage",
+            "Revised fire safety requirements for data centres",
+            "Enhanced provisions for high-density residential towers above 60m",
+            "Updated requirements for solar panel installations",
+            "New provisions for modular and prefabricated construction",
+            "Enhanced provisions for green/sustainable buildings",
+            "Alignment with international standards (NFPA, BS EN, ISO)"
+          ],
+          "engineReadiness": "The FireShield AI regulation engine is pre-structured to support all anticipated change categories. Effective date, superseded date, clause cross-references, and applicability filters are already parameterised in the data model."
+        }
+      ]
+    },
+
+    {
+      "standardId": "BIS-IS2189",
+      "fullName": "IS 2189 — Selection, Installation and Maintenance of Automatic Fire Detection and Alarm Systems",
+      "issuedBy": "Bureau of Indian Standards",
+      "versions": [
+        { "id": "IS2189-1976", "version": "IS 2189:1976", "status": "SUPERSEDED", "publishedDate": "1976-01-01", "supersededDate": "1988-01-01", "keyChanges": ["First edition"] },
+        { "id": "IS2189-1988", "version": "IS 2189:1988", "status": "SUPERSEDED", "publishedDate": "1988-01-01", "supersededDate": "1999-01-01", "keyChanges": ["Enhanced detector spacing requirements"] },
+        { "id": "IS2189-1999", "version": "IS 2189:1999", "status": "SUPERSEDED", "publishedDate": "1999-01-01", "supersededDate": "2008-01-01", "keyChanges": ["Introduced addressable system requirements"] },
+        { "id": "IS2189-2008", "version": "IS 2189:2008", "status": "CURRENT", "publishedDate": "2008-01-01", "supersededDate": null, "keyChanges": ["Current version. Comprehensive requirements for addressable and conventional systems, AMC provisions, testing schedules."] }
+      ]
+    },
+
+    {
+      "standardId": "BIS-IS15105",
+      "fullName": "IS 15105 — Design and Installation of Fixed Automatic Sprinkler Fire Extinguishing Systems",
+      "issuedBy": "Bureau of Indian Standards",
+      "versions": [
+        { "id": "IS15105-2002", "version": "IS 15105:2002", "status": "CURRENT", "publishedDate": "2002-01-01", "supersededDate": null, "keyChanges": ["Replaced the older TAC (Tariff Advisory Committee) rules for sprinkler systems. Introduced hydraulic design methodology. Current version."] }
+      ]
+    },
+
+    {
+      "standardId": "BIS-IS3844",
+      "fullName": "IS 3844 — Code of Practice for Installation and Maintenance of Internal Fire Hydrants and Hose Reels",
+      "issuedBy": "Bureau of Indian Standards",
+      "versions": [
+        { "id": "IS3844-1966", "version": "IS 3844:1966", "status": "SUPERSEDED", "publishedDate": "1966-01-01", "supersededDate": "1989-01-01", "keyChanges": ["First edition"] },
+        { "id": "IS3844-1989", "version": "IS 3844:1989", "status": "CURRENT", "publishedDate": "1989-01-01", "supersededDate": null, "keyChanges": ["Current version. Revised pipe material, pressure ratings, and testing requirements. Reaffirmed 2018."] }
+      ]
+    },
+
+    {
+      "standardId": "PESO-PA1934",
+      "fullName": "Petroleum Act 1934 and associated rules",
+      "issuedBy": "PESO, DPIIT",
+      "versions": [
+        { "id": "PA-1934", "version": "Petroleum Act 1934", "status": "CURRENT", "publishedDate": "1934-01-01", "supersededDate": null, "keyChanges": ["Amended multiple times. Latest amendment: 2022."] },
+        { "id": "GCR-2016", "version": "Gas Cylinder Rules 2016", "status": "CURRENT", "publishedDate": "2016-01-01", "supersededDate": null, "keyChanges": ["Replaced Gas Cylinder Rules 2004. Enhanced safety requirements for all compressed gas cylinders."] },
+        { "id": "SMPVR-2016", "version": "Static and Mobile Pressure Vessels Rules 2016", "status": "CURRENT", "publishedDate": "2016-01-01", "supersededDate": null, "keyChanges": ["Replaced Static and Mobile Pressure Vessels Rules 1981."] }
+      ]
+    },
+
+    {
+      "standardId": "STATE-KA",
+      "fullName": "Karnataka State Fire and Emergency Services Act and Rules",
+      "issuedBy": "KSFES, Government of Karnataka",
+      "versions": [
+        { "id": "KA-1964", "version": "Karnataka Fire Force Act 1964", "status": "CURRENT", "publishedDate": "1964-01-01", "supersededDate": null, "keyChanges": ["Core act. Amended in 2001, 2010, 2019, 2022."] },
+        { "id": "KA-BBMP-2003", "version": "Bruhat Bengaluru Mahanagara Palike Building Bylaws 2003", "status": "CURRENT", "publishedDate": "2003-01-01", "supersededDate": null, "keyChanges": ["Amended in 2021. Applicable to BBMP jurisdiction. Governs high-rise fire safety provisions in Bengaluru."] }
+      ]
+    },
+
+    {
+      "standardId": "STATE-MH",
+      "fullName": "Maharashtra Fire Prevention and Life Safety Measures Act 2006",
+      "issuedBy": "Maharashtra Fire Services, Government of Maharashtra",
+      "versions": [
+        { "id": "MH-2006", "version": "Maharashtra Fire Prevention Act 2006", "status": "CURRENT", "publishedDate": "2006-01-01", "supersededDate": null, "keyChanges": ["Mandate for annual fire audit. Established empanelled auditor framework."] },
+        { "id": "MH-MUMBAI-2016", "version": "Mumbai High Rise Building Fire Safety Rules 2016", "status": "CURRENT", "publishedDate": "2016-01-01", "supersededDate": null, "keyChanges": ["Specific to buildings above 70m in Greater Mumbai. Enhanced MCGM review requirements."] }
+      ]
+    }
+  ],
+
+  "upcomingRegulations": [
+    {
+      "id": "UPCOMING-001",
+      "title": "IS Standard for EV Charging Facility Fire Safety",
+      "status": "DRAFT",
+      "issuingBody": "BIS",
+      "anticipatedDate": "2026-2027",
+      "description": "BIS is developing a dedicated Indian Standard for fire safety of EV charging installations in buildings, covering detection, suppression, and evacuation requirements for lithium-ion battery fires.",
+      "impactArea": ["warehouse", "residential_tower", "shopping_mall"],
+      "engineReadiness": "Ready — building type and critical area flags already support EV charging as a parameter"
+    },
+    {
+      "id": "UPCOMING-002",
+      "title": "IS Standard for Data Centre Fire Safety",
+      "status": "UNDER_DISCUSSION",
+      "issuingBody": "BIS",
+      "anticipatedDate": "2026-2028",
+      "description": "A dedicated BIS standard for data centres (Tier I–IV) covering gas suppression, fire zoning, cooling system fire interface, and DCIM integration with fire alarm systems.",
+      "impactArea": ["industrial", "airport"],
+      "engineReadiness": "Ready — gas suppression and server room critical area already parameterised"
+    },
+    {
+      "id": "UPCOMING-003",
+      "title": "National Fire Services Act (NFSA)",
+      "status": "DRAFT_STAGE",
+      "issuingBody": "Ministry of Home Affairs, Government of India",
+      "anticipatedDate": "2025-2027",
+      "description": "The proposed National Fire Services Act aims to create a uniform national framework for fire service standards, fire safety audits, and certification. Currently in consultation phase with state fire services.",
+      "impactArea": ["all"],
+      "engineReadiness": "Ready — national vs state authority logic already implemented in regulation engine"
+    },
+    {
+      "id": "UPCOMING-004",
+      "title": "Karnataka KSFES Rules Amendment 2025",
+      "status": "NOTIFIED",
+      "issuingBody": "KSFES, Government of Karnataka",
+      "anticipatedDate": "2025-Q4",
+      "description": "Proposed amendment to Karnataka Fire Force Act to mandate digital Fire NOC applications for all buildings above 1000 sqm, integrate with BBMP's digital building management system, and require electronic submission of fire audit reports.",
+      "impactArea": ["all"],
+      "engineReadiness": "Ready — state rule fields include portal URL and NOC form reference, which can be updated in state_rules.json"
+    },
+    {
+      "id": "UPCOMING-005",
+      "title": "NBC Amendment — Solar Panel Fire Safety",
+      "status": "ANTICIPATED",
+      "issuingBody": "BIS",
+      "anticipatedDate": "2026",
+      "description": "Expected amendment to NBC 2016 Part 4 to address fire safety requirements for rooftop and facade solar panel installations, covering fire spread prevention, fire brigade access, and suppression systems for PV installations.",
+      "impactArea": ["industrial","warehouse","shopping_mall","educational","residential_tower"],
+      "engineReadiness": "Ready — new NBC clause can be added to nbc_rules.json with applicability conditions referencing 'solar_panels' as a critical area flag"
+    }
+  ],
+
+  "engineArchitecture": {
+    "title": "Configuration-Driven Regulation Engine",
+    "principle": "FireShield AI's compliance engine reads regulations entirely from JSON configuration files. No application code encodes any specific regulation, clause number, or standard name.",
+    "updateProcess": {
+      "whenNBCIsRevised": [
+        "Add new rules to nbc_rules.json with correct clause reference and effective date",
+        "Mark superseded clauses with supersededDate field",
+        "Update building_mappings.json if required systems or documents change",
+        "Update checklist_templates.json to reflect revised checklist items",
+        "Update recommendation_templates.json if new recommendations apply"
+      ],
+      "codeChangesRequired": "None",
+      "deploymentRequired": "Static file update only (CDN invalidation if using edge cache)",
+      "timeToImplement": "Hours, not months"
+    },
+    "versioningCapabilities": [
+      "Each rule has an effective date — engine can compute applicable version for any given audit date",
+      "Superseded rules are retained for historical audit records",
+      "Draft regulations can be marked as DRAFT and excluded from active checklists while visible in the browser",
+      "State-specific adoption status tracked per standard",
+      "Upcoming regulation watch list surfaced to Admin users"
+    ]
+  }
+}

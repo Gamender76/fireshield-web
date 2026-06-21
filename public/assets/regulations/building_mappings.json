@@ -1,0 +1,369 @@
+{
+  "meta": {
+    "description": "Building type to NBC Occupancy Group mapping, applicable standards, required systems, and required documents per building type",
+    "lastUpdated": "2025-06-01"
+  },
+  "occupancyGroups": {
+    "A1": { "label": "Residential — Detached / Semi-Detached", "description": "Houses, villas, bungalows" },
+    "A2": { "label": "Residential — Flats / Apartments", "description": "Multi-storey residential flats, service apartments, dormitories" },
+    "B1": { "label": "Educational — Schools", "description": "Schools, coaching institutes, training centres" },
+    "B2": { "label": "Educational — Colleges", "description": "Colleges, universities, research institutions" },
+    "C":  { "label": "Institutional / Healthcare", "description": "Hospitals, nursing homes, clinics, prisons, detention centres" },
+    "D":  { "label": "Assembly — Low Risk", "description": "Halls, community centres, places of worship, libraries" },
+    "E":  { "label": "Assembly — High Risk", "description": "Cinemas, theatres, sports stadia, nightclubs, restaurants >50 persons" },
+    "F":  { "label": "Business", "description": "Offices, banks, professional services" },
+    "G":  { "label": "Mercantile / Retail", "description": "Shops, showrooms, malls, markets, supermarkets" },
+    "H":  { "label": "Industrial — Low Hazard", "description": "Light manufacturing, food processing, pharmaceuticals" },
+    "I":  { "label": "Industrial — High Hazard", "description": "Chemical plants, petroleum refineries, explosives manufacturing" },
+    "J":  { "label": "Storage — Low Hazard", "description": "Warehouses for non-flammable goods" },
+    "K":  { "label": "Storage — High Hazard", "description": "Warehouses for flammable goods, cold storage, bonded warehouses" },
+    "L":  { "label": "Hazardous", "description": "Paint, varnish, petroleum storage, explosives" },
+    "M":  { "label": "Mixed Use", "description": "Buildings with 2 or more occupancy types — each zone treated per its classification" }
+  },
+  "buildingTypes": {
+    "shopping_mall": {
+      "label": "Shopping Mall / Retail Complex",
+      "nbcOccupancyGroup": "G",
+      "description": "Large multi-tenant retail complex, including food courts, cinema, entertainment zones",
+      "typicalHeight": "12–40m",
+      "typicalArea": "5,000–2,00,000 sqm",
+      "riskCategory": "HIGH",
+      "applicableStandards": ["NBC 2016 Part 4", "IS 2189", "IS 15105", "IS 3844", "IS 2190", "IS 16416", "BIS SP 7"],
+      "requiredSystems": [
+        "Automatic Fire Detection (Addressable)",
+        "Automatic Sprinkler System (Wet Pipe)",
+        "Hydrant and Hose Reel System",
+        "Portable Extinguishers (ABC + CO2)",
+        "Emergency Lighting (3-hour backup if >30m)",
+        "Exit Signs and Photoluminescent Path Markers",
+        "Public Address / Voice Evacuation System",
+        "Smoke Exhaust (Food Courts, Atriums)",
+        "Staircase Pressurisation (if >30m)",
+        "Kitchen Wet Chemical Suppression (Food Court)",
+        "Fire Control Room"
+      ],
+      "requiredDocuments": [
+        "Fire NOC (annual)",
+        "Sprinkler System Commissioning Certificate",
+        "Fire Alarm System AMC Certificate",
+        "Fire Pump Test Certificate",
+        "Electrical Safety Certificate",
+        "Evacuation Plan (per floor)",
+        "Fire Safety Plan",
+        "Tenant Fire Compliance Register",
+        "Smoke Exhaust Design Certificate",
+        "Kitchen Suppression Certificate (if food court)"
+      ],
+      "requiredInspections": [
+        "Annual Fire NOC Inspection",
+        "6-Monthly Sprinkler Flow Test",
+        "Annual Fire Alarm Full Test (IS 2189)",
+        "Monthly Emergency Lighting Test",
+        "Quarterly Evacuation Drill",
+        "Annual Kitchen Suppression Service"
+      ],
+      "stateSpecificNotes": {
+        "Karnataka": "KSFES bi-annual inspection mandatory. Fire Safety Officer (FSO) appointment required.",
+        "Maharashtra": "MCGM annual audit mandatory for >10,000 sqm. Self-assessment report to CFO.",
+        "Delhi": "DFS Form 1 NOC. Annual audit by DFS-empanelled auditor."
+      }
+    },
+
+    "hospital": {
+      "label": "Hospital / Healthcare Facility",
+      "nbcOccupancyGroup": "C",
+      "description": "Acute care hospitals, nursing homes, specialty hospitals, diagnostic centres",
+      "typicalHeight": "10–80m",
+      "typicalArea": "1,000–50,000 sqm",
+      "riskCategory": "HIGH",
+      "applicableStandards": ["NBC 2016 Part 4", "IS 2189", "IS 15105", "IS 3844", "IS 11973", "NABH Standards", "PESO Medical Gas Rules"],
+      "requiredSystems": [
+        "Addressable Fire Detection with Voice Alarm",
+        "Automatic Sprinkler System (Throughout including ICU)",
+        "Hydrant and Hose Reel System",
+        "Portable Extinguishers (CO2 priority near medical equipment)",
+        "Emergency Lighting (3-hour backup mandatory)",
+        "Exit Signs",
+        "Medical Gas Pipeline Safety (MGPS) — oxygen isolation zones",
+        "Kitchen Wet Chemical Suppression",
+        "Staircase Pressurisation (if >30m)",
+        "Horizontal Fire Compartmentation (per floor)",
+        "Fire Control Room with PA System"
+      ],
+      "requiredDocuments": [
+        "Fire NOC (annual)",
+        "Hospital Emergency Response Plan (HERP)",
+        "NABH Fire Safety Compliance Certificate",
+        "MGPS Installation Certificate",
+        "PESO Medical Gas Licence",
+        "Evacuation Plan (including patient relocation procedure)",
+        "Fire Drill Records (quarterly minimum)",
+        "AMC Certificates — All Fire Systems",
+        "Electrical Safety Certificate",
+        "Structural Stability Certificate",
+        "Generator Safety Certificate"
+      ],
+      "requiredInspections": [
+        "Annual Fire NOC Inspection (state authority)",
+        "NABH Annual Assessment (fire safety section)",
+        "Quarterly Evacuation Drill (with patient simulation)",
+        "Annual Full Fire System Test (IS 2189, IS 15105)",
+        "6-Monthly MGPS Functional Test"
+      ],
+      "stateSpecificNotes": {
+        "Karnataka": "KSFES quarterly drill certification mandatory for hospitals >50 beds. Empanelled auditor required.",
+        "Maharashtra": "Maharashtra Fire Prevention Act: annual audit report mandatory.",
+        "Tamil Nadu": "TNFRS inspection mandatory post each new floor completion."
+      }
+    },
+
+    "industrial": {
+      "label": "Industrial / Manufacturing Facility",
+      "nbcOccupancyGroup": "H or I (based on hazard level)",
+      "description": "Manufacturing plants, process industries, chemical plants, pharmaceutical factories",
+      "typicalHeight": "6–25m",
+      "typicalArea": "2,000–1,00,000 sqm",
+      "riskCategory": "HIGH",
+      "applicableStandards": ["NBC 2016 Part 4", "IS 2189", "IS 15105", "IS 3844", "IS 2190", "IS 13727", "PESO Act", "Factories Act 1948", "The Environment Protection Act"],
+      "requiredSystems": [
+        "Automatic Fire Detection (Heat Detectors for High Hazard, Beam Detectors for large open areas)",
+        "Sprinkler or Deluge System (based on hazard)",
+        "Foam System (for flammable liquid storage)",
+        "Hydrant and Monitor System",
+        "Portable Extinguishers (Type matching specific hazard)",
+        "Gas Detection (for chemical plants)",
+        "HVAC Fire Dampers",
+        "Emergency Eyewash and Safety Showers (chemical areas)",
+        "On-site Fire Appliance (for high hazard industries)"
+      ],
+      "requiredDocuments": [
+        "Fire NOC",
+        "PESO Licences (petroleum, explosives, gas storage as applicable)",
+        "Factory Inspector Fire Safety Certificate",
+        "ONSITE Emergency Plan",
+        "ESH Report (annual)",
+        "Chemical Inventory and MSDS Register",
+        "Mutual Aid Scheme Agreement",
+        "Electrical Hazardous Area Classification (ATEX/IEC)",
+        "Fire Pump Test Certificate",
+        "ETP/STP Compliance (if hazardous effluents)"
+      ],
+      "requiredInspections": [
+        "Annual Fire NOC Inspection",
+        "Factories Inspector Annual Inspection",
+        "6-Monthly Full System Test",
+        "Monthly Gas Detection Calibration",
+        "Annual PESO Inspection (for licensed storage)"
+      ],
+      "stateSpecificNotes": {
+        "Gujarat": "GIDC safety regulations apply in addition. GDMA review for chemical zones.",
+        "Maharashtra": "Factories Inspector and MCGM fire inspection; mutual aid mandatory.",
+        "Tamil Nadu": "TNFRS for SIDCO/SIPCOT; on-site fire team mandatory above 100 workers."
+      }
+    },
+
+    "educational": {
+      "label": "Educational Institution",
+      "nbcOccupancyGroup": "B1 or B2",
+      "description": "Schools, colleges, universities, training centres, coaching institutes",
+      "typicalHeight": "6–30m",
+      "typicalArea": "500–20,000 sqm",
+      "riskCategory": "MEDIUM",
+      "applicableStandards": ["NBC 2016 Part 4", "IS 2189", "IS 3844", "IS 2190", "IS 9979", "State Education Department Guidelines"],
+      "requiredSystems": [
+        "Automatic Fire Detection",
+        "Manual Call Points at all exits",
+        "Hose Reels (schools >1000 sqm)",
+        "Sprinkler System (colleges above 4 floors or >5000 sqm)",
+        "Portable Extinguishers",
+        "Emergency Lighting",
+        "PA System (for campus-wide emergency)",
+        "Laboratory-specific suppression (science labs)"
+      ],
+      "requiredDocuments": [
+        "Fire NOC",
+        "Education Department Fire Safety Clearance",
+        "Evacuation Drill Records (minimum 2 per year)",
+        "Fire Warden Training Records for all staff",
+        "Chemical Storage Register (for labs)",
+        "Electrical Safety Certificate"
+      ],
+      "requiredInspections": [
+        "Annual Fire NOC Inspection",
+        "Two Evacuation Drills per Academic Year",
+        "Annual Full System Test"
+      ],
+      "stateSpecificNotes": {
+        "Karnataka": "KSFES clearance required for new school construction.",
+        "Maharashtra": "Education Department and MCGM joint inspection for buildings >15m."
+      }
+    },
+
+    "hotel": {
+      "label": "Hotel / Serviced Apartment / Resort",
+      "nbcOccupancyGroup": "E (if >50 occupants) / A2 (serviced apartments)",
+      "description": "Hotels, motels, resorts, serviced apartments, guest houses above 10 rooms",
+      "typicalHeight": "8–120m",
+      "typicalArea": "500–50,000 sqm",
+      "riskCategory": "HIGH",
+      "applicableStandards": ["NBC 2016 Part 4", "IS 2189", "IS 14489", "IS 15105", "IS 3844", "PESO LPG Rules", "Ministry of Tourism Guidelines"],
+      "requiredSystems": [
+        "Addressable Fire Detection in every guestroom and common area",
+        "Sprinkler System Throughout (including guestrooms and bathrooms)",
+        "Voice Alarm System",
+        "Hose Reels (all floors)",
+        "Portable Extinguishers",
+        "Emergency Lighting (3-hour for high-rise hotels)",
+        "Exit Signs",
+        "Kitchen Wet Chemical Suppression",
+        "LPG Safety System with Gas Interlock",
+        "Staircase Pressurisation (if >30m)",
+        "Fire Control Room (24/7 manned)"
+      ],
+      "requiredDocuments": [
+        "Fire NOC",
+        "IS 14489 Compliance Certificate",
+        "Tourism Department NOC",
+        "Bedroom Fire Safety Information Card",
+        "Kitchen Suppression Service Certificate",
+        "LPG/PESO Licence",
+        "Evacuation Plan Posted in All Guest Rooms",
+        "Fire Drill Records",
+        "24/7 Fire Watch Roster"
+      ],
+      "requiredInspections": [
+        "Annual Fire NOC Inspection",
+        "Quarterly Evacuation Drill",
+        "6-Monthly Kitchen Suppression Service",
+        "Annual Sprinkler Flow Test",
+        "Annual Full Fire Alarm Test"
+      ],
+      "stateSpecificNotes": {
+        "Karnataka": "Tourism Department and KSFES joint clearance. Heritage hotels: relaxed structural requirements with compensating measures.",
+        "Goa": "Tourism Department mandates fire safety grading for all hotels.",
+        "Delhi": "DFS Form 1 mandatory. Hotels must register with Delhi Tourism."
+      }
+    },
+
+    "residential_tower": {
+      "label": "Residential Tower / High-Rise Apartment",
+      "nbcOccupancyGroup": "A2",
+      "description": "Multi-storey residential buildings above 4 floors",
+      "typicalHeight": "12–200m",
+      "typicalArea": "1,000–50,000 sqm",
+      "riskCategory": "MEDIUM",
+      "applicableStandards": ["NBC 2016 Part 4", "IS 2189 (common areas)", "IS 15105", "IS 3844", "Local Building Bylaws"],
+      "requiredSystems": [
+        "Fire Detection in common areas, corridors, lobbies (individual apartments: strongly recommended, not mandatory for <15m)",
+        "Sprinkler in common areas (mandatory >15m)",
+        "Sprinkler in individual apartments (mandatory >30m)",
+        "Hose Reels on each floor (alternate floors for <15m)",
+        "Portable Extinguishers (lobbies and floors)",
+        "Emergency Lighting (common areas)",
+        "Exit Signs",
+        "Staircase Pressurisation (>30m)",
+        "Refuge Floor (>60m)",
+        "Firefighting Lift (>30m)",
+        "Terrace Water Tank for Fire Reserve"
+      ],
+      "requiredDocuments": [
+        "Fire NOC (Builder NOC during construction; RWA NOC for operation)",
+        "Occupancy Certificate (includes fire safety verification)",
+        "RWA Fire Safety Maintenance Register",
+        "Annual Fire System Test Certificate",
+        "AMC Agreements for all fire systems"
+      ],
+      "requiredInspections": [
+        "Annual Fire Department Inspection (states vary)",
+        "Annual Full System Test",
+        "6-Monthly Emergency Lighting Test"
+      ],
+      "stateSpecificNotes": {
+        "Maharashtra": "MCGM OC includes fire safety vetting. RWA must maintain fire safety register.",
+        "Karnataka": "BBMP OC process includes KSFES clearance. Above 60m: KSFES ongoing monitoring.",
+        "Delhi": "DDA/MCD OC requires DFS NOC. High-rise residential: DFS Form 2 renewal."
+      }
+    },
+
+    "warehouse": {
+      "label": "Warehouse / Distribution Centre / Cold Storage",
+      "nbcOccupancyGroup": "J or K (based on goods stored)",
+      "description": "Storage facilities, distribution centres, cold stores, bonded warehouses, e-commerce fulfilment centres",
+      "typicalHeight": "6–30m",
+      "typicalArea": "2,000–1,00,000 sqm",
+      "riskCategory": "MEDIUM to HIGH (based on stored goods)",
+      "applicableStandards": ["NBC 2016 Part 4", "IS 15105", "IS 3844", "IS 13727", "PESO (for flammable storage)"],
+      "requiredSystems": [
+        "In-rack Sprinkler System (for racking >3m height with combustibles)",
+        "Overhead Sprinkler System",
+        "Fire Detection (beam detectors for large open spans)",
+        "Hydrant and Hose Reel System",
+        "Portable Extinguishers",
+        "Foam System (for flammable liquid storage — Class K/L buildings)",
+        "Dock Door Fire Shutters",
+        "Smoke Venting (natural or powered)"
+      ],
+      "requiredDocuments": [
+        "Fire NOC",
+        "PESO Licence (if flammable goods stored)",
+        "Storage Classification Plan (showing goods categories per rack/zone)",
+        "Sprinkler Hydraulic Design Certificate",
+        "Electrical Safety Certificate",
+        "Goods Inventory and Hazard Classification Register"
+      ],
+      "requiredInspections": [
+        "Annual Fire NOC Inspection",
+        "Annual Sprinkler Flow Test",
+        "6-Monthly Foam System Test (if applicable)",
+        "Annual Storage Classification Audit"
+      ],
+      "stateSpecificNotes": {
+        "Maharashtra": "MIDC warehouses: MCGM + MIDC joint inspection for hazardous goods.",
+        "Gujarat": "GIDC warehouses: GDMA review for hazardous chemical storage.",
+        "Tamil Nadu": "TIDCO/SIPCOT facilities: TNFRS mandatory inspection."
+      }
+    },
+
+    "airport": {
+      "label": "Airport / Airfield",
+      "nbcOccupancyGroup": "M (Mixed — Terminal: E/D, Hangar: H, Fuel Farm: L)",
+      "description": "Civil and military airports, including terminal buildings, hangars, fuel farms, ATC towers, cargo facilities",
+      "typicalHeight": "Terminal: 10–30m; Control Tower: 30–120m",
+      "typicalArea": "5,000–5,00,000 sqm (terminal), 2,000–50,000 sqm (hangar)",
+      "riskCategory": "CRITICAL",
+      "applicableStandards": ["NBC 2016 Part 4", "ICAO Annex 14 Vol 1", "ICAO Doc 9137 Part 1", "DGCA CASR Part 139", "IS 2189", "IS 15105", "PESO Class A Petroleum (ATF)", "FAA AC 150/5210-6"],
+      "requiredSystems": [
+        "ARFF (Aircraft Rescue and Fire Fighting) Vehicles per ICAO Category",
+        "Foam Suppression at Fuel Farm",
+        "Hangar Deluge/Foam System",
+        "Terminal Fire Detection and Alarm",
+        "Terminal Sprinkler System",
+        "Hydrant System (Terminal and Apron)",
+        "Emergency Lighting (Aviation-grade, all public areas)",
+        "Voice Alarm (multilingual evacuation messages)",
+        "Airside Fire Detection and Monitoring",
+        "ATC Tower Suppression (gas suppression in equipment rooms)"
+      ],
+      "requiredDocuments": [
+        "DGCA CASR Part 139 Certification",
+        "ICAO Category Certificate (ARFF)",
+        "PESO Class A Petroleum Licence (fuel farm)",
+        "Fire NOC (Terminal Building)",
+        "Airport Emergency Plan (AEP) — DGCA approved",
+        "ARFF Vehicle Inspection Certificates",
+        "Annual ICAO Compliance Audit Report",
+        "Foam Supply and Expiry Record"
+      ],
+      "requiredInspections": [
+        "DGCA Annual Aerodrome Inspection",
+        "ICAO Safety Audit (every 3 years)",
+        "Annual ARFF Full Deployment Exercise",
+        "6-Monthly Foam System Flow Test",
+        "Monthly ARFF Vehicle Performance Test"
+      ],
+      "stateSpecificNotes": {
+        "All": "DGCA and AAI (Airports Authority of India) are primary authorities. State fire NOC required for terminal building as a public assembly. ARFF is airport-specific — not covered by state fire department."
+      }
+    }
+  }
+}

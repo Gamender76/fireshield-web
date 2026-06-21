@@ -7,11 +7,19 @@ import { BarChart, LineChart } from '@/components/charts/Charts'
 import { mockFacilities, mockAudits, mockCAs } from '@/lib/data/mockData'
 import { useState } from 'react'
 
-const FACILITY = mockFacilities.find(f => f.id === 'F001')!
-const FRI_TREND = [
-  { month:'Jan', score:75 },{ month:'Feb', score:76 },{ month:'Mar', score:78 },
-  { month:'Apr', score:79 },{ month:'May', score:81 },{ month:'Jun', score:82 },
-]
+// Facilities assigned to this safety manager (Phoenix Group)
+const ASSIGNED_FACILITIES = mockFacilities.filter(f =>
+  ['F001','F011','F012','F013','F014'].includes(f.id)
+)
+
+const FRI_TRENDS: Record<string, {month:string,score:number}[]> = {
+  F001: [{month:'Jan',score:75},{month:'Feb',score:76},{month:'Mar',score:78},{month:'Apr',score:79},{month:'May',score:81},{month:'Jun',score:82}],
+  F011: [{month:'Jan',score:68},{month:'Feb',score:69},{month:'Mar',score:70},{month:'Apr',score:71},{month:'May',score:73},{month:'Jun',score:74}],
+  F012: [{month:'Jan',score:86},{month:'Feb',score:87},{month:'Mar',score:88},{month:'Apr',score:90},{month:'May',score:91},{month:'Jun',score:91}],
+  F013: [{month:'Jan',score:82},{month:'Feb',score:83},{month:'Mar',score:85},{month:'Apr',score:86},{month:'May',score:87},{month:'Jun',score:88}],
+  F014: [{month:'Jan',score:72},{month:'Feb',score:73},{month:'Mar',score:75},{month:'Apr',score:76},{month:'May',score:78},{month:'Jun',score:79}],
+}
+
 const SYSTEM_STATUS = [
   { name:'Fire Detection System',    status:'OPERATIONAL', last:'10 Jun 2026', zones:24, ok:23, fault:1 },
   { name:'Sprinkler Network',        status:'OPERATIONAL', last:'01 Jun 2026', zones:18, ok:18, fault:0 },
@@ -25,19 +33,40 @@ const TABS = ['Overview','Findings & CAPA','Systems','Documents']
 
 export default function ManagerPage() {
   const [tab, setTab] = useState('Overview')
-  const fAudits = mockAudits.filter(a => a.facilityId === 'F001')
+  const [selectedId, setSelectedId] = useState('F001')
+
+  const FACILITY = ASSIGNED_FACILITIES.find(f => f.id === selectedId) ?? ASSIGNED_FACILITIES[0]
+  const fAudits = mockAudits.filter(a => a.facilityId === selectedId)
   const openAudits = fAudits.filter(a => a.status === 'IN_PROGRESS' || a.status === 'SCHEDULED').length
-  const fCAs = mockCAs.filter(c => c.facilityId === 'F001')
+  const fCAs = mockCAs.filter(c => c.facilityId === selectedId)
   const openCAs = fCAs.filter(c => c.status === 'OPEN' || c.status === 'IN_PROGRESS').length
   const critCAs = fCAs.filter(c => c.severity === 'CRITICAL' && c.status === 'OPEN').length
+  const FRI_TREND = FRI_TRENDS[selectedId] ?? FRI_TRENDS['F001']
 
   return (
     <DashboardLayout>
+      {/* Facility selector */}
+      <div className="flex items-center gap-3 mb-4 p-3 bg-slate-50 border border-[var(--border)] rounded-xl">
+        <span className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wide shrink-0">Viewing Facility:</span>
+        <select
+          value={selectedId}
+          onChange={e => { setSelectedId(e.target.value); setTab('Overview') }}
+          className="flex-1 border border-[var(--border)] rounded-lg px-3 py-2 text-sm font-medium text-[var(--text)] bg-white focus:outline-none focus:border-amber-400"
+        >
+          {ASSIGNED_FACILITIES.map(f => (
+            <option key={f.id} value={f.id}>{f.name} — {f.city}</option>
+          ))}
+        </select>
+        <span className={`text-xs px-2 py-1 rounded-full font-medium shrink-0 ${FACILITY.risk === 'HIGH' ? 'bg-red-100 text-red-700' : FACILITY.risk === 'MEDIUM' ? 'bg-amber-100 text-amber-700' : 'bg-green-100 text-green-700'}`}>
+          {FACILITY.risk} RISK
+        </span>
+      </div>
+
       {/* Facility header */}
       <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-5 mb-6 flex items-start justify-between gap-4">
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs bg-amber-100 text-amber-700 font-semibold px-2 py-0.5 rounded-full">Shopping Mall</span>
+            <span className="text-xs bg-amber-100 text-amber-700 font-semibold px-2 py-0.5 rounded-full capitalize">{FACILITY.type}</span>
             <span className="text-xs text-[var(--text-muted)]">{FACILITY.id}</span>
           </div>
           <h1 className="text-xl font-bold text-[var(--text)]">{FACILITY.name}</h1>
@@ -161,9 +190,35 @@ export default function ManagerPage() {
       )}
 
       {tab === 'Documents' && (
-        <div className="card text-center py-16 text-[var(--text-muted)]">
-          <div className="text-4xl mb-2">📁</div>
-          <div className="font-medium">Document Vault — coming in Phase 3</div>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-semibold text-[var(--text)]">Documents — {FACILITY.name}</h2>
+            <button className="btn btn-primary text-sm">+ Upload Document</button>
+          </div>
+          <div className="card p-0 overflow-hidden">
+            <table className="data-table">
+              <thead><tr><th>Document</th><th>Category</th><th>Uploaded</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                {[
+                  { name:'Fire Safety Plan 2026',       cat:'Plan',         uploaded:'10 Jan 2026', expiry:'10 Jan 2027', status:'VALID'    },
+                  { name:'Fire NOC — '+FACILITY.name,   cat:'NOC',          uploaded:'15 Mar 2024', expiry:FACILITY.nocExpiry, status:FACILITY.noc==='Valid'?'VALID':FACILITY.noc==='Expiring'?'EXPIRING':'EXPIRED' },
+                  { name:'AMC Certificate — Detection', cat:'AMC',          uploaded:'01 Apr 2026', expiry:'31 Mar 2027', status:'VALID'    },
+                  { name:'Evacuation Drill Record Q1',  cat:'Drill Record', uploaded:'12 Apr 2026', expiry:'N/A',         status:'VALID'    },
+                  { name:'Sprinkler Pressure Test',     cat:'Test Report',  uploaded:'05 Jun 2026', expiry:'N/A',         status:'VALID'    },
+                  { name:'AMC — Hydrant System',        cat:'AMC',          uploaded:'30 Jun 2025', expiry:'30 Jun 2026', status:'EXPIRING' },
+                ].map((d,i)=>(
+                  <tr key={i}>
+                    <td><div className="flex items-center gap-2"><span>📄</span><span className="font-medium text-sm text-[var(--text)]">{d.name}</span></div></td>
+                    <td className="text-xs text-[var(--text-muted)]">{d.cat}</td>
+                    <td className="text-sm text-[var(--text-muted)]">{d.uploaded}</td>
+                    <td className="text-sm text-[var(--text-muted)]">{d.expiry}</td>
+                    <td><Badge label={d.status} size="sm" /></td>
+                    <td><div className="flex gap-1"><button className="btn btn-ghost text-xs px-2 py-1">View</button><button className="btn btn-outline text-xs px-2 py-1">DL</button></div></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </DashboardLayout>

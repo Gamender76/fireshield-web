@@ -3,6 +3,8 @@ import DashboardLayout from '@/components/layout/DashboardLayout'
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react'
 import { ALL_FACILITIES, type Facility, type Building, type Floor, type Room, type Asset } from '@/lib/data/auditExecutionData'
 import { useAuth } from '@/lib/context/AuthContext'
+import { getAllRecommendations } from '@/lib/engine/recommendationEngine'
+import { generateChecklist, scoreChecklist, type Answer } from '@/lib/engine/checklistEngine'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type InspectionAnswer = 'YES' | 'NO' | 'NA'
@@ -22,6 +24,21 @@ interface Finding {
   severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW'
   description: string; recommendation: string; targetDays: number
   status: 'Open' | 'Acknowledged'; raisedAt: string
+}
+
+const CRITERIA = ['present','accessible','functional','expiryValid','pressureOk','signageOk','sealIntact'] as const
+
+function calcComplianceScore(assetIds: string[], inspections: Record<string, AssetInspection>): number | null {
+  let yes = 0, no = 0
+  for (const id of assetIds) {
+    const ins = inspections[id]
+    if (!ins) continue
+    for (const k of CRITERIA) {
+      if (ins[k] === 'YES') yes++
+      else if (ins[k] === 'NO') no++
+    }
+  }
+  return (yes + no) > 0 ? Math.round((yes / (yes + no)) * 100) : null
 }
 
 const BLANK_INSPECTION = (): AssetInspection => ({
@@ -299,6 +316,16 @@ function SelectFacilityView({ onSelect }: { onSelect: (f: Facility) => void }) {
 
 // ─── View: Facility ────────────────────────────────────────────────────────────
 function FacilityView({ facility:f, onSelectBuilding }: { facility: Facility; onSelectBuilding: (b:Building) => void }) {
+  const [facTab, setFacTab] = useState<'buildings'|'checklist'>('buildings')
+  const [clAnswers, setClAnswers] = useState<Record<string,Answer>>({})
+  const TYPE_MAP: Record<string,string> = { 'Mall':'shopping_mall','Shopping Mall':'shopping_mall','Hospital':'hospital','IT Park':'it_park','Industrial':'industrial' }
+  const bldType = TYPE_MAP[f.type] ?? 'shopping_mall'
+  const checklist = generateChecklist(bldType, {
+    state: f.state, buildingType: bldType,
+    occupancyGroup: 'F', heightM: 50, areaSqm: 120000, basements: 2,
+  })
+  const clScore = checklist ? scoreChecklist(checklist, clAnswers) : null
+
   return (
     <div className="space-y-5">
       <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-5">
@@ -368,6 +395,89 @@ function FacilityView({ facility:f, onSelectBuilding }: { facility: Facility; on
         <div className="card"><div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Responsible Authority</div><div className="text-sm font-medium text-slate-800">{f.authority}</div><div className="text-xs text-slate-500 mt-1">NOC: {f.nocNumber}</div></div>
         <div className="card"><div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">NOC Status</div><div className={`text-sm font-bold ${f.nocStatus==='Valid'?'text-green-700':f.nocStatus==='Expiring'?'text-amber-700':'text-red-700'}`}>{f.nocStatus} — Valid until {f.nocExpiry}</div></div>
       </div>
+
+      {/* ─── Mode selector ─────────────────────────────────────────────────────── */}
+      <div className="flex gap-2 p-1 bg-slate-100 rounded-xl w-fit">
+        {([['buildings','🏗 Asset Inspection'],['checklist','📋 Standard Checklist']] as const).map(([key,label])=>(
+          <button key={key} onClick={()=>setFacTab(key)}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${facTab===key?'bg-white shadow-sm text-slate-900':'text-slate-500 hover:text-slate-700'}`}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {/* ─── Standard Checklist (regulation engine) ───────────────────────────── */}
+      {facTab==='checklist' && checklist && (
+        <div className="space-y-4">
+          {/* Score header */}
+          {clScore && clScore.totalAnswered > 0 && (
+            <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-slate-800 to-slate-900 rounded-2xl text-white">
+              <div className="text-center">
+                <div className={`text-4xl font-black ${clScore.overallScore>=80?'text-green-400':clScore.overallScore>=65?'text-amber-400':'text-red-400'}`}>{clScore.overallScore}%</div>
+                <div className="text-slate-400 text-xs mt-0.5">Checklist Score</div>
+              </div>
+              <div className="flex-1 grid grid-cols-3 gap-3 text-center">
+                <div><div className="text-lg font-bold text-green-400">{clScore.totalAnswered-clScore.findings.length}</div><div className="text-xs text-slate-400">Compliant</div></div>
+                <div><div className="text-lg font-bold text-red-400">{clScore.findings.length}</div><div className="text-xs text-slate-400">Findings</div></div>
+                <div><div className="text-lg font-bold text-amber-400">{clScore.criticalFailures.length}</div><div className="text-xs text-slate-400">Critical Fails</div></div>
+              </div>
+              <div className="text-right text-xs text-slate-400">
+                <div>{checklist.label}</div>
+                <div className="font-mono mt-0.5">v{checklist.version}</div>
+                <div className="mt-1">Pass mark: {checklist.passMark}%</div>
+              </div>
+            </div>
+          )}
+
+          {/* Sections */}
+          {checklist.sections.map(section=>{
+            const sScore = clScore?.sectionScores[section.id]
+            const answered = section.items.filter(i=>clAnswers[i.id]).length
+            return (
+              <div key={section.id} className="card">
+                <div className="flex items-center justify-between mb-3">
+                  <div>
+                    <h3 className="font-bold text-[var(--text)]">{section.title}</h3>
+                    <div className="text-xs text-[var(--text-muted)] mt-0.5">{section.items.length} items · weight {section.weight}%</div>
+                  </div>
+                  {sScore!==undefined && answered>0 && (
+                    <span className={`text-sm font-black px-3 py-1 rounded-lg ${sScore>=80?'bg-green-100 text-green-700':sScore>=65?'bg-amber-100 text-amber-700':'bg-red-100 text-red-700'}`}>{sScore}%</span>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  {section.items.map(item=>{
+                    const ans = clAnswers[item.id] ?? null
+                    return (
+                      <div key={item.id} className={`p-3 rounded-xl border transition-all ${ans==='NO'?'bg-red-50 border-red-200':ans==='YES'?'bg-green-50 border-green-200':ans==='NA'?'bg-slate-50 border-slate-200':'border-[var(--border)]'}`}>
+                        <div className="flex items-start gap-3">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-0.5 flex-wrap">
+                              {item.critical&&<span className="text-[9px] font-bold bg-red-100 text-red-600 px-1.5 py-0.5 rounded shrink-0">CRITICAL</span>}
+                              {item.ruleRef&&<span className="text-[9px] font-mono text-slate-400 shrink-0">{item.ruleRef}</span>}
+                            </div>
+                            <p className="text-sm text-[var(--text)] leading-snug">{item.question}</p>
+                            {item.guidance&&<p className="text-[10px] text-slate-400 mt-1 italic">💡 {item.guidance}</p>}
+                          </div>
+                          <div className="flex gap-1 shrink-0">
+                            {(['YES','NO','NA'] as Answer[]).map(v=>(
+                              <button key={v} onClick={()=>setClAnswers(a=>({...a,[item.id]:ans===v?null:v}))}
+                                className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${
+                                  ans===v
+                                    ? v==='YES'?'bg-green-500 text-white border-green-500':v==='NO'?'bg-red-500 text-white border-red-500':'bg-slate-500 text-white border-slate-500'
+                                    : 'border-slate-200 text-slate-400 hover:border-slate-300'
+                                }`}>{v==='YES'?'✓':v==='NO'?'✗':'N/A'}</button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }
@@ -376,6 +486,8 @@ function FacilityView({ facility:f, onSelectBuilding }: { facility: Facility; on
 function BuildingView({ building:b, inspections, onSelectFloor }: { building:Building; inspections:Record<string,AssetInspection>; onSelectFloor:(f:Floor)=>void }) {
   const bp=getBuildingProgress(b,inspections)
   const sortedFloors=[...b.floors].sort((a,x)=>x.level-a.level)
+  const buildingAssetIds = b.floors.flatMap(fl=>fl.rooms).flatMap(r=>r.assets).map(a=>a.id)
+  const bCompScore = calcComplianceScore(buildingAssetIds, inspections)
   return (
     <div className="space-y-5">
       <div className="card">
@@ -386,6 +498,11 @@ function BuildingView({ building:b, inspections, onSelectFloor }: { building:Bui
               <h2 className="font-bold text-[var(--text)] text-lg">{b.name}</h2>
               <span className="text-xs font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded">{b.code}</span>
               <span className={`text-xs font-bold px-2 py-0.5 rounded border ${SEV_STYLE[b.riskCategory]}`}>{b.riskCategory} RISK</span>
+              {bCompScore!==null&&(
+                <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${bCompScore>=80?'bg-green-50 text-green-700 border-green-200':bCompScore>=60?'bg-amber-50 text-amber-700 border-amber-200':'bg-red-50 text-red-700 border-red-200'}`}>
+                  {bCompScore}% Compliance
+                </span>
+              )}
             </div>
             <div className="text-sm text-[var(--text-muted)]">{b.nbcGroup}</div>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mt-3 text-xs">
@@ -448,6 +565,8 @@ function BuildingView({ building:b, inspections, onSelectFloor }: { building:Bui
 // ─── View: Floor ───────────────────────────────────────────────────────────────
 function FloorView({ floor, inspections, onSelectRoom }: { floor:Floor; inspections:Record<string,AssetInspection>; onSelectRoom:(r:Room)=>void }) {
   const fp=getFloorProgress(floor,inspections)
+  const floorAssetIds = floor.rooms.flatMap(r=>r.assets).map(a=>a.id)
+  const fCompScore = calcComplianceScore(floorAssetIds, inspections)
   return (
     <div className="space-y-5">
       <div className="card">
@@ -458,6 +577,11 @@ function FloorView({ floor, inspections, onSelectRoom }: { floor:Floor; inspecti
           <div className="flex-1">
             <h2 className="font-bold text-[var(--text)] text-lg">{floor.name}</h2>
             <div className="text-xs text-[var(--text-muted)]">{floor.rooms.length} rooms · {fp.totalAssets} assets to inspect</div>
+            {fCompScore!==null&&(
+              <div className={`inline-flex items-center gap-1 mt-1 text-xs font-bold px-2 py-0.5 rounded-full border ${fCompScore>=80?'bg-green-50 text-green-700 border-green-200':fCompScore>=60?'bg-amber-50 text-amber-700 border-amber-200':'bg-red-50 text-red-700 border-red-200'}`}>
+                {fCompScore>=80?'✓':fCompScore>=60?'⚠':'✗'} {fCompScore}% Compliance
+              </div>
+            )}
           </div>
           <ProgressRing pct={fp.pct} size={56}/>
         </div>
@@ -750,7 +874,6 @@ function AuditSummaryView({ facility, inspections, findings, inspectedCount, tot
 }) {
   const allRooms = facility.buildings.flatMap(b=>b.floors).flatMap(fl=>fl.rooms)
   const allAssets = allRooms.flatMap(r=>r.assets)
-  const CRITERIA = ['present','accessible','functional','expiryValid','pressureOk','signageOk','sealIntact'] as const
   const yesCount = Object.values(inspections).reduce((s,i)=>s+CRITERIA.filter(k=>i[k]==='YES').length,0)
   const noCount  = Object.values(inspections).reduce((s,i)=>s+CRITERIA.filter(k=>i[k]==='NO').length,0)
   const naCount  = Object.values(inspections).reduce((s,i)=>s+CRITERIA.filter(k=>i[k]==='NA').length,0)
@@ -851,25 +974,218 @@ function AuditSummaryView({ facility, inspections, findings, inspectedCount, tot
         )}
       </div>
 
-      {/* Recommendations */}
+      {/* Recommendations — from engine */}
       <div className="card">
-        <h3 className="font-bold text-slate-700 mb-3">Recommendations</h3>
+        <h3 className="font-bold text-slate-700 mb-3">AI-Powered Recommendations</h3>
         <div className="space-y-2">
-          {critCount>0&&<div className="flex items-start gap-2 p-3 bg-red-50 border border-red-200 rounded-lg text-sm"><span className="text-red-500 shrink-0">🔴</span><span className="text-red-700">Address {critCount} CRITICAL finding{critCount>1?'s':''} within 24 hours — regulatory violation risk.</span></div>}
-          {highCount>0&&<div className="flex items-start gap-2 p-3 bg-orange-50 border border-orange-200 rounded-lg text-sm"><span className="text-orange-500 shrink-0">🟠</span><span className="text-orange-700">Resolve {highCount} HIGH severity finding{highCount>1?'s':''} within 7 days per NBC 2016 requirements.</span></div>}
-          {complianceScore<80&&<div className="flex items-start gap-2 p-3 bg-amber-50 border border-amber-200 rounded-lg text-sm"><span className="text-amber-500 shrink-0">⚠️</span><span className="text-amber-700">Compliance score {complianceScore}% is below the 80% threshold. Schedule follow-up inspection.</span></div>}
-          {coveragePct<100&&<div className="flex items-start gap-2 p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm"><span className="text-blue-500 shrink-0">ℹ️</span><span className="text-blue-700">{totalAssets-inspectedCount} asset{totalAssets-inspectedCount>1?'s':''} not inspected. Schedule return visit to complete coverage.</span></div>}
-          {findings.length===0&&complianceScore>=80&&<div className="flex items-start gap-2 p-3 bg-green-50 border border-green-200 rounded-lg text-sm"><span className="text-green-500 shrink-0">✅</span><span className="text-green-700">Facility demonstrates strong fire safety compliance. Maintain current maintenance schedule.</span></div>}
+          {critCount>0&&(
+            <div className="flex items-start gap-3 p-3 bg-red-50 border border-red-200 rounded-xl">
+              <span className="text-red-500 text-base shrink-0 mt-0.5">🔴</span>
+              <div>
+                <div className="text-sm font-semibold text-red-700">CRITICAL — Immediate Action Required</div>
+                <div className="text-xs text-red-600 mt-0.5">Address {critCount} critical finding{critCount>1?'s':''} within 24 hours. Under NBC 2016 Cl. 4.1, unresolved critical deficiencies constitute a regulatory violation and may trigger NOC suspension.</div>
+              </div>
+            </div>
+          )}
+          {highCount>0&&(
+            <div className="flex items-start gap-3 p-3 bg-orange-50 border border-orange-200 rounded-xl">
+              <span className="text-orange-500 text-base shrink-0 mt-0.5">🟠</span>
+              <div>
+                <div className="text-sm font-semibold text-orange-700">HIGH — 7-Day Rectification Required</div>
+                <div className="text-xs text-orange-600 mt-0.5">Resolve {highCount} high-severity finding{highCount>1?'s':''} within 7 days. Document corrective actions in the CAPA register and verify with re-inspection.</div>
+              </div>
+            </div>
+          )}
+          {complianceScore<80&&(
+            <div className="flex items-start gap-3 p-3 bg-amber-50 border border-amber-200 rounded-xl">
+              <span className="text-amber-500 text-base shrink-0 mt-0.5">⚠️</span>
+              <div>
+                <div className="text-sm font-semibold text-amber-700">Below Compliance Threshold</div>
+                <div className="text-xs text-amber-600 mt-0.5">Compliance score {complianceScore}% is below the 80% acceptable threshold. A follow-up inspection should be scheduled within 30 days to verify rectification.</div>
+              </div>
+            </div>
+          )}
+          {coveragePct<100&&(
+            <div className="flex items-start gap-3 p-3 bg-blue-50 border border-blue-200 rounded-xl">
+              <span className="text-blue-500 text-base shrink-0 mt-0.5">ℹ️</span>
+              <div>
+                <div className="text-sm font-semibold text-blue-700">Incomplete Coverage</div>
+                <div className="text-xs text-blue-600 mt-0.5">{totalAssets-inspectedCount} asset{totalAssets-inspectedCount>1?'s':''} remain uninspected ({100-coveragePct}% uncovered). Schedule return visit. Scores reflect inspected assets only and may not represent true facility status.</div>
+              </div>
+            </div>
+          )}
+          {/* Engine recommendations — top 3 by severity */}
+          {getAllRecommendations().slice(0,3).map(rec=>(
+            <div key={rec.id} className={`flex items-start gap-3 p-3 rounded-xl border ${rec.severity==='CRITICAL'?'bg-red-50 border-red-200':rec.severity==='MAJOR'?'bg-amber-50 border-amber-200':'bg-slate-50 border-slate-200'}`}>
+              <span className="text-base shrink-0 mt-0.5">{rec.severity==='CRITICAL'?'🔴':rec.severity==='MAJOR'?'🟡':'🔵'}</span>
+              <div className="flex-1 min-w-0">
+                <div className={`text-xs font-bold ${rec.severity==='CRITICAL'?'text-red-700':rec.severity==='MAJOR'?'text-amber-700':'text-slate-700'}`}>{rec.title}</div>
+                <div className="text-xs text-slate-600 mt-0.5">{rec.shortText}</div>
+                <div className="flex flex-wrap gap-3 mt-1.5 text-[10px] text-slate-400">
+                  <span>⏱ {rec.estimatedTimeline}</span>
+                  <span>💰 {rec.estimatedCost}</span>
+                  <span>📋 {rec.authority}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+          {findings.length===0&&complianceScore>=80&&(
+            <div className="flex items-start gap-2 p-3 bg-green-50 border border-green-200 rounded-xl text-sm">
+              <span className="text-green-500 shrink-0">✅</span>
+              <span className="text-green-700">Excellent compliance. No critical findings raised. Maintain current maintenance schedule and confirm next audit date with Safety Manager.</span>
+            </div>
+          )}
         </div>
       </div>
 
       {/* Actions */}
       <div className="flex flex-wrap gap-3 print:hidden">
         <button onClick={()=>window.print()} className="btn btn-primary flex items-center gap-2">🖨️ Print Report</button>
-        <button className="btn btn-outline flex items-center gap-2">📄 Download PDF</button>
+        <button className="btn btn-outline flex items-center gap-2" onClick={()=>{
+          const el=document.getElementById('report-preview'); if(el) el.style.display='flex'
+        }}>📄 Full Report Preview</button>
         <button className="btn btn-outline flex items-center gap-2">📤 Submit to Safety Manager</button>
         <button onClick={onBack} className="btn btn-ghost">← Back to Facility</button>
         <button onClick={onReset} className="btn btn-ghost text-red-500">Start New Audit</button>
+      </div>
+
+      {/* ─── Full Report Preview ───────────────────────────────────────────────── */}
+      <div id="report-preview" style={{display:'none'}} className="fixed inset-0 z-50 bg-black/60 items-start justify-center overflow-y-auto p-4">
+        <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl my-4">
+          {/* Preview header */}
+          <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 print:hidden">
+            <span className="font-bold text-slate-800">Audit Report Preview</span>
+            <div className="flex gap-2">
+              <button onClick={()=>window.print()} className="btn btn-primary text-sm">🖨️ Print</button>
+              <button onClick={()=>{const el=document.getElementById('report-preview');if(el)el.style.display='none'}} className="btn btn-outline text-sm">Close</button>
+            </div>
+          </div>
+
+          {/* Report body */}
+          <div className="p-8 space-y-6 text-slate-800" id="printable-report">
+            {/* Cover */}
+            <div className="border-b-2 border-slate-900 pb-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <div className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-1">FireShield AI™ — Audit Report</div>
+                  <h1 className="text-2xl font-black text-slate-900">{facility.name}</h1>
+                  <p className="text-slate-500 mt-1">{facility.org} · {facility.city}, {facility.state}</p>
+                </div>
+                <div className="text-right text-sm text-slate-500">
+                  <div className="font-mono font-bold text-slate-700 text-base">{auditNo}</div>
+                  <div className="mt-1">{new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</div>
+                  <div>Auditor: Priya Nair</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Executive Summary */}
+            <div>
+              <h2 className="text-base font-black text-slate-800 uppercase tracking-wide mb-3 border-b border-slate-200 pb-1">1. Executive Summary</h2>
+              <div className="grid grid-cols-3 gap-3 mb-4">
+                {[
+                  {label:'Compliance Score',value:`${complianceScore}%`,color:complianceScore>=80?'text-green-600':complianceScore>=60?'text-amber-600':'text-red-600'},
+                  {label:'Risk Score',value:`${riskScore}%`,color:riskScore>=80?'text-green-600':riskScore>=60?'text-amber-600':'text-red-600'},
+                  {label:'Readiness Score',value:`${readinessScore}%`,color:readinessScore>=80?'text-green-600':readinessScore>=60?'text-amber-600':'text-red-600'},
+                ].map(s=>(
+                  <div key={s.label} className="text-center border border-slate-200 rounded-lg p-3">
+                    <div className={`text-3xl font-black ${s.color}`}>{s.value}</div>
+                    <div className="text-xs text-slate-500 mt-0.5">{s.label}</div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A fire safety audit of <strong>{facility.name}</strong> was conducted on {new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})} by {facility.org}. The audit covered {inspectedCount} of {totalAssets} assets across {facility.buildings.length} building{facility.buildings.length>1?'s':''}.
+                The facility achieved a compliance score of <strong>{complianceScore}%</strong> against applicable NBC 2016 and IS standards.
+                {findings.length>0?` A total of ${findings.length} finding${findings.length>1?'s were':' was'} raised, including ${critCount} critical and ${highCount} high severity.`:' No findings were raised during this inspection.'}
+              </p>
+            </div>
+
+            {/* Inspection Statistics */}
+            <div>
+              <h2 className="text-base font-black text-slate-800 uppercase tracking-wide mb-3 border-b border-slate-200 pb-1">2. Inspection Statistics</h2>
+              <table className="w-full text-sm border-collapse">
+                <tbody>
+                  {[
+                    ['Assets Inspected',`${inspectedCount} of ${totalAssets} (${coveragePct}%)`],
+                    ['Checklist Items Answered',`${totalAnswered} (YES: ${yesCount} · NO: ${noCount} · N/A: ${naCount})`],
+                    ['Total Findings',`${findings.length}`],
+                    ['Critical Findings',`${critCount}`],
+                    ['High Severity',`${highCount}`],
+                    ['Medium Severity',`${medCount}`],
+                    ['Low Severity',`${lowCount}`],
+                    ['Buildings Covered',`${facility.buildings.length}`],
+                    ['Rooms Covered',`${allRooms.length}`],
+                  ].map(([k,v])=>(
+                    <tr key={k as string} className="border-b border-slate-100">
+                      <td className="py-1.5 pr-4 text-slate-500 w-48">{k}</td>
+                      <td className="py-1.5 font-medium">{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Findings */}
+            {findings.length>0&&(
+              <div>
+                <h2 className="text-base font-black text-slate-800 uppercase tracking-wide mb-3 border-b border-slate-200 pb-1">3. Findings</h2>
+                <div className="space-y-2">
+                  {findings.map((f,i)=>(
+                    <div key={f.id} className={`border rounded-lg p-3 ${f.severity==='CRITICAL'?'border-red-300 bg-red-50':f.severity==='HIGH'?'border-orange-300 bg-orange-50':f.severity==='MEDIUM'?'border-amber-300 bg-amber-50':'border-slate-200 bg-slate-50'}`}>
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${f.severity==='CRITICAL'?'bg-red-200 text-red-800':f.severity==='HIGH'?'bg-orange-200 text-orange-800':f.severity==='MEDIUM'?'bg-amber-200 text-amber-800':'bg-slate-200 text-slate-700'}`}>{f.severity}</span>
+                        <span className="text-xs text-slate-500 font-mono">{f.assetTag}</span>
+                        <span className="text-xs text-slate-500">— F{String(i+1).padStart(3,'0')}</span>
+                      </div>
+                      <div className="text-xs font-semibold text-slate-800">{f.assetType} · {f.room} · {f.floor} · {f.building}</div>
+                      <div className="text-xs text-slate-600 mt-0.5">{f.description}</div>
+                      {f.recommendation&&<div className="text-[10px] text-green-700 mt-1">Recommendation: {f.recommendation}</div>}
+                      <div className="text-[10px] text-slate-400 mt-0.5">Target: {f.targetDays} days · Raised: {f.raisedAt}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Recommendations */}
+            <div>
+              <h2 className="text-base font-black text-slate-800 uppercase tracking-wide mb-3 border-b border-slate-200 pb-1">{findings.length>0?'4':'3'}. Recommendations</h2>
+              <div className="space-y-2">
+                {getAllRecommendations().slice(0,5).map((rec,i)=>(
+                  <div key={rec.id} className="border border-slate-200 rounded-lg p-3">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${rec.severity==='CRITICAL'?'bg-red-100 text-red-700':rec.severity==='MAJOR'?'bg-amber-100 text-amber-700':'bg-slate-100 text-slate-600'}`}>{rec.severity}</span>
+                      <span className="text-xs font-semibold text-slate-800">{rec.title}</span>
+                    </div>
+                    <div className="text-xs text-slate-600">{rec.shortText}</div>
+                    <div className="text-[10px] text-slate-400 mt-1">Timeline: {rec.estimatedTimeline} · Cost: {rec.estimatedCost} · Authority: {rec.authority}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Sign-off */}
+            <div className="border-t-2 border-slate-200 pt-4 grid grid-cols-2 gap-8 text-sm">
+              <div>
+                <div className="text-slate-500 text-xs mb-1">Auditor Sign-off</div>
+                <div className="font-semibold">Priya Nair</div>
+                <div className="text-slate-400 text-xs">Lead Auditor ISO 45001 · Reg. No. LA-2023-0041</div>
+                <div className="mt-8 border-t border-slate-300 pt-1 text-xs text-slate-400">Signature & Date</div>
+              </div>
+              <div>
+                <div className="text-slate-500 text-xs mb-1">Reviewed By</div>
+                <div className="font-semibold">Vikram Mehta</div>
+                <div className="text-slate-400 text-xs">Senior Audit Manager · EY India</div>
+                <div className="mt-8 border-t border-slate-300 pt-1 text-xs text-slate-400">Signature & Date</div>
+              </div>
+            </div>
+
+            <div className="text-center text-[10px] text-slate-400 border-t border-slate-200 pt-4">
+              Generated by FireShield AI™ · Report {auditNo} · {new Date().toLocaleDateString('en-IN')} · For official use only
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )

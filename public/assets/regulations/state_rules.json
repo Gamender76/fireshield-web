@@ -1,0 +1,280 @@
+{
+  "meta": {
+    "description": "State-specific fire safety regulations, authorities, and requirements across Indian states",
+    "lastUpdated": "2025-06-01",
+    "note": "State rules are in addition to NBC 2016, BIS standards, and PESO regulations. Where state rules are more stringent than NBC, state rules prevail."
+  },
+  "states": [
+    {
+      "state": "Karnataka",
+      "stateCode": "KA",
+      "authority": {
+        "name": "Karnataka State Fire and Emergency Services (KSFES)",
+        "portal": "https://ksfe.karnataka.gov.in",
+        "nocForm": "Form VIII-A (Fire NOC Application)",
+        "fee": "As per Karnataka Municipal Corporation (Fire Safety) Rules — based on floor area",
+        "timeline": "30 working days from submission of complete application",
+        "inspectionAuthority": "District Fire Officer (DFO)",
+        "renewalPeriod": "Annual renewal mandatory",
+        "emergencyContact": "101"
+      },
+      "specificRules": [
+        {
+          "id": "KA-KSFES-001",
+          "title": "Karnataka Fire Safety Act 1964 — Compulsory Fire NOC",
+          "requirement": "All commercial buildings >300 sqm, residential buildings >2000 sqm, and any building with public access require a Fire NOC from KSFES before commencement of operations. NOC valid for 1 year and must be renewed annually.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["all"], "areaMin": 300 }
+        },
+        {
+          "id": "KA-KSFES-002",
+          "title": "Bangalore Building Bylaws 2003 (Amended 2021) — High-Rise Fire Safety",
+          "requirement": "Buildings above 18m in Bengaluru require: (a) automatic sprinklers throughout, (b) voice alarm system, (c) fire control room manned 24/7, (d) dedicated firefighting lift, (e) refuge area at every 15 floors. BBMP will not issue Occupancy Certificate without KSFES NOC.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["all"], "heightMin": 18, "cities": ["Bengaluru"] }
+        },
+        {
+          "id": "KA-KSFES-003",
+          "title": "KSFES Circular 2022 — Mall Fire Safety Enhancement",
+          "requirement": "All shopping malls and multiplexes in Karnataka must conduct a mandatory KSFES inspection twice per year. Fire Safety Officer (FSO) must be appointed — minimum qualification: degree/diploma in fire engineering or equivalent.",
+          "severity": "MAJOR",
+          "applicability": { "buildingTypes": ["shopping_mall"], "states": ["Karnataka"] }
+        },
+        {
+          "id": "KA-KSFES-004",
+          "title": "KSFES Circular 2023 — Hospital Fire Safety",
+          "requirement": "All hospitals above 50 beds in Karnataka must have: (a) dedicated fire control room, (b) 24/7 fire watch by trained staff, (c) NABH fire safety compliance, (d) Quarterly fire drills with drill reports submitted to KSFES. Compliance must be certified by a Fire Safety Auditor empanelled by KSFES.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["hospital"], "states": ["Karnataka"] }
+        }
+      ],
+      "nocRequirements": {
+        "documents": ["Form VIII-A (Application)", "Site Plan with North Direction", "Floor Plan (all floors, 1:100 scale)", "Fire Fighting System Drawing", "Occupancy Certificate / Completion Certificate", "PESO Licences (if applicable)", "Previous NOC (for renewal)", "Structural Stability Certificate (for buildings >10 years)"],
+        "fees": { "basis": "Per sqm of built-up area", "residential": "₹1 per sqm", "commercial": "₹2 per sqm", "industrial": "₹3 per sqm", "highRiseSupplement": "+50% for buildings above 30m" },
+        "inspectionProtocol": "DFO inspection within 21 working days of application. Deficiency notice if requirements not met. Applicant has 30 days to rectify. Re-inspection within 15 days of rectification report."
+      }
+    },
+
+    {
+      "state": "Maharashtra",
+      "stateCode": "MH",
+      "authority": {
+        "name": "Maharashtra Fire Prevention and Life Safety Measures Act 2006 / MCGM Fire Brigade (Mumbai)",
+        "portal": "https://mcgm.gov.in/fire",
+        "nocForm": "Form A (Mumbai) / Form C (Other cities)",
+        "fee": "Based on floor area and building category per Mumbai Development Control Rules",
+        "timeline": "45 working days (Mumbai); 30 days (other municipal areas)",
+        "inspectionAuthority": "Chief Fire Officer (Mumbai) / District Fire Officer (other cities)",
+        "renewalPeriod": "Annual renewal; mandatory annual self-assessment report to CFO",
+        "emergencyContact": "101"
+      },
+      "specificRules": [
+        {
+          "id": "MH-MCGM-001",
+          "title": "Maharashtra Fire Prevention Act 2006 — Fire Audit Mandate",
+          "requirement": "Buildings above 15m or 2500 sqm in Maharashtra must submit an annual Fire Audit Report conducted by a fire auditor empanelled with the state government. Report must be submitted to the local fire authority within 3 months of audit. Failure to submit: ₹50,000 fine per month of delay.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["all"], "heightMin": 15, "areaMin": 2500 }
+        },
+        {
+          "id": "MH-MCGM-002",
+          "title": "Mumbai High Rise Buildings Fire Safety Rules 2016",
+          "requirement": "Buildings above 70m in Mumbai (Greater Mumbai) require: (a) dedicated fire refuge floors, (b) sky lobby rescue system, (c) MCGM-approved Fire Emergency Evacuation Plan (FEEP), (d) fire engineering design by MCGM-empanelled consultant, (e) CCTV integration with fire alarm system.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["all"], "heightMin": 70, "cities": ["Mumbai"] }
+        },
+        {
+          "id": "MH-MCGM-003",
+          "title": "MCGM Fire Circular 2023 — Mandatory Fire Safety Officer",
+          "requirement": "All commercial buildings above 5000 sqm in Mumbai must appoint a full-time Fire Safety Officer (FSO) with minimum qualification: Diploma in Fire Engineering from a recognised institution. FSO must be registered with MCGM Fire Brigade.",
+          "severity": "MAJOR",
+          "applicability": { "buildingTypes": ["all"], "areaMin": 5000, "cities": ["Mumbai"] }
+        },
+        {
+          "id": "MH-MCGM-004",
+          "title": "Maharashtra Industrial Fire Safety Rules 2018",
+          "requirement": "Industrial units in Maharashtra with more than 100 workers or handling hazardous materials must have: on-site fire brigade team (minimum 4 trained firefighters per shift), on-site fire appliance (minimum 1 foam tender), and a mutual aid agreement with neighbouring industries.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["industrial","warehouse"], "states": ["Maharashtra"] }
+        }
+      ],
+      "nocRequirements": {
+        "documents": ["Form A/C Application", "Architect's Certificate", "Structural Engineer's Certificate", "Fire Fighting System Layout (approved by CFO)", "Electrical Safety Certificate", "Lift Safety Certificate", "PESO Licences", "Occupation Certificate"],
+        "fees": { "basis": "Per sqm floor area", "residential": "₹0.50 per sqm", "commercial": "₹2 per sqm", "industrial": "₹3 per sqm", "highRiseSupplement": "+100% for buildings above 30m in Mumbai" },
+        "inspectionProtocol": "Self-certification + CFO inspection for high-risk buildings. Mumbai: joint inspection with MCGM structure department. Timeline: 45 days from complete application receipt."
+      }
+    },
+
+    {
+      "state": "Madhya Pradesh",
+      "stateCode": "MP",
+      "authority": {
+        "name": "Madhya Pradesh Fire Prevention Service / MP e-Nagar Palika",
+        "portal": "https://enagar.mp.gov.in",
+        "nocForm": "MP e-Nagar Palika Online Fire NOC Application",
+        "fee": "As per MP Municipal Corporation Fire Safety Fees Schedule 2019",
+        "timeline": "21 working days (online application); 30 days (manual)",
+        "inspectionAuthority": "Municipal Fire Officer / Chief Municipal Officer",
+        "renewalPeriod": "Annual renewal; online renewal via e-Nagar Palika portal",
+        "emergencyContact": "101"
+      },
+      "specificRules": [
+        {
+          "id": "MP-ENP-001",
+          "title": "MP Municipal Corporation Act — Fire NOC for New Construction",
+          "requirement": "No construction above ground floor in MP urban areas shall commence without a Fire NOC from the concerned municipality. MP e-Nagar Palika portal is the single window for all fire NOC applications. All major municipalities (Bhopal, Indore, Jabalpur, Gwalior) are on the portal.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["all"], "states": ["Madhya Pradesh"] }
+        },
+        {
+          "id": "MP-ENP-002",
+          "title": "MP Mall and Multiplex Policy 2008 (Amended 2020)",
+          "requirement": "Shopping malls and multiplexes in MP must obtain: (a) Fire NOC from municipality, (b) NOC from MP Police for public gathering, (c) Consent-to-Operate from MP Pollution Control Board. Annual fire safety inspection by municipal fire officer mandatory. Non-compliance: seal and forfeit trading licence.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["shopping_mall"], "states": ["Madhya Pradesh"] }
+        },
+        {
+          "id": "MP-ENP-003",
+          "title": "MP Industrial Area Authority — Factory Fire Safety",
+          "requirement": "Industrial units in MPIDC areas must comply with Factories Act 1948 provisions on fire safety. ESH (Environment, Safety & Health) report must include fire safety section. MPIDC safety inspection annually. Factories Inspector can stop operations for non-compliance.",
+          "severity": "MAJOR",
+          "applicability": { "buildingTypes": ["industrial","warehouse"], "states": ["Madhya Pradesh"] }
+        }
+      ],
+      "nocRequirements": {
+        "documents": ["Online Application (e-Nagar Palika)", "Architectural Plan (approved by municipality)", "Fire System Drawing (wet riser, sprinkler, detection)", "Structural Certificate", "Electrical Certificate", "Identity Proof of Applicant", "Property Tax Receipt"],
+        "fees": { "basis": "Per sqm and building category", "residential": "₹1.50 per sqm up to 500 sqm, ₹2 above", "commercial": "₹3 per sqm", "industrial": "₹4 per sqm" },
+        "inspectionProtocol": "Municipal fire officer inspection within 14 days of online application. Deficiency report uploaded to portal within 7 days of inspection. Rectification compliance uploaded by applicant."
+      }
+    },
+
+    {
+      "state": "Delhi",
+      "stateCode": "DL",
+      "authority": {
+        "name": "Delhi Fire Services (DFS) / Delhi Urban Shelter Improvement Board",
+        "portal": "https://dfs.delhi.gov.in",
+        "nocForm": "DFS Form 1 (New) / DFS Form 2 (Renewal)",
+        "fee": "As per Delhi Fire Prevention and Fire Safety Rules 2019",
+        "timeline": "30 working days from complete application receipt",
+        "inspectionAuthority": "Chief Fire Officer, Delhi Fire Services",
+        "renewalPeriod": "Annual renewal; online renewal from 2024",
+        "emergencyContact": "101"
+      },
+      "specificRules": [
+        {
+          "id": "DL-DFS-001",
+          "title": "Delhi Fire Prevention and Fire Safety Act 1986 — Mandatory NOC",
+          "requirement": "All buildings in Delhi with ground plus one floor or above, and all public buildings (restaurants, hotels, hospitals, schools, cinemas, malls) regardless of height require a DFS Fire NOC. NOC mandatory for renewal of trade licence by MCD.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["all"], "states": ["Delhi"] }
+        },
+        {
+          "id": "DL-DFS-002",
+          "title": "Delhi High-Rise Building Guidelines 2021",
+          "requirement": "Buildings above 15m in Delhi must have: fire-rated construction, sprinkler system, addressable fire alarm, voice evacuation, firefighting lift, fire control room, refuge areas. DFS will conduct verification inspection within 60 days of NOC issue. Subsequent annual inspection.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["all"], "heightMin": 15, "states": ["Delhi"] }
+        },
+        {
+          "id": "DL-DFS-003",
+          "title": "DFS Circular 2022 — Mandatory Fire Safety Audit for Commercial Buildings",
+          "requirement": "All commercial buildings above 500 sqm in Delhi must submit an annual fire safety audit report to DFS. Audit to be conducted by a DFS-empanelled auditor. Non-submission: ₹25,000 fine + possible NOC revocation.",
+          "severity": "MAJOR",
+          "applicability": { "buildingTypes": ["all"], "areaMin": 500, "states": ["Delhi"] }
+        }
+      ],
+      "nocRequirements": {
+        "documents": ["DFS Form 1", "Site Plan", "All Floor Plans (1:100)", "Fire Fighting System Drawing", "Electrical Certificate", "Structural Certificate", "Ownership Proof", "Previous NOC (renewal)", "Self-Assessment Form"],
+        "fees": { "residential": "₹2 per sqm", "commercial": "₹5 per sqm", "industrial": "₹7 per sqm", "minimum": "₹500" },
+        "inspectionProtocol": "DFS inspection within 21 days. High-risk buildings: joint inspection with EE (Fire Prevention). Deficiency notice: 30 days rectification. Third inspection for second deficiency notice: NOC refused."
+      }
+    },
+
+    {
+      "state": "Tamil Nadu",
+      "stateCode": "TN",
+      "authority": {
+        "name": "Tamil Nadu Fire and Rescue Services (TNFRS) / Greater Chennai Corporation",
+        "portal": "https://tnfire.in",
+        "nocForm": "TNFRS Form F1 / Online via e-Sevai Portal",
+        "fee": "As per TN Fire Service Act fees schedule",
+        "timeline": "30 working days",
+        "inspectionAuthority": "District Fire Officer",
+        "renewalPeriod": "Annual renewal",
+        "emergencyContact": "101"
+      },
+      "specificRules": [
+        {
+          "id": "TN-TNFRS-001",
+          "title": "Tamil Nadu Fire Service Act 2002 — Building NOC",
+          "requirement": "All buildings used for public purposes (assembly, commercial, industrial, educational) in Tamil Nadu require a Fire NOC from TNFRS. NOC is mandatory for issue of Building Use Permission (BUP) by local body. Failure to obtain: demolition notice possible.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["all"], "states": ["Tamil Nadu"] }
+        },
+        {
+          "id": "TN-TNFRS-002",
+          "title": "TN Combined Development and Building Rules 2019 — Fire Safety",
+          "requirement": "CMDA (Chennai) and DTCP (other areas) building plan approval includes fire safety vetting for buildings above 12m. Sprinkler and detection systems mandatory for all commercial buildings above 500 sqm in Chennai metro area.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["all"], "areaMin": 500, "cities": ["Chennai"] }
+        },
+        {
+          "id": "TN-TNFRS-003",
+          "title": "TNFRS Order 2021 — Industrial Zone Fire Safety",
+          "requirement": "All SIDCO/SIPCOT industrial units in Tamil Nadu must submit to annual TNFRS inspection. Industries handling flammable materials must have on-site fire team. Mutual aid scheme participation mandatory for hazardous chemical units.",
+          "severity": "MAJOR",
+          "applicability": { "buildingTypes": ["industrial","warehouse"], "states": ["Tamil Nadu"] }
+        }
+      ],
+      "nocRequirements": {
+        "documents": ["TNFRS Form F1 or e-Sevai Application", "Approved Building Plan", "Fire System Drawing", "Electrical Certificate (from TANGEDCO or licensed contractor)", "Structural Certificate", "Registration Document (for existing buildings)"],
+        "fees": { "commercial": "₹2 per sqm", "industrial": "₹3 per sqm", "residential": "₹1 per sqm" },
+        "inspectionProtocol": "TNFRS inspection within 21 days. e-Sevai portal tracks application status. Deficiency rectification within 21 days. Maximum 2 resubmissions before rejection."
+      }
+    },
+
+    {
+      "state": "Gujarat",
+      "stateCode": "GJ",
+      "authority": {
+        "name": "Gujarat Fire Prevention and Life Safety Measures Act 2013 / Gujarat Disaster Management Authority",
+        "portal": "https://swagat.gujarat.gov.in",
+        "nocForm": "GFSA Form A (commercial) / Form B (industrial) — Online via SWAGAT portal",
+        "fee": "Per floor area per Gujarat Municipal Finance Act schedule",
+        "timeline": "21 working days (online); 30 days (manual)",
+        "inspectionAuthority": "Chief Fire Officer / Municipal Fire Officer",
+        "renewalPeriod": "Annual renewal via SWAGAT portal",
+        "emergencyContact": "101"
+      },
+      "specificRules": [
+        {
+          "id": "GJ-GFSA-001",
+          "title": "Gujarat Fire Prevention Act 2013 — Mandatory Fire NOC",
+          "requirement": "All buildings above ground + 2 floors or above 750 sqm require Fire NOC under GFSA 2013. NOC is a mandatory pre-condition for occupancy certificate, trade licence, and factory licence. E-NOC through SWAGAT portal is the standard process.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["all"], "states": ["Gujarat"] }
+        },
+        {
+          "id": "GJ-GFSA-002",
+          "title": "Gujarat High Rise Building Safety Regulations 2019",
+          "requirement": "Buildings above 15m in Gujarat require full NBC Part 4 compliance. Buildings above 45m require additional: fire engineering analysis, smoke management design, phased evacuation plan, and GDMA review. AMC for all fire systems mandatory and AMC certificates submitted to fire department annually.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["all"], "heightMin": 15, "states": ["Gujarat"] }
+        },
+        {
+          "id": "GJ-GFSA-003",
+          "title": "Gujarat Petrochemical & Chemical Industrial Zone Safety",
+          "requirement": "Industrial units in GIDC (Gujarat Industrial Development Corporation) zones handling chemicals/petroleum must comply with GFSA 2013 and additional GIDC safety regulations. On-site emergency response team, HAZMAT capability, and mutual aid participation are mandatory. GDMA review of ONSITE emergency plan.",
+          "severity": "CRITICAL",
+          "applicability": { "buildingTypes": ["industrial"], "states": ["Gujarat"] }
+        }
+      ],
+      "nocRequirements": {
+        "documents": ["SWAGAT Online Application", "Approved Building Plan (from UDD/Municipality)", "Fire Fighting System Drawing", "MEP Drawings", "Structural Certificate", "PESO Licences if applicable", "Factory Licence (for industrial)"],
+        "fees": { "commercial": "₹1.50 per sqm", "industrial": "₹2 per sqm", "residential": "₹0.75 per sqm" },
+        "inspectionProtocol": "Online application tracked on SWAGAT portal. Municipal fire officer inspection within 14 days. GDMA review for buildings above 45m. Maximum 30-day NOC processing time from complete submission."
+      }
+    }
+  ]
+}

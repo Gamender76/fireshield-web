@@ -1,0 +1,308 @@
+{
+  "meta": {
+    "description": "Recommendation templates triggered by building type, audit findings, compliance gaps, or NBC clause violations. Engine reads these and generates contextual recommendations — no code changes required.",
+    "version": "2.0",
+    "lastUpdated": "2025-06-01"
+  },
+  "recommendations": [
+
+    {
+      "id": "REC-001",
+      "trigger": { "ruleRef": "NBC-4.4.3", "answer": "NO" },
+      "severity": "CRITICAL",
+      "title": "Exit Door Immediate Remediation Required",
+      "shortText": "Exit doors not opening in direction of egress — IMMEDIATE action required",
+      "fullText": "One or more exit doors are non-compliant with NBC Clause 4.4.3. This is a life-safety critical finding that requires immediate remediation before the next audit. Under NBC 2016, all exit doors serving more than 50 persons must open outward (in direction of egress) and must not be locked or fitted with padlocks during occupancy hours. Inward-swinging or locked exit doors have caused mass casualties in multiple Indian fire incidents.",
+      "actions": [
+        "Stop using affected exit doors immediately and replace with compliant hardware",
+        "Install panic bars (push bar) on all exit doors serving more than 100 persons",
+        "Issue instruction to all security staff: no exit door to be locked during operating hours",
+        "File corrective action in FireShield AI CAPA module with 7-day target date"
+      ],
+      "estimatedCost": "₹8,000–₹25,000 per door",
+      "estimatedTimeline": "7 days",
+      "authority": "Local Fire Department",
+      "consequence": "Criminal prosecution and building closure in event of fire-related fatality"
+    },
+
+    {
+      "id": "REC-002",
+      "trigger": { "ruleRef": "NBC-4.7.3", "answer": "NO" },
+      "severity": "CRITICAL",
+      "title": "Escape Route Obstruction — Immediate Clearance Required",
+      "shortText": "Escape routes obstructed — must be cleared immediately, no exceptions",
+      "fullText": "Obstructions in escape routes are the most commonly found fire safety violation in Indian commercial buildings and one of the most dangerous. Any narrowing of escape routes reduces evacuation flow rate and increases casualty risk. Under NBC 4.7.3, escape routes must be maintained clear at all times — this is not a discretionary requirement.",
+      "actions": [
+        "Photograph all obstructions with location reference for CAPA records",
+        "Clear all obstructions before end of current working day",
+        "Issue written instruction to all department heads and tenant managers",
+        "Establish weekly HSE walkthrough of all escape routes",
+        "Mark escape route boundaries with floor tape or painted lines"
+      ],
+      "estimatedCost": "₹0 — management action only",
+      "estimatedTimeline": "24 hours",
+      "authority": "Local Fire Department / Building Owner",
+      "consequence": "On-the-spot shutdown notice from fire officer; criminal prosecution in event of evacuation failure"
+    },
+
+    {
+      "id": "REC-003",
+      "trigger": { "ruleRef": "NBC-5.3.1", "answer": "NO" },
+      "severity": "CRITICAL",
+      "title": "Fire Alarm Panel Bypass — System Compromised",
+      "shortText": "Active bypasses on fire alarm panel — building fire detection is compromised",
+      "fullText": "An active bypass on the fire alarm panel means one or more detection zones will not trigger an alarm when fire occurs. This is equivalent to having no fire detection system in the bypassed zone. Under no circumstances should bypasses remain active for more than 24 hours without a documented fire watch protocol and management approval.",
+      "actions": [
+        "List all active bypasses from panel event log immediately",
+        "Assign a fire watch person to patrol the bypassed zone continuously",
+        "Contact fire alarm AMC contractor to investigate and rectify within 24 hours",
+        "Document bypass start time, reason, and restoration time in maintenance register",
+        "Notify building management and insurance company of the bypass condition"
+      ],
+      "estimatedCost": "AMC contractor call-out: ₹5,000–₹15,000",
+      "estimatedTimeline": "24 hours maximum for any bypass condition",
+      "authority": "Local Fire Department",
+      "consequence": "Failure of fire detection; delayed evacuation; fatalities; NOC cancellation; criminal prosecution"
+    },
+
+    {
+      "id": "REC-004",
+      "trigger": { "ruleRef": "NBC-5.5.1", "answer": "NO" },
+      "severity": "CRITICAL",
+      "title": "Sprinkler System Not Installed — Mandatory Retrofit Required",
+      "shortText": "Automatic sprinkler system absent — mandatory installation required for this building type",
+      "fullText": "This building type and size requires an automatic wet pipe sprinkler system under NBC Part 4 Clause 5.5.1. The absence of a sprinkler system is not a deficiency that can be compensated by other measures — it is a fundamental NOC requirement. Without sprinklers, any fire in this building can grow from a small fire to a structure-threatening blaze within 4–7 minutes.",
+      "actions": [
+        "Engage a Chartered Fire Engineer to prepare a sprinkler retrofit design",
+        "Submit design to local fire department for approval before installation commences",
+        "Obtain quotes from minimum 3 NFPA/NBC-certified sprinkler contractors",
+        "Prepare an interim fire safety plan to compensate until sprinklers are installed",
+        "Apply for retroactive NOC with committed timeline for sprinkler installation"
+      ],
+      "estimatedCost": "₹45–₹120 per sqft depending on building complexity",
+      "estimatedTimeline": "3–8 months for design, approval, and installation",
+      "authority": "Local Fire Department",
+      "consequence": "NOC refusal; building operation at risk; total fire loss without sprinkler protection"
+    },
+
+    {
+      "id": "REC-005",
+      "trigger": { "ruleRef": "NBC-5.5.3", "answer": "NO" },
+      "severity": "CRITICAL",
+      "title": "Sprinkler Head Obstruction — Immediate Clearance Required",
+      "shortText": "Sprinkler heads obstructed — system effectiveness severely compromised",
+      "fullText": "Obstructed sprinkler heads cannot activate correctly or will deliver severely reduced coverage. The 450mm clearance rule below sprinkler heads is non-negotiable. A single obstructed head in the area of fire origin can mean the difference between a contained room fire and a full building fire.",
+      "actions": [
+        "Walk every area of the building and photograph all violations",
+        "Immediately lower all storage that encroaches within 450mm of any head",
+        "Issue storage height restriction policy to all warehouse/storage area managers",
+        "Mark maximum storage height with horizontal lines or shelf guards",
+        "Add sprinkler head clearance check to weekly HSE rounds"
+      ],
+      "estimatedCost": "₹0 — rearrangement of stock only",
+      "estimatedTimeline": "Same day",
+      "authority": "Local Fire Department",
+      "consequence": "Sprinkler system fails to suppress fire; total fire loss; insurance claim rejection"
+    },
+
+    {
+      "id": "REC-006",
+      "trigger": { "ruleRef": "NBC-4.6.3", "answer": "NO" },
+      "severity": "CRITICAL",
+      "title": "Staircase Pressurisation System Non-Functional",
+      "shortText": "Pressurisation system not working — primary escape route not protected",
+      "fullText": "For buildings above 30m, the staircase pressurisation system is the primary protection that keeps escape staircases smoke-free during a fire. A non-functional pressurisation system means smoke can enter the staircase within minutes of fire start, making the only escape route for upper floors untenable.",
+      "actions": [
+        "Contact specialist mechanical contractor to inspect and repair system immediately",
+        "Test pressure differential using calibrated gauge at each staircase level",
+        "Test auto-activation from fire alarm system",
+        "Conduct weekly pressure monitoring until fully operational",
+        "Do not operate the building without operational pressurisation if above 30m"
+      ],
+      "estimatedCost": "Repair: ₹25,000–₹2,00,000 (depending on fault)",
+      "estimatedTimeline": "Repair within 7 days; inspection within 24 hours",
+      "authority": "Local Fire Department",
+      "consequence": "Untenable staircase during fire; entrapment of upper-floor occupants; mass casualties"
+    },
+
+    {
+      "id": "REC-007",
+      "trigger": { "ruleRef": "NBC-6.1.1", "answer": "NO" },
+      "severity": "MAJOR",
+      "title": "Electrical Safety Certificate Expired — Renewal Required",
+      "shortText": "Annual electrical safety certificate has lapsed — renew immediately",
+      "fullText": "The electrical safety certificate verifies that all wiring, distribution boards, switchgear, and earthing meet IS 732 requirements. An expired certificate means the electrical installation has not been inspected within the required period. Since electrical faults are the primary cause of fires in Indian commercial buildings, this gap carries significant risk.",
+      "actions": [
+        "Engage a licensed electrical contractor (holding Category B/C licence) for inspection",
+        "Conduct thermal imaging of all HV/LV panels as part of inspection",
+        "Test earthing resistance at all earth pits",
+        "Obtain and display new electrical safety certificate",
+        "Set a calendar reminder for renewal 3 months before next expiry"
+      ],
+      "estimatedCost": "₹15,000–₹80,000 depending on building size",
+      "estimatedTimeline": "2–4 weeks for inspection and certification",
+      "authority": "Chief Electrical Inspector / Local Fire Department",
+      "consequence": "NOC non-compliance; insurance policy invalidity; prosecution under IE Rules if electrical fire occurs"
+    },
+
+    {
+      "id": "REC-008",
+      "trigger": { "ruleRef": "NBC-7.1.1", "answer": "NO" },
+      "severity": "MAJOR",
+      "title": "Fire Safety Plan Missing or Outdated",
+      "shortText": "Fire Safety Plan not current — prepare and distribute immediately",
+      "fullText": "A documented, current Fire Safety Plan is the foundation of all fire emergency response. Without a current plan, fire wardens do not know their assignments, assembly points are unknown to occupants, and fire brigade arrival is delayed due to lack of building information.",
+      "actions": [
+        "Prepare Fire Safety Plan using the FireShield AI template (available in Documents module)",
+        "Include: floor-wise warden list, assembly points, fire equipment locations, emergency contacts, and evacuation procedures",
+        "Distribute to all department heads and display on each floor",
+        "Submit a copy to the local fire department",
+        "Review and update within 30 days of any floor layout or occupancy change"
+      ],
+      "estimatedCost": "₹5,000–₹20,000 (if engaging fire safety consultant)",
+      "estimatedTimeline": "2 weeks",
+      "authority": "Building Owner / Occupier",
+      "consequence": "Disorganised evacuation; increased casualty risk; prosecution for negligence"
+    },
+
+    {
+      "id": "REC-009",
+      "trigger": { "buildingType": "hospital", "ruleRef": "NBC-9.1.1", "answer": "NO" },
+      "severity": "CRITICAL",
+      "title": "Hospital — No Patient Horizontal Evacuation Plan",
+      "shortText": "Hospital has no horizontal evacuation procedure — critical patient safety gap",
+      "fullText": "Vertical evacuation of ICU and ward patients is not feasible within standard evacuation times. Without a documented and practiced horizontal evacuation plan, clinical staff will not know where to move patients, who carries which patients, or how to safely relocate life-support-dependent patients. This is the most critical gap for a healthcare facility.",
+      "actions": [
+        "Develop floor-specific Horizontal Evacuation Plans in collaboration with clinical heads and fire safety consultant",
+        "Designate patient holding areas in each fire compartment",
+        "Train all nursing, ward boy, and housekeeping staff in patient relocation techniques",
+        "Conduct quarterly drills using simulated patients",
+        "Submit evacuation plan to NABH and KSFES for review"
+      ],
+      "estimatedCost": "Training and plan development: ₹50,000–₹2,00,000",
+      "estimatedTimeline": "30 days for plan; 90 days for training all staff",
+      "authority": "NABH / Local Fire Department",
+      "consequence": "Patient fatalities; hospital licence revocation; criminal prosecution"
+    },
+
+    {
+      "id": "REC-010",
+      "trigger": { "ruleRef": "NBC-5.10.1", "answer": "NO", "buildingTypes": ["hotel","hospital","shopping_mall","airport","educational"] },
+      "severity": "CRITICAL",
+      "title": "Commercial Kitchen Suppression System Missing",
+      "shortText": "No wet chemical suppression in commercial kitchen — highest-risk area unprotected",
+      "fullText": "Commercial kitchen fires involving cooking oil (Class F fires) cannot be extinguished by water or standard dry powder extinguishers. The cooking canopy, exhaust duct, and surrounding structure can reach 1100°C within 2 minutes of a cooking oil fire. A wet chemical suppression system with automatic fuel shutoff is the only effective protection.",
+      "actions": [
+        "Engage a kitchen suppression specialist to design and install a listed wet chemical system",
+        "Ensure system has automatic gas/electricity shutoff interlock",
+        "Install manual pull station within 3m of cooking line",
+        "Train all kitchen staff on the location and operation of the pull station",
+        "Clean kitchen exhaust duct monthly — grease is the primary fuel in kitchen fires"
+      ],
+      "estimatedCost": "₹1,50,000–₹5,00,000 for full commercial kitchen suppression",
+      "estimatedTimeline": "4–8 weeks for supply and installation",
+      "authority": "Local Fire Department",
+      "consequence": "Kitchen fire becomes building fire within minutes; total kitchen loss; potential fatalities"
+    },
+
+    {
+      "id": "REC-NOC-EXPIRY",
+      "trigger": { "condition": "nocExpiringWithin90Days" },
+      "severity": "MAJOR",
+      "title": "Fire NOC Expiring — Initiate Renewal Immediately",
+      "shortText": "Fire NOC expires within 90 days — initiate renewal application now",
+      "fullText": "Operating a commercial building without a valid Fire NOC constitutes a violation of the applicable state fire act and the NBC. The renewal process involves document compilation, inspection scheduling, and state authority processing — which can take 30–60 working days. Starting the process 90 days before expiry ensures continuity of the NOC without a lapse.",
+      "actions": [
+        "Compile all required documents for NOC renewal (refer to State Rules for your state)",
+        "Conduct pre-renewal self-audit using FireShield AI to identify and rectify any gaps before fire department inspection",
+        "Submit renewal application through state fire authority portal (e-Nagar Palika for MP, KSFES portal for Karnataka, etc.)",
+        "Schedule and prepare for fire department inspection",
+        "Obtain and display renewed NOC immediately on issue"
+      ],
+      "estimatedCost": "NOC fee as per state schedule (₹500–₹50,000 depending on building size and state)",
+      "estimatedTimeline": "Start process 90 days before expiry",
+      "authority": "State Fire Authority",
+      "consequence": "Operation without valid NOC; fine; forced closure; business interruption"
+    },
+
+    {
+      "id": "REC-PESO-LPG",
+      "trigger": { "ruleRef": "PESO-LPG-1", "answer": "NO" },
+      "severity": "CRITICAL",
+      "title": "PESO LPG Licence Missing or Expired",
+      "shortText": "No valid PESO licence for LPG installation — criminal offence",
+      "fullText": "Operating a commercial LPG installation above 100 kg without a valid PESO licence is a criminal offence under the Petroleum Act 1934. LPG is one of the highest fire and explosion risks in hospitality and food service. PESO licensing ensures the installation is safe, maintained, and inspected.",
+      "actions": [
+        "Apply for PESO LPG licence at the nearest District Controller of Explosives office",
+        "Submit gas installation drawings, site plan, and safety measures documentation",
+        "Schedule PESO inspector visit for site verification",
+        "Do not increase gas storage above 100 kg until licence is obtained",
+        "Renew licence annually — set calendar reminder 3 months before expiry"
+      ],
+      "estimatedCost": "PESO fee: ₹2,000–₹10,000 plus compliance upgrades if required",
+      "estimatedTimeline": "2–4 months for licence processing",
+      "authority": "PESO District Controller of Explosives",
+      "consequence": "Criminal prosecution under Petroleum Act; imprisonment up to 3 years; immediate shutdown by PESO"
+    },
+
+    {
+      "id": "REC-EV-CHARGING",
+      "trigger": { "condition": "evChargingPresent" },
+      "severity": "MAJOR",
+      "title": "EV Charging Area — Fire Safety Assessment Required",
+      "shortText": "EV charging stations in basement require enhanced fire detection and suppression",
+      "fullText": "Lithium-ion battery fires (thermal runaway) in EV charging areas present a new and challenging fire risk. Li-ion fires cannot be extinguished with conventional agents — they require large quantities of water (submersion cooling). Standard sprinkler systems may not be adequate for EV battery fires. A specific EV fire risk assessment is now required by leading fire engineering bodies.",
+      "actions": [
+        "Commission a specific EV Fire Risk Assessment for the basement car park",
+        "Install heat detectors (linear heat detection preferred) over all EV charging bays",
+        "Ensure smoke exhaust is adequate for basement with EV charging",
+        "Consider separate water mist or enhanced sprinkler density in EV zone",
+        "Brief all parking staff on EV fire response: do not attempt to extinguish; evacuate area; call fire brigade"
+      ],
+      "estimatedCost": "Risk assessment: ₹25,000–₹75,000; enhanced detection: ₹50,000–₹2,00,000",
+      "estimatedTimeline": "3 months",
+      "authority": "Local Fire Department / BIS (EV fire standards under development)",
+      "consequence": "Li-ion battery fire in basement; uncontrollable fire; structural damage; total loss"
+    },
+
+    {
+      "id": "REC-THERMAL-IMAGING",
+      "trigger": { "condition": "noThermalImagingLastYear" },
+      "severity": "MAJOR",
+      "title": "Thermal Imaging Survey Overdue",
+      "shortText": "Annual thermal imaging of electrical panels not conducted — high fire risk from electrical faults",
+      "fullText": "Thermal imaging (thermography) of electrical panels, busbar chambers, and distribution boards identifies hotspots caused by loose connections, overloaded circuits, or failing components — all of which are ignition sources for electrical fires. An annual thermal imaging survey is mandated by NBC Part 4 Clause 6.1.1 and is best practice for all commercial buildings.",
+      "actions": [
+        "Engage a NABL-accredited thermography firm for a full facility survey",
+        "Survey scope should include: all HV/LV panels, MCCBs, ACBs, busbar trunking, motors, and switchgear",
+        "Classify hotspots by severity (>20°C rise = immediate attention; >50°C rise = critical)",
+        "Rectify all critical hotspots within 24 hours — do not wait for next shutdown",
+        "Retain thermography report for insurance and audit records"
+      ],
+      "estimatedCost": "₹20,000–₹80,000 depending on facility size",
+      "estimatedTimeline": "Survey within 30 days; critical rectification immediately",
+      "authority": "Chief Electrical Inspector / Building Owner",
+      "consequence": "Electrical fire from undetected hotspot; total loss; insurance claim dispute"
+    },
+
+    {
+      "id": "REC-DRILLS",
+      "trigger": { "condition": "noDrillLastSixMonths" },
+      "severity": "MAJOR",
+      "title": "Evacuation Drill Overdue",
+      "shortText": "Minimum 2 drills per year required — schedule immediately",
+      "fullText": "Evacuation drills are the only way to verify that the Fire Safety Plan works in practice. Research shows that building occupants who have practiced evacuation move 40% faster during an actual fire. Drills also identify physical bottlenecks (narrow exits, slow doors) and procedural gaps (wardens not at posts, PA system failures) before a real emergency.",
+      "actions": [
+        "Schedule and conduct a full evacuation drill within 30 days",
+        "Do not pre-announce the drill to all staff — some wardens should know, others should not",
+        "Measure and record: time to alarm activation, time for last person to clear building, any bottlenecks observed",
+        "Debrief all wardens within 24 hours to capture learnings",
+        "Update Fire Safety Plan with improvements identified"
+      ],
+      "estimatedCost": "₹5,000–₹20,000 (fire safety consultant for facilitation and debrief)",
+      "estimatedTimeline": "30 days",
+      "authority": "Building Owner / State Fire Authority (drills may be mandatory per state rules)",
+      "consequence": "Evacuation failure during real fire; occupants unable to respond correctly; increased casualties"
+    }
+  ]
+}

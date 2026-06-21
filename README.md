@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FireShield AI™ — Enterprise Fire Safety Platform
 
-## Getting Started
+India's first AI-powered fire safety audit and compliance management platform, built on NBC 2016, BIS Standards, PESO Rules, and State Fire Service requirements.
 
-First, run the development server:
+---
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Demo Credentials
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Role | Email | Password |
+|------|-------|----------|
+| Platform Admin | platformadmin@ey.com | Password@123 |
+| Organisation Admin | orgadmin@phoenix.com | Password@123 |
+| Safety Manager | safetymanager@phoenix.com | Password@123 |
+| Auditor | auditor@phoenix.com | Password@123 |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Or click any role card on the login page for instant access.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Framework**: Next.js (App Router) + React 19 + TypeScript 5
+- **Styling**: Tailwind CSS v4
+- **Charts**: Recharts
+- **Icons**: Lucide React
+- **Deployment**: Vercel (recommended)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+app/               # Routes (Next.js App Router)
+  admin/           # Platform Admin module
+  org/             # Organisation Admin module
+  manager/         # Safety Manager module
+  auditor/         # Auditor module
+  govt/            # Government Officer module
+components/        # Shared UI components
+lib/
+  context/         # AuthContext (role-based auth)
+  data/            # Mock data (mockData.ts, auditExecutionData.ts)
+  engine/          # Regulation, Checklist, Recommendation engines
+public/assets/regulations/  # NBC 2016 / BIS / PESO / State rules (JSON)
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for full deployment guide.
+
+## Modules
+
+| Module | Description |
+|--------|-------------|
+| Platform Admin | Manage organisations, users, facilities, platform settings |
+| Organisation Admin | Facility portfolio, NOC applications, team management |
+| Safety Manager | Facility overview, CAPA tracking, equipment registry |
+| Auditor | Field audit execution, checklist, findings, AI assistance |
+| Regulation Engine | NBC 2016 rules, BIS standards, versioning, checklist templates |
+| NOC Workflow | 10-step government-grade NOC application → NOC tracker |
+| Government Dashboard | Jurisdiction view, NOC approvals, critical findings |
+
+---
+
+Built for fire safety professionals across India.

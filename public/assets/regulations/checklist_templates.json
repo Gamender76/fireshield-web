@@ -1,0 +1,471 @@
+{
+  "meta": {
+    "description": "Dynamic checklist templates per building type. Each template references rule IDs from nbc_rules.json, bis_rules.json, and peso_rules.json. The checklist engine reads these to generate checklists — no code changes required when rules are added.",
+    "version": "2.1",
+    "lastUpdated": "2025-06-01"
+  },
+  "templates": [
+    {
+      "id": "TPL-MALL-001",
+      "buildingType": "shopping_mall",
+      "label": "Shopping Mall / Retail Complex Fire Safety Checklist",
+      "version": "2.1",
+      "effectiveDate": "2024-01-01",
+      "totalWeight": 500,
+      "passMark": 75,
+      "criticalPassMark": 100,
+      "sections": [
+        {
+          "id": "S1", "title": "Means of Escape and Egress",
+          "weight": 100,
+          "items": [
+            { "id": "M-S1-001", "ruleRef": "NBC-4.4.1", "question": "Do all exit doors meet minimum width requirements (≥1050mm clear width)?", "weight": 8, "critical": true, "guidance": "Measure 3 exits minimum. Check both leaf and single-leaf doors." },
+            { "id": "M-S1-002", "ruleRef": "NBC-4.4.3", "question": "Do all exit doors open in direction of egress and have panic hardware?", "weight": 8, "critical": true, "guidance": "Check all exit doors in mall corridors and anchor store exits." },
+            { "id": "M-S1-003", "ruleRef": "NBC-4.4.4", "question": "Are exit signs illuminated and visible from 30m?", "weight": 5, "critical": false },
+            { "id": "M-S1-004", "ruleRef": "NBC-4.5.1", "question": "Does each floor have minimum 2 clearly separated exits?", "weight": 7, "critical": true },
+            { "id": "M-S1-005", "ruleRef": "NBC-4.6.1", "question": "Do all exit staircases meet minimum 1200mm clear width?", "weight": 7, "critical": true },
+            { "id": "M-S1-006", "ruleRef": "NBC-4.7.3", "question": "Are all escape routes and mall corridors completely free of obstructions?", "weight": 10, "critical": true, "guidance": "Walk every corridor, food court exit, and basement ramp." },
+            { "id": "M-S1-007", "ruleRef": "NBC-4.8.1", "question": "Is maximum travel distance to exit within 45m (sprinklered)?", "weight": 6, "critical": false },
+            { "id": "M-S1-008", "ruleRef": "NBC-4.6.3", "question": "Is staircase pressurisation operational? (if building >30m)", "weight": 7, "critical": true, "conditional": "heightMin:30" },
+            { "id": "M-S1-009", "ruleRef": "NBC-4.4.3", "question": "Are no exit doors locked, chained, or blocked during trading hours?", "weight": 10, "critical": true, "guidance": "Check with security — do not pre-announce this check." },
+            { "id": "M-S1-010", "ruleRef": "NBC-8.1.1", "question": "Do basement car parks have at least 2 exits and mechanical smoke exhaust?", "weight": 8, "critical": true, "conditional": "basementsMin:1" }
+          ]
+        },
+        {
+          "id": "S2", "title": "Fire Detection and Alarm",
+          "weight": 80,
+          "items": [
+            { "id": "M-S2-001", "ruleRef": "NBC-5.3.1", "question": "Is the fire alarm panel in normal status with zero active bypasses?", "weight": 12, "critical": true, "guidance": "Request panel event log for last 30 days." },
+            { "id": "M-S2-002", "ruleRef": "NBC-5.2.1", "question": "Are all detectors functional including in concealed ceiling spaces above tenant fit-outs?", "weight": 8, "critical": true },
+            { "id": "M-S2-003", "ruleRef": "NBC-5.3.2", "question": "Are manual call points present at all exits and within 30m of any point?", "weight": 6, "critical": false },
+            { "id": "M-S2-004", "ruleRef": "NBC-5.4.1", "question": "Is fire alarm audible throughout the mall including food court, entertainment zone, and basement?", "weight": 7, "critical": false, "guidance": "Test alarm during a quiet period and verify audibility at food court." },
+            { "id": "M-S2-005", "ruleRef": "BIS-IS2189", "question": "Is current AMC for fire alarm system in place and valid?", "weight": 5, "critical": false },
+            { "id": "M-S2-006", "question": "Is the PA/voice evacuation system functional with pre-recorded messages in local language?", "weight": 8, "critical": true }
+          ]
+        },
+        {
+          "id": "S3", "title": "Sprinkler System",
+          "weight": 80,
+          "items": [
+            { "id": "M-S3-001", "ruleRef": "NBC-5.5.1", "question": "Is the sprinkler system installed throughout including all tenant spaces and food court?", "weight": 10, "critical": true },
+            { "id": "M-S3-002", "ruleRef": "NBC-5.5.3", "question": "Are all sprinkler heads clear of obstruction (≥450mm clearance below heads)?", "weight": 10, "critical": true },
+            { "id": "M-S3-003", "ruleRef": "NBC-5.5.4", "question": "Is fire pump operational and system pressure within design range?", "weight": 8, "critical": true },
+            { "id": "M-S3-004", "ruleRef": "BIS-IS15105", "question": "Is AMC certificate for sprinkler system current?", "weight": 5, "critical": false },
+            { "id": "M-S3-005", "question": "Has a flow test been conducted in the last 6 months?", "weight": 7, "critical": false }
+          ]
+        },
+        {
+          "id": "S4", "title": "Hydrant and Extinguisher Systems",
+          "weight": 60,
+          "items": [
+            { "id": "M-S4-001", "ruleRef": "NBC-5.6.1", "question": "Are yard hydrants installed at ≤45m spacing around building perimeter?", "weight": 7, "critical": true },
+            { "id": "M-S4-002", "ruleRef": "NBC-5.6.3", "question": "Are all internal hose reels functional with complete hose and nozzle?", "weight": 7, "critical": false },
+            { "id": "M-S4-003", "ruleRef": "NBC-5.9.1", "question": "Are correct type and sufficient number of extinguishers provided per NBC Table 9?", "weight": 6, "critical": false },
+            { "id": "M-S4-004", "ruleRef": "BIS-IS2190", "question": "Are all extinguishers within annual inspection date and gauge in green?", "weight": 5, "critical": false }
+          ]
+        },
+        {
+          "id": "S5", "title": "Emergency Lighting and Signage",
+          "weight": 40,
+          "items": [
+            { "id": "M-S5-001", "ruleRef": "NBC-4.9.1", "question": "Is emergency lighting operational throughout all escape routes and exits?", "weight": 6, "critical": true },
+            { "id": "M-S5-002", "ruleRef": "NBC-4.9.3", "question": "Does emergency lighting provide minimum 1-hour battery backup?", "weight": 5, "critical": false },
+            { "id": "M-S5-003", "ruleRef": "BIS-IS11360", "question": "Are all fire safety signs ISO 7010 compliant and in good condition?", "weight": 5, "critical": false }
+          ]
+        },
+        {
+          "id": "S6", "title": "Kitchen and Special Areas",
+          "weight": 50,
+          "items": [
+            { "id": "M-S6-001", "ruleRef": "NBC-5.10.1", "question": "Is wet chemical kitchen suppression system installed in food court cooking areas?", "weight": 10, "critical": true },
+            { "id": "M-S6-002", "ruleRef": "NBC-5.11.1", "question": "Are server/UPS rooms protected by gas suppression system?", "weight": 8, "critical": true },
+            { "id": "M-S6-003", "question": "Are all food court gas connections inspected and PESO-compliant?", "weight": 7, "critical": false }
+          ]
+        },
+        {
+          "id": "S7", "title": "Fire Safety Management",
+          "weight": 50,
+          "items": [
+            { "id": "M-S7-001", "ruleRef": "NBC-7.1.1", "question": "Is a current Fire Safety Plan in place with floor-wise warden assignments?", "weight": 7, "critical": false },
+            { "id": "M-S7-002", "ruleRef": "NBC-7.2.1", "question": "Has a full evacuation drill been conducted in the last 6 months?", "weight": 6, "critical": false },
+            { "id": "M-S7-003", "question": "Is a 24/7 fire control room manned by trained personnel?", "weight": 8, "critical": true },
+            { "id": "M-S7-004", "question": "Is the tenant fire compliance register up to date?", "weight": 5, "critical": false },
+            { "id": "M-S7-005", "question": "Is the fire NOC current and displayed prominently?", "weight": 8, "critical": true }
+          ]
+        },
+        {
+          "id": "S8", "title": "Electrical Safety",
+          "weight": 40,
+          "items": [
+            { "id": "M-S8-001", "ruleRef": "NBC-6.1.1", "question": "Is the electrical safety certificate current (issued within 12 months)?", "weight": 8, "critical": true },
+            { "id": "M-S8-002", "question": "Has thermal imaging of all HV/LV panels been conducted within 12 months?", "weight": 7, "critical": false },
+            { "id": "M-S8-003", "ruleRef": "NBC-6.2.1", "question": "Is the DG room fire-rated with compliant exhaust routing?", "weight": 7, "critical": false }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "TPL-HOSP-001",
+      "buildingType": "hospital",
+      "label": "Hospital / Healthcare Facility Fire Safety Checklist",
+      "version": "2.0",
+      "effectiveDate": "2024-01-01",
+      "totalWeight": 500,
+      "passMark": 80,
+      "criticalPassMark": 100,
+      "sections": [
+        {
+          "id": "S1", "title": "Patient Evacuation and Escape",
+          "weight": 100,
+          "items": [
+            { "id": "H-S1-001", "ruleRef": "NBC-9.1.1", "question": "Is a Horizontal Evacuation Plan in place for all non-ambulatory patients?", "weight": 10, "critical": true },
+            { "id": "H-S1-002", "question": "Are fire compartments on each floor equipped with self-closing fire doors?", "weight": 8, "critical": true },
+            { "id": "H-S1-003", "ruleRef": "NBC-4.4.1", "question": "Are all ward exits and corridors clear of beds, equipment, and laundry trolleys?", "weight": 10, "critical": true },
+            { "id": "H-S1-004", "question": "Are there refuge areas on each floor for non-ambulatory patient holding?", "weight": 8, "critical": true },
+            { "id": "H-S1-005", "question": "Is every ward exit clearly signed and lit?", "weight": 6, "critical": false },
+            { "id": "H-S1-006", "question": "Are all nursing staff trained in patient evacuation procedure (RACE protocol)?", "weight": 8, "critical": true }
+          ]
+        },
+        {
+          "id": "S2", "title": "Medical Gas Safety",
+          "weight": 80,
+          "items": [
+            { "id": "H-S2-001", "ruleRef": "PESO-MED-GAS", "question": "Is the medical gas pipeline system (MGPS) operational with valid installation certificate?", "weight": 10, "critical": true },
+            { "id": "H-S2-002", "question": "Are zone valve boxes accessible, labelled, and unobstructed on every floor?", "weight": 8, "critical": true },
+            { "id": "H-S2-003", "question": "Is the oxygen manifold room segregated with No Smoking / No Open Flame signage?", "weight": 6, "critical": true },
+            { "id": "H-S2-004", "question": "Has an MGPS functional test been conducted in the last 6 months?", "weight": 6, "critical": false }
+          ]
+        },
+        {
+          "id": "S3", "title": "Fire Detection — Hospital Grade",
+          "weight": 80,
+          "items": [
+            { "id": "H-S3-001", "ruleRef": "BIS-IS11973", "question": "Is the fire alarm system addressable with voice alarm capability?", "weight": 10, "critical": true },
+            { "id": "H-S3-002", "question": "Is the system configured for zone-specific response (no blanket evacuation alarm in ICU)?", "weight": 8, "critical": true },
+            { "id": "H-S3-003", "ruleRef": "NBC-5.3.1", "question": "Is the panel in normal condition with zero bypasses?", "weight": 10, "critical": true },
+            { "id": "H-S3-004", "question": "Are detectors installed in every patient room (not just corridors)?", "weight": 8, "critical": true }
+          ]
+        },
+        {
+          "id": "S4", "title": "Sprinkler and Suppression",
+          "weight": 80,
+          "items": [
+            { "id": "H-S4-001", "ruleRef": "NBC-5.5.1", "question": "Is sprinkler coverage complete throughout including ICU, theatres, and pharmacy?", "weight": 10, "critical": true },
+            { "id": "H-S4-002", "question": "Is the kitchen wet chemical suppression system inspected and certified?", "weight": 8, "critical": true },
+            { "id": "H-S4-003", "ruleRef": "NBC-5.11.1", "question": "Are server rooms and HV/LV rooms protected by gas suppression?", "weight": 8, "critical": true },
+            { "id": "H-S4-004", "ruleRef": "NBC-5.5.4", "question": "Are fire pumps (electric + diesel) functional with current flow test?", "weight": 8, "critical": true }
+          ]
+        },
+        {
+          "id": "S5", "title": "Fire Safety Management",
+          "weight": 80,
+          "items": [
+            { "id": "H-S5-001", "question": "Is the Hospital Emergency Response Plan (HERP) current and approved by management?", "weight": 8, "critical": true },
+            { "id": "H-S5-002", "question": "Have quarterly evacuation drills been conducted with patient simulation?", "weight": 6, "critical": false },
+            { "id": "H-S5-003", "question": "Is a 24/7 trained fire watch in place?", "weight": 8, "critical": true },
+            { "id": "H-S5-004", "question": "Does the hospital maintain NABH fire safety compliance?", "weight": 6, "critical": false }
+          ]
+        },
+        {
+          "id": "S6", "title": "Electrical and DG Safety",
+          "weight": 80,
+          "items": [
+            { "id": "H-S6-001", "ruleRef": "NBC-6.1.1", "question": "Is the electrical safety certificate current?", "weight": 8, "critical": true },
+            { "id": "H-S6-002", "ruleRef": "NBC-6.2.1", "question": "Is the DG fuel day tank compliant with PESO limits and bunded?", "weight": 8, "critical": true },
+            { "id": "H-S6-003", "question": "Is UPS power for critical life safety systems (ventilators, alarms, lighting) on a separate circuit?", "weight": 8, "critical": true }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "TPL-IND-001",
+      "buildingType": "industrial",
+      "label": "Industrial / Manufacturing Facility Fire Safety Checklist",
+      "version": "1.8",
+      "effectiveDate": "2024-01-01",
+      "totalWeight": 500,
+      "passMark": 75,
+      "criticalPassMark": 100,
+      "sections": [
+        {
+          "id": "S1", "title": "Fire Prevention — Process and Storage",
+          "weight": 120,
+          "items": [
+            { "id": "I-S1-001", "ruleRef": "PESO-PAR-1", "question": "Are all petroleum and chemical storage licences from PESO current?", "weight": 12, "critical": true },
+            { "id": "I-S1-002", "ruleRef": "BIS-IS13727", "question": "Is combustible/flammable material storage within licensed limits and classified per category?", "weight": 10, "critical": true },
+            { "id": "I-S1-003", "question": "Are all process areas segregated from storage areas by fire-rated barriers?", "weight": 8, "critical": true },
+            { "id": "I-S1-004", "ruleRef": "PESO-GCR-1", "question": "Are gas cylinders stored upright, chained, and segregated by gas type?", "weight": 8, "critical": true },
+            { "id": "I-S1-005", "question": "Are hot work permits in use for all welding, cutting, and grinding operations?", "weight": 10, "critical": true }
+          ]
+        },
+        {
+          "id": "S2", "title": "Fire Detection and Suppression",
+          "weight": 100,
+          "items": [
+            { "id": "I-S2-001", "question": "Is fire detection (heat/beam detectors) installed in all manufacturing areas?", "weight": 8, "critical": true },
+            { "id": "I-S2-002", "question": "Is the suppression system (sprinkler/deluge/foam) appropriate for the hazard and operational?", "weight": 10, "critical": true },
+            { "id": "I-S2-003", "question": "Is gas detection installed where flammable gas or vapour risk exists?", "weight": 8, "critical": true },
+            { "id": "I-S2-004", "ruleRef": "NBC-5.6.1", "question": "Are external hydrants accessible to fire brigade vehicles on all sides of the facility?", "weight": 8, "critical": true },
+            { "id": "I-S2-005", "question": "Are foam monitors installed for areas with flammable liquid handling?", "weight": 7, "critical": false }
+          ]
+        },
+        {
+          "id": "S3", "title": "Emergency Response",
+          "weight": 80,
+          "items": [
+            { "id": "I-S3-001", "question": "Is the ONSITE Emergency Plan current and approved by factory management and state authority?", "weight": 10, "critical": true },
+            { "id": "I-S3-002", "question": "Is a trained emergency response team available on every shift?", "weight": 8, "critical": true },
+            { "id": "I-S3-003", "question": "Is a mutual aid agreement in place with neighbouring industries?", "weight": 6, "critical": false },
+            { "id": "I-S3-004", "question": "Has a full emergency response drill been conducted in the last 6 months?", "weight": 6, "critical": false }
+          ]
+        },
+        {
+          "id": "S4", "title": "Electrical Safety",
+          "weight": 80,
+          "items": [
+            { "id": "I-S4-001", "question": "Are all electrical installations in hazardous areas ATEX/IEC Ex certified?", "weight": 10, "critical": true },
+            { "id": "I-S4-002", "ruleRef": "NBC-6.1.1", "question": "Is the electrical safety certificate current?", "weight": 8, "critical": true },
+            { "id": "I-S4-003", "question": "Has thermal imaging of all HV/LV panels been conducted within 12 months?", "weight": 7, "critical": false },
+            { "id": "I-S4-004", "question": "Are all static-sensitive areas earthed/bonded?", "weight": 7, "critical": false }
+          ]
+        },
+        {
+          "id": "S5", "title": "Egress and Building Safety",
+          "weight": 120,
+          "items": [
+            { "id": "I-S5-001", "ruleRef": "NBC-4.7.3", "question": "Are all factory escape routes clear — no materials, vehicles, or equipment blocking exits?", "weight": 10, "critical": true },
+            { "id": "I-S5-002", "ruleRef": "NBC-4.9.1", "question": "Is emergency lighting operational in all production areas, corridors, and exits?", "weight": 8, "critical": true },
+            { "id": "I-S5-003", "question": "Are emergency eyewash stations and safety showers operational (for chemical areas)?", "weight": 8, "critical": true },
+            { "id": "I-S5-004", "question": "Is PPE (fire proximity suits, SCBA) available for emergency response team?", "weight": 7, "critical": false }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "TPL-HOTEL-001",
+      "buildingType": "hotel",
+      "label": "Hotel / Serviced Apartment Fire Safety Checklist",
+      "version": "2.0",
+      "effectiveDate": "2024-01-01",
+      "totalWeight": 500,
+      "passMark": 80,
+      "criticalPassMark": 100,
+      "sections": [
+        {
+          "id": "S1", "title": "Guest Room Fire Safety",
+          "weight": 100,
+          "items": [
+            { "id": "HT-S1-001", "ruleRef": "BIS-IS14489", "question": "Is a smoke detector installed in every guest room?", "weight": 10, "critical": true },
+            { "id": "HT-S1-002", "question": "Is a sprinkler head installed in every guest room (including bathroom)?", "weight": 10, "critical": true },
+            { "id": "HT-S1-003", "question": "Is a fire safety information card posted on the back of every guest room door?", "weight": 7, "critical": false },
+            { "id": "HT-S1-004", "question": "Are all guest room doors self-closing fire-rated doors?", "weight": 8, "critical": true },
+            { "id": "HT-S1-005", "question": "Are evacuation routes clearly marked in each corridor?", "weight": 6, "critical": false }
+          ]
+        },
+        {
+          "id": "S2", "title": "Common Areas and Life Safety",
+          "weight": 100,
+          "items": [
+            { "id": "HT-S2-001", "ruleRef": "NBC-5.4.1", "question": "Is the voice alarm system audible in guest rooms with doors closed (≥75 dB)?", "weight": 10, "critical": true },
+            { "id": "HT-S2-002", "ruleRef": "NBC-4.4.3", "question": "Are all exit doors operable and panic hardware functional?", "weight": 8, "critical": true },
+            { "id": "HT-S2-003", "ruleRef": "NBC-4.6.1", "question": "Are exit staircases clear of housekeeping trolleys, linen, and storage at all times?", "weight": 8, "critical": true },
+            { "id": "HT-S2-004", "ruleRef": "NBC-5.3.1", "question": "Is the fire alarm panel in normal condition at the front desk / security station?", "weight": 10, "critical": true }
+          ]
+        },
+        {
+          "id": "S3", "title": "Kitchen and LPG Safety",
+          "weight": 80,
+          "items": [
+            { "id": "HT-S3-001", "ruleRef": "NBC-5.10.1", "question": "Is wet chemical suppression installed over cooking ranges and fryers?", "weight": 10, "critical": true },
+            { "id": "HT-S3-002", "ruleRef": "PESO-LPG-1", "question": "Is the LPG installation PESO-compliant with current licence?", "weight": 8, "critical": true },
+            { "id": "HT-S3-003", "question": "Is gas leak detection installed in the kitchen at floor level?", "weight": 8, "critical": true },
+            { "id": "HT-S3-004", "question": "Is the emergency gas shut-off easily accessible and labelled?", "weight": 6, "critical": false }
+          ]
+        },
+        {
+          "id": "S4", "title": "24/7 Fire Watch and Management",
+          "weight": 80,
+          "items": [
+            { "id": "HT-S4-001", "question": "Is a trained fire watch person on duty at all times?", "weight": 10, "critical": true },
+            { "id": "HT-S4-002", "ruleRef": "NBC-7.2.1", "question": "Has all hotel staff received fire safety training in the last 12 months?", "weight": 7, "critical": false },
+            { "id": "HT-S4-003", "question": "Is a quarterly evacuation drill conducted and records maintained?", "weight": 6, "critical": false },
+            { "id": "HT-S4-004", "question": "Does hotel have a fire NOC displayed in the lobby and at reception?", "weight": 8, "critical": true }
+          ]
+        },
+        {
+          "id": "S5", "title": "Sprinkler, Detection, Suppression Systems",
+          "weight": 140,
+          "items": [
+            { "id": "HT-S5-001", "ruleRef": "NBC-5.5.1", "question": "Is sprinkler system operational throughout all floors and basement?", "weight": 10, "critical": true },
+            { "id": "HT-S5-002", "ruleRef": "NBC-5.11.1", "question": "Is server room and laundry area protected by gas/CO2 suppression?", "weight": 8, "critical": true },
+            { "id": "HT-S5-003", "ruleRef": "NBC-4.9.3", "question": "Is emergency lighting providing 3-hour backup throughout all floors?", "weight": 8, "critical": true },
+            { "id": "HT-S5-004", "ruleRef": "NBC-6.3.1", "question": "Are HVAC fire dampers operational and interlocked with fire alarm?", "weight": 8, "critical": true }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "TPL-RESI-001",
+      "buildingType": "residential_tower",
+      "label": "Residential Tower / High-Rise Apartment Fire Safety Checklist",
+      "version": "1.5",
+      "effectiveDate": "2024-01-01",
+      "totalWeight": 400,
+      "passMark": 75,
+      "criticalPassMark": 100,
+      "sections": [
+        {
+          "id": "S1", "title": "Means of Escape",
+          "weight": 100,
+          "items": [
+            { "id": "R-S1-001", "ruleRef": "NBC-4.6.1", "question": "Are exit staircases clear of bicycle parking, household items, and electric vehicle chargers?", "weight": 10, "critical": true },
+            { "id": "R-S1-002", "ruleRef": "NBC-4.6.3", "question": "Is staircase pressurisation system operational? (buildings >30m)", "weight": 8, "critical": true, "conditional": "heightMin:30" },
+            { "id": "R-S1-003", "ruleRef": "NBC-9.2.1", "question": "Are refuge floors clearly marked and completely unobstructed? (buildings >60m)", "weight": 8, "critical": true, "conditional": "heightMin:60" },
+            { "id": "R-S1-004", "question": "Are flat entrance doors fire-rated and self-closing?", "weight": 7, "critical": false },
+            { "id": "R-S1-005", "ruleRef": "NBC-4.4.4", "question": "Are exit signs and floor level numbers lit in all staircases?", "weight": 5, "critical": false }
+          ]
+        },
+        {
+          "id": "S2", "title": "Common Area Fire Systems",
+          "weight": 100,
+          "items": [
+            { "id": "R-S2-001", "question": "Is fire detection installed in all common areas (lobbies, corridors, basements)?", "weight": 8, "critical": true },
+            { "id": "R-S2-002", "question": "Is sprinkler system in common areas operational?", "weight": 8, "critical": true },
+            { "id": "R-S2-003", "ruleRef": "NBC-5.6.3", "question": "Are hose reels on all floors functional and fully wound?", "weight": 7, "critical": false },
+            { "id": "R-S2-004", "ruleRef": "NBC-5.9.1", "question": "Are portable extinguishers in lobbies within annual service date?", "weight": 5, "critical": false },
+            { "id": "R-S2-005", "ruleRef": "NBC-4.9.1", "question": "Is emergency lighting operational in all common areas and staircases?", "weight": 7, "critical": true }
+          ]
+        },
+        {
+          "id": "S3", "title": "RWA Fire Safety Management",
+          "weight": 100,
+          "items": [
+            { "id": "R-S3-001", "question": "Is AMC in place for all fire systems (alarm, sprinkler, hydrant, pressurisation)?", "weight": 8, "critical": false },
+            { "id": "R-S3-002", "question": "Has an annual fire drill been conducted for residents?", "weight": 6, "critical": false },
+            { "id": "R-S3-003", "question": "Does RWA maintain a fire safety maintenance register?", "weight": 5, "critical": false },
+            { "id": "R-S3-004", "question": "Is the building fire NOC current?", "weight": 8, "critical": true }
+          ]
+        },
+        {
+          "id": "S4", "title": "Basement Car Park",
+          "weight": 100,
+          "items": [
+            { "id": "R-S4-001", "ruleRef": "NBC-8.1.1", "question": "Is mechanical smoke exhaust in basement car park operational?", "weight": 8, "critical": true, "conditional": "basementsMin:1" },
+            { "id": "R-S4-002", "question": "Is EV charging area monitored with heat detection?", "weight": 8, "critical": true },
+            { "id": "R-S4-003", "question": "Are all basement exits to outside/staircase clear and signed?", "weight": 7, "critical": true },
+            { "id": "R-S4-004", "question": "Is sprinkler coverage complete in all basement levels?", "weight": 8, "critical": true }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "TPL-EDU-001",
+      "buildingType": "educational",
+      "label": "Educational Institution Fire Safety Checklist",
+      "version": "1.5",
+      "effectiveDate": "2024-01-01",
+      "totalWeight": 400,
+      "passMark": 75,
+      "criticalPassMark": 100,
+      "sections": [
+        {
+          "id": "S1", "title": "Student Evacuation Safety",
+          "weight": 100,
+          "items": [
+            { "id": "E-S1-001", "question": "Is an evacuation plan posted in every classroom?", "weight": 8, "critical": false },
+            { "id": "E-S1-002", "ruleRef": "BIS-IS9979", "question": "Have 2 evacuation drills been conducted this academic year?", "weight": 10, "critical": true },
+            { "id": "E-S1-003", "ruleRef": "NBC-7.2.1", "question": "Have all teaching staff received fire safety warden training?", "weight": 8, "critical": true },
+            { "id": "E-S1-004", "ruleRef": "NBC-4.7.3", "question": "Are corridors completely clear for evacuation?", "weight": 10, "critical": true },
+            { "id": "E-S1-005", "question": "Are assembly points designated and clearly signed with adequate capacity?", "weight": 7, "critical": false }
+          ]
+        },
+        {
+          "id": "S2", "title": "Laboratory and Science Block",
+          "weight": 80,
+          "items": [
+            { "id": "E-S2-001", "question": "Is a chemical inventory and MSDS register maintained for all laboratory chemicals?", "weight": 8, "critical": true },
+            { "id": "E-S2-002", "question": "Are flammable chemicals stored in dedicated flameproof cabinets?", "weight": 8, "critical": true },
+            { "id": "E-S2-003", "question": "Is a CO2 extinguisher present in every laboratory?", "weight": 7, "critical": false },
+            { "id": "E-S2-004", "question": "Is emergency eyewash and safety shower available in chemistry labs?", "weight": 7, "critical": false }
+          ]
+        },
+        {
+          "id": "S3", "title": "Detection, Systems, and Compliance",
+          "weight": 120,
+          "items": [
+            { "id": "E-S3-001", "ruleRef": "NBC-5.2.1", "question": "Is fire detection installed throughout including labs, staff rooms, and kitchen?", "weight": 8, "critical": true },
+            { "id": "E-S3-002", "ruleRef": "NBC-5.3.1", "question": "Is fire alarm panel in normal status?", "weight": 8, "critical": true },
+            { "id": "E-S3-003", "ruleRef": "NBC-5.9.1", "question": "Are extinguishers appropriate type and within service date?", "weight": 6, "critical": false },
+            { "id": "E-S3-004", "question": "Is fire NOC current and displayed?", "weight": 8, "critical": true }
+          ]
+        },
+        {
+          "id": "S4", "title": "Electrical Safety",
+          "weight": 100,
+          "items": [
+            { "id": "E-S4-001", "ruleRef": "NBC-6.1.1", "question": "Is electrical safety certificate current?", "weight": 8, "critical": true },
+            { "id": "E-S4-002", "question": "Are computer lab electrical installations protected by RCDs/ELCBs?", "weight": 7, "critical": false },
+            { "id": "E-S4-003", "question": "Is the kitchen/canteen free of unapproved heating appliances and overloaded sockets?", "weight": 7, "critical": false }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "TPL-WARE-001",
+      "buildingType": "warehouse",
+      "label": "Warehouse / Distribution Centre Fire Safety Checklist",
+      "version": "1.5",
+      "effectiveDate": "2024-01-01",
+      "totalWeight": 400,
+      "passMark": 75,
+      "criticalPassMark": 100,
+      "sections": [
+        {
+          "id": "S1", "title": "Storage and Hazard Classification",
+          "weight": 120,
+          "items": [
+            { "id": "W-S1-001", "ruleRef": "BIS-IS13727", "question": "Is all stored goods classified by fire hazard category and documented?", "weight": 10, "critical": true },
+            { "id": "W-S1-002", "question": "Are flammable goods stored separately with fire-rated segregation?", "weight": 10, "critical": true },
+            { "id": "W-S1-003", "question": "Does actual storage height match the height assumed in sprinkler hydraulic design?", "weight": 10, "critical": true },
+            { "id": "W-S1-004", "ruleRef": "PESO-PAR-1", "question": "Are all relevant PESO licences current for goods stored?", "weight": 8, "critical": true },
+            { "id": "W-S1-005", "question": "Are electrical forklift charging areas segregated with adequate ventilation?", "weight": 7, "critical": false }
+          ]
+        },
+        {
+          "id": "S2", "title": "Sprinkler and Suppression",
+          "weight": 120,
+          "items": [
+            { "id": "W-S2-001", "question": "Is in-rack sprinkler installed for rack storage >3m with combustible goods?", "weight": 10, "critical": true },
+            { "id": "W-S2-002", "ruleRef": "NBC-5.5.3", "question": "Are all sprinkler heads clear — no stock within 450mm below heads?", "weight": 10, "critical": true },
+            { "id": "W-S2-003", "question": "Is foam suppression system operational for flammable liquid storage areas?", "weight": 8, "critical": true },
+            { "id": "W-S2-004", "ruleRef": "NBC-5.5.4", "question": "Are fire pumps operational with current flow test certificate?", "weight": 8, "critical": true }
+          ]
+        },
+        {
+          "id": "S3", "title": "Egress and Emergency",
+          "weight": 80,
+          "items": [
+            { "id": "W-S3-001", "ruleRef": "NBC-4.7.3", "question": "Are emergency exit aisles unobstructed and minimum 1200mm wide?", "weight": 10, "critical": true },
+            { "id": "W-S3-002", "question": "Is smoke venting (natural or powered) installed and operable?", "weight": 8, "critical": false },
+            { "id": "W-S3-003", "question": "Are emergency exits visible from all parts of the warehouse?", "weight": 7, "critical": false }
+          ]
+        },
+        {
+          "id": "S4", "title": "Electrical and Operations",
+          "weight": 80,
+          "items": [
+            { "id": "W-S4-001", "ruleRef": "NBC-6.1.1", "question": "Is electrical safety certificate current?", "weight": 8, "critical": true },
+            { "id": "W-S4-002", "question": "Are hot work permits in use for maintenance operations?", "weight": 8, "critical": true },
+            { "id": "W-S4-003", "question": "Is outdoor HV electrical substation locked and fire extinguisher present?", "weight": 6, "critical": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

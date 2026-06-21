@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "standard": "PESO",
+    "fullName": "Petroleum and Explosives Safety Organisation — Fire Safety Regulations",
+    "issuedBy": "PESO, Department for Promotion of Industry and Internal Trade (DPIIT)",
+    "applicableLegislation": ["Petroleum Act 1934", "Explosives Act 1884", "Gas Cylinder Rules 2016", "Static and Mobile Pressure Vessels Rules 2016"],
+    "lastUpdated": "2025-01-01"
+  },
+  "rules": [
+    {
+      "id": "PESO-PAR-1",
+      "code": "Petroleum Act 1934 / Rule 18",
+      "title": "Petroleum Storage Licence",
+      "category": "Petroleum Storage",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["industrial","warehouse","hospital","hotel","airport"],
+        "conditions": "Where petroleum products (Class A, B, or C) are stored above threshold quantities: Class A >25L, Class B >100L, Class C >2500L"
+      },
+      "requirement": "A valid PESO licence is mandatory for storage of petroleum products above threshold quantities. Licence specifies maximum storage quantities, storage conditions, and safety measures. Annual renewal required. Inspector visit mandatory before issue.",
+      "authority": "PESO District Controller of Explosives",
+      "whyItApplies": "Petroleum products are highly flammable and present explosion risk. Unlicensed storage can result in catastrophic fires that threaten entire neighbourhoods, not just the licensed premises.",
+      "consequences": "Criminal prosecution under Petroleum Act; imprisonment up to 3 years; fine up to ₹5 lakhs; mandatory shutdown; facility sealed by PESO.",
+      "requiredDocuments": ["PESO Petroleum Storage Licence", "Storage Layout Plan (as per PESO approval)", "Inspection Certificate"],
+      "recommendations": ["Renew PESO licence 3 months before expiry", "Store petroleum products in PESO-approved containers only", "Never exceed licensed storage quantity", "Appoint a nominated PESO compliance officer"]
+    },
+    {
+      "id": "PESO-GCR-1",
+      "code": "Gas Cylinder Rules 2016 / Rule 41",
+      "title": "Compressed Gas Cylinder Storage",
+      "category": "Gas Storage",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["industrial","hospital","warehouse","educational","hotel"],
+        "conditions": "Where compressed gas cylinders (oxygen, LPG, acetylene, CO2, nitrogen, hydrogen) are stored or used"
+      },
+      "requirement": "Gas cylinders shall be stored upright, chained to a wall or purpose-made rack, in a ventilated enclosure. Full and empty cylinders shall be segregated. Oxygen and flammable gas cylinders shall be separated by minimum 3m or a 1.5m fire wall. Storage area shall display class labels and no-smoking signs.",
+      "authority": "PESO",
+      "whyItApplies": "Compressed gas cylinders present a missile hazard if the valve is damaged — a cylinder can project itself through concrete walls. Oxygen supports combustion violently; LPG leaks cause explosions.",
+      "consequences": "BLEVE (Boiling Liquid Expanding Vapour Explosion); multiple fatalities; total destruction of surrounding area; criminal prosecution.",
+      "requiredDocuments": ["Gas Cylinder Inventory Register", "Supplier's Test Certificate for each cylinder", "PESO Declaration for quantities above threshold"],
+      "recommendations": ["Chain all cylinders at all times — even when being transported short distances", "Conduct daily cylinder area inspection", "Train all handlers in cylinder handling and emergency procedures", "Never store cylinders near ignition sources or in direct sunlight"]
+    },
+    {
+      "id": "PESO-LPG-1",
+      "code": "Petroleum Act 1934 / LPG Installation Rules",
+      "title": "LPG Installation — Commercial",
+      "category": "LPG Systems",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["hotel","hospital","shopping_mall","educational","airport"],
+        "conditions": "Where LPG is used for commercial cooking or heating above 100 kg aggregate storage"
+      },
+      "requirement": "Commercial LPG installations above 100 kg shall be licensed by PESO. Manifold system, bulk tank, or battery installation must be designed and installed by PESO-certified agency. Gas leak detection system mandatory. Auto-shutoff valve and emergency gas shut-off point required. Annual inspection by PESO.",
+      "authority": "PESO / Local Fire Department",
+      "whyItApplies": "LPG is heavier than air and accumulates in low points (basements, drains). A gas leak in a commercial kitchen with reignition can cause a devastating explosion.",
+      "consequences": "Gas explosion; multiple fatalities; total destruction of kitchen/building; criminal prosecution; permanent closure.",
+      "requiredDocuments": ["PESO LPG Installation Licence", "Gas Leak Detection Certificate", "Annual PESO Inspection Report", "Emergency Shutdown Procedure"],
+      "recommendations": ["Install gas leak detector with audible alarm near cooking range at floor level", "Conduct monthly gas leak test with soap solution on all connections", "Train kitchen staff on emergency gas shutoff location and procedure", "Do not store LPG cylinders in the kitchen — only connect manifold outside"]
+    },
+    {
+      "id": "PESO-SMPVR-1",
+      "code": "Static & Mobile Pressure Vessels Rules 2016",
+      "title": "Pressure Vessels — Boilers and HVAC",
+      "category": "Pressure Systems",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["hospital","industrial","hotel","airport"],
+        "conditions": "Where pressure vessels (boilers, pressurised steam systems, large HVAC chillers) are in operation"
+      },
+      "requirement": "All pressure vessels exceeding 25L capacity and operating above atmospheric pressure require registration and periodic inspection by PESO. Statutory inspection every 2 years by competent person. Relief valves and pressure gauges shall be in serviceable condition and calibrated.",
+      "authority": "PESO / Chief Boiler Inspector",
+      "whyItApplies": "Pressure vessel failure (explosion) is one of the most destructive incidents in industrial settings. Regular inspection by PESO ensures structural integrity of vessels before catastrophic failure.",
+      "consequences": "Boiler/vessel explosion; severe blast injuries; structural damage; criminal prosecution under Pressure Vessels Act.",
+      "requiredDocuments": ["PESO Pressure Vessel Registration Certificate", "Biennial Inspection Certificate", "Relief Valve Calibration Certificate"],
+      "recommendations": ["Calendar biennial inspection in advance to prevent lapse", "Log pressure readings daily in plant room register", "Test relief valves quarterly by manually lifting the valve lever briefly"]
+    },
+    {
+      "id": "PESO-DG-1",
+      "code": "Petroleum Act 1934 / IE Rules 1956",
+      "title": "Diesel Generator Fuel — PESO Licensing",
+      "category": "Petroleum Storage",
+      "severity": "MAJOR",
+      "applicability": {
+        "buildingTypes": ["all"],
+        "conditions": "Where total diesel storage (day tank + bulk tank) exceeds 2500 litres (Class C petroleum above 'excluded quantity')"
+      },
+      "requirement": "Storage of diesel above 2500 litres requires a PESO Class C petroleum licence. Bulk diesel tanks shall have bunded containment of minimum 110% of tank capacity. Tank shall be earthed and bonded. Overfill protection device required. Monthly fuel stock register to be maintained.",
+      "authority": "PESO District Controller of Explosives",
+      "whyItApplies": "Diesel tank overfill and spillage are leading causes of outdoor fires. For large generators (common in hospitals, hotels, data centres), diesel storage quantities are significant.",
+      "consequences": "PESO violation; mandatory shutdown; fine and imprisonment; diesel spill causing environmental damage and fire.",
+      "requiredDocuments": ["PESO Petroleum Storage Licence (Class C)", "Bund Inspection Certificate", "Earthing/Bonding Certificate", "Monthly Fuel Stock Register"],
+      "recommendations": ["Install overfill alarm on bulk diesel tank", "Inspect bund for cracks and integrity monthly", "Never store diesel above licensed quantity — even temporarily"]
+    },
+    {
+      "id": "PESO-EXP-1",
+      "code": "Explosives Act 1884 / Rules 2008",
+      "title": "Explosive Materials Storage",
+      "category": "Explosives",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["industrial","warehouse"],
+        "conditions": "Where explosives, detonators, or pyrotechnic materials are stored on premises"
+      },
+      "requirement": "Storage of any explosive materials requires a valid explosives licence from PESO. Magazine shall be constructed to PESO specification. No fire-making materials within 30m of magazine. Separate licence for each class of explosive. Weekly inspection by licensee; quarterly by PESO.",
+      "authority": "PESO Chief Controller of Explosives",
+      "whyItApplies": "Explosive materials storage presents catastrophic risk if exposed to fire or impact. PESO licensing ensures mandatory safety standards in construction, location, and operation of explosive stores.",
+      "consequences": "Catastrophic explosion; mass casualties; criminal prosecution; imprisonment; permanent facility closure.",
+      "requiredDocuments": ["PESO Explosives Licence", "Magazine Inspection Certificate", "Safety Distance Compliance Certificate"],
+      "recommendations": ["Limit explosive stocks to minimum working requirement", "Never mix different classes of explosives in same magazine", "Maintain detailed explosives account register"]
+    },
+    {
+      "id": "PESO-MED-GAS",
+      "code": "Gas Cylinder Rules 2016 / Medical Gas Pipeline Guidelines",
+      "title": "Medical Gas Pipeline System (MGPS)",
+      "category": "Medical Gases",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["hospital"],
+        "conditions": "All hospitals with piped oxygen, nitrous oxide, medical air, or vacuum systems"
+      },
+      "requirement": "Medical gas pipeline systems shall comply with HTM 02-01 (adapted for India). Oxygen manifold room shall be segregated from flammable gas stores. Automated switching between cylinders mandatory. Zone valve box on every floor. Pipeline pressure monitoring at all terminals. Annual functional test of entire system.",
+      "authority": "PESO / Central Drugs Standard Control Organisation (CDSCO)",
+      "whyItApplies": "Oxygen-enriched environments support ignition of materials that do not normally burn. Hospital fires in oxygen-enriched areas are extremely difficult to control and cause rapid patient fatalities.",
+      "consequences": "Oxygen fire; patient fatalities; hospital accreditation revoked; criminal prosecution; permanent closure.",
+      "requiredDocuments": ["MGPS Installation Certificate", "PESO Licence for Medical Gas Storage", "Annual MGPS Functional Test Report", "Zone Valve Inspection Record"],
+      "recommendations": ["Display 'No smoking / No open flame' prominently at all oxygen zones", "Test zone valve operation quarterly", "Train nursing staff on emergency oxygen shutoff procedures", "Never use oil-based lubricants on any oxygen system fitting"]
+    },
+    {
+      "id": "PESO-FUEL-AVIATION",
+      "code": "Petroleum Act 1934 / DGCA CASR Part 139",
+      "title": "Aviation Fuel Storage and Dispensing",
+      "category": "Aviation Fuel",
+      "severity": "CRITICAL",
+      "applicability": {
+        "buildingTypes": ["airport"],
+        "conditions": "All airports and airfields with fuel storage and dispensing operations"
+      },
+      "requirement": "Aviation fuel (ATF/Avgas) storage and dispensing requires Class A petroleum licence from PESO and compliance with DGCA CASR Part 139. Foam suppression system mandatory for fuel farm. Static bonding required for all fuelling vehicles and aircraft. Fire appliance (ARFF) on standby during all fuelling operations.",
+      "authority": "PESO / DGCA / Airport Fire Service",
+      "whyItApplies": "ATF is a Class A petroleum product with very low flash point. Aviation fuel fires at airports can be catastrophic and require specialised foam-based suppression.",
+      "consequences": "Aircraft fire; catastrophic explosion; mass casualties; airport closure; DGCA investigation; criminal prosecution.",
+      "requiredDocuments": ["PESO Class A Petroleum Licence", "ARFF Certificate of Inspection", "DGCA CASR Part 139 Compliance Certificate", "Foam Supply Inventory"],
+      "recommendations": ["Maintain ARFF (Aircraft Rescue and Fire Fighting) vehicle per ICAO Category", "Test foam suppression system at fuel farm annually", "Conduct monthly bonding and earthing test on all fuelling equipment"]
+    }
+  ]
+}

@@ -15,7 +15,8 @@ const NAV: NavItem[] = [
   { label:'Audit Engine',     href:'/admin/audits',    icon:'🔍', roles:['admin'],               section:'Operations' },
   { label:'Compliance Map',   href:'/admin/compliance',icon:'📋', roles:['admin']                                    },
   { label:'Reports',          href:'/admin/reports',   icon:'📊', roles:['admin'],               section:'Reporting'  },
-  { label:'Platform Settings',href:'/admin/settings',  icon:'⚙️', roles:['admin'],               section:'System'     },
+  { label:'Regulation Engine', href:'/admin/regulations',icon:'📖', roles:['admin'],               section:'System'     },
+  { label:'Platform Settings',href:'/admin/settings',  icon:'⚙️', roles:['admin']                                     },
 
   // OrgAdmin
   { label:'Dashboard',        href:'/org',             icon:'▣',  roles:['orgadmin'],            section:'Main'       },
@@ -24,6 +25,7 @@ const NAV: NavItem[] = [
   { label:'Audits',           href:'/org/audits',      icon:'🔍', roles:['orgadmin']                                  },
   { label:'Documents',        href:'/org/docs',        icon:'📁', roles:['orgadmin'],            section:'Compliance' },
   { label:'NOC Readiness',    href:'/org/noc',         icon:'📋', roles:['orgadmin']                                  },
+  { label:'Apply for NOC',    href:'/org/noc/apply',   icon:'📝', roles:['orgadmin']                                  },
   { label:'Reports',          href:'/org/reports',     icon:'📊', roles:['orgadmin']                                  },
 
   // Manager
@@ -93,7 +95,7 @@ export default function SideNav() {
       <div className="px-3 py-4 border-t border-slate-700/50">
         <div className="text-[10px] text-slate-500 uppercase tracking-widest mb-1">Powered by</div>
         <div className="text-xs text-amber-400 font-semibold">FireShield AI™</div>
-        <div className="text-[10px] text-slate-600 mt-0.5">NBC 2016 · IS Standards</div>
+        <div className="text-[10px] text-slate-600 mt-0.5">NBC 2016 · BIS · PESO · State Rules</div>
       </div>
     </aside>
   )
